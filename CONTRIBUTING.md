@@ -1,5 +1,17 @@
 # Contribución
 
+## Guía de trabajo
+
+Antes de implementar tu primer módulo, lee `docs/guia-trabajo-equipo.pdf`. Allí están el
+flujo spec-driven, la puesta en marcha, las convenciones, las migraciones y la definición
+de terminado.
+
+Para regenerar el PDF desde el Markdown:
+
+```bash
+python3 scripts/build-guia-pdf.py
+```
+
 ## Commits
 
 Todos los mensajes de commit deben seguir

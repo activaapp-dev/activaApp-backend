@@ -8,7 +8,9 @@
 - La descripción va en imperativo, minúscula y sin punto final.
 - Cambios incompatibles: usar `!` y footer `BREAKING CHANGE:`.
 
-La guía completa y los tipos permitidos están en `CONTRIBUTING.md`.
+La guía completa y los tipos permitidos están en `CONTRIBUTING.md`. La guía de trabajo del
+equipo está en `docs/guia-trabajo-equipo.pdf` (fuente en
+`docs/guia-trabajo-equipo.md`).
 
 ## Flujo de trabajo
 
