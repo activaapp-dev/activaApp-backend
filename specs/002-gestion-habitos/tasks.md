@@ -1,0 +1,34 @@
+# Tasks: Gestión de Hábitos
+
+**Input**: `specs/002-gestion-habitos/spec.md` · **Prereqs**: 001 (usuario autenticado)
+
+## Phase 1 — Tests
+
+- [ ] T201 [P] [US1] Crear: campos obligatorios, categoría/frecuencia/días, nombre duplicado
+- [ ] T202 [P] [US1] Listar activos con `cumplido_hoy` y estado vacío
+- [ ] T203 [P] [US2] Upsert hábito+fecha, desmarcar y días sin registro como no cumplido
+- [ ] T204 [P] [US3] Editar conserva registros y programación histórica
+- [ ] T205 [P] [US4] Soft delete conserva registros y desactiva recordatorios
+- [ ] T206 [P] [US1-4] Mensajes exactos de CU04–CU08/HU-04–HU-07
+
+## Phase 2 — Implementación
+
+- [ ] T207 [P] Entidades `Habito`, `HabitoProgramacion`, `RegistroHabito` + enums
+- [ ] T208 [P] Repositorios por usuario, activos, fecha y programación vigente
+- [ ] T209 [US1] DTOs `HabitoRequest`, `HabitoResponse`, `RegistroRequest`
+- [ ] T210 [US1] `HabitoService.listar()` con `cumplido_hoy`
+- [ ] T211 [US1] `HabitoService.crear()` con nombre único y programación inicial
+- [ ] T212 [US3] `HabitoService.editar()` append-only de programación
+- [ ] T213 [US4] `HabitoService.eliminar()` soft delete y desactivar recordatorios
+- [ ] T214 [US2] `HabitoService.registrarCumplimiento()` upsert/toggle
+- [ ] T215 [US1-4] `HabitoController`
+- [ ] T216 [US1-4] Página Hábitos: lista, formulario, confirmación y toggle diario
+
+## Dependencies
+
+T207/T208 → T209 → T210–T214 → T215 → T216.
+
+## Checkpoint
+
+CRUD y cumplimiento diario funcionando; historial intacto tras editar y eliminar; mensajes
+exactos.
