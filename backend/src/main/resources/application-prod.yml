@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+  h2:
+    console:
+      enabled: false
+  data:
+    mongodb:
+      uri: ${SPRING_DATA_MONGODB_URI}
+
+server:
+  forward-headers-strategy: framework
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expires-min: ${JWT_EXPIRES_MIN:30}
+    refresh-days: ${JWT_REFRESH_DAYS:7}
+  cors:
+    allowed-origins: ${APP_CORS_ORIGINS}
+  reset:
+    expose-token: false
+  seed:
+    admin: false

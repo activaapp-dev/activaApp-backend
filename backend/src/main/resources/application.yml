@@ -9,13 +9,14 @@ spring:
     driver-class-name: ${SPRING_DATASOURCE_DRIVER:org.h2.Driver}
 
   jpa:
-    database-platform: ${SPRING_JPA_DIALECT:org.hibernate.dialect.H2Dialect}
     hibernate:
       ddl-auto: none
     open-in-view: false
     properties:
       hibernate:
         format_sql: false
+        jdbc:
+          time_zone: America/Bogota
 
   flyway:
     enabled: true
@@ -62,8 +63,11 @@ app:
   jwt:
     secret: ${JWT_SECRET:dev-secret-supera-32-caracteres-minimo-1234567890}
     expires-min: ${JWT_EXPIRES_MIN:30}
+    refresh-days: ${JWT_REFRESH_DAYS:7}
   cors:
     allowed-origins: ${APP_CORS_ORIGINS:http://localhost:5173}
+  mongo:
+    indexes-enabled: ${APP_MONGO_INDEXES:true}
   reset:
     expose-token: ${APP_RESET_EXPOSE_TOKEN:true}
     ttl-min: ${APP_RESET_TTL_MIN:30}

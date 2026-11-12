@@ -89,6 +89,9 @@ frontend/src/
 
 **Salida**: arranque limpio, migraciones aplicadas, Swagger y login semilla.
 
+**Estado**: backend completado y probado (`mvn test`, 11 pruebas); scaffolding frontend
+pendiente de crear `frontend/`.
+
 ### F1. Módulo 001 — Usuario
 
 Implementar según `../001-gestion-usuario/plan.md`.

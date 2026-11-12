@@ -7,13 +7,15 @@ académico, racha, administración de contenidos ni IA.
 
 - JDK 17 y Maven; Node 20+ (cuando se cree `frontend/`).
 - MySQL 8 y MongoDB 7 locales o vía `infra/docker-compose.yml`.
-- Variables de `.env.example`: `DB_*`, `MONGO_URI`, `JWT_SECRET`, `VAPID_*`, `SMTP_*`.
+- Variables de `.env.example`: `SPRING_DATASOURCE_*`, `SPRING_DATA_MONGODB_URI`,
+  `JWT_SECRET`, `APP_CORS_ORIGINS`; `VAPID_*` y `SMTP_*` se incorporan en F3.
 - Migraciones Flyway aplicadas al arrancar; seed de microcontenidos con el script de dev.
 
 ## Arranque
 
 ```bash
-# backend
+# backend (Maven debe usar JDK 17)
+export JAVA_HOME=$(/usr/libexec/java_home -v 17)
 mvn -f backend/pom.xml spring-boot:run
 
 # frontend (pendiente de scaffolding)

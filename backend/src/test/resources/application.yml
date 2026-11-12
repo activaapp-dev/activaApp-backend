@@ -1,26 +1,38 @@
 spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.mongo.MongoAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.mongo.MongoDataAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.mongo.MongoRepositoriesAutoConfiguration
   datasource:
     url: jdbc:h2:mem:activaapp_test;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
     username: sa
     password:
     driver-class-name: org.h2.Driver
   jpa:
-    database-platform: org.hibernate.dialect.H2Dialect
     hibernate:
       ddl-auto: none
+    open-in-view: false
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    default-property-inclusion: non_null
   flyway:
     enabled: true
     locations: classpath:db/migration
   data:
     mongodb:
       uri: mongodb://localhost:27017/activaapp_test
+      auto-index-creation: false
 
 app:
   jwt:
     secret: test-secret-supera-32-caracteres-minimo-1234567890
     expires-min: 30
+    refresh-days: 7
   cors:
     allowed-origins: http://localhost:5173
+  mongo:
+    indexes-enabled: false
   reset:
     expose-token: true
     ttl-min: 30
