@@ -8,9 +8,9 @@
 
 ### US1 — Crear y listar hábitos (RF4, RF8 / CU04, CU08 / HU-04)
 
-1. **Given** sesión activa, **When** creo un hábito con nombre, categoría, frecuencia y
-   duración, **Then** 201, mensaje "Hábito creado exitosamente." y aparece de inmediato en
-   activos.
+1. **Given** sesión activa, **When** creo un hábito con nombre, categoría y frecuencia, con
+   duración opcional > 0, **Then** 201, mensaje "Hábito creado exitosamente." y aparece de
+   inmediato en activos.
 2. **Given** un campo obligatorio faltante, **When** guardo, **Then** se resalta el campo y
    se indica que es requerido.
 3. **Given** un nombre ya usado en mi cuenta, **When** guardo, **Then** 409 "Ya tienes un
@@ -47,7 +47,8 @@
 1. **Given** un hábito, **When** elijo eliminar, **Then** veo "¿Estás seguro de que deseas
    eliminar este hábito? Esta acción no se puede deshacer.".
 2. **Given** la confirmación, **When** confirmo, **Then** 204, "Hábito eliminado
-   correctamente.", desaparece de activos y sus recordatorios quedan inactivos.
+   correctamente.", desaparece de activos, se cierra la programación vigente y sus
+   recordatorios quedan inactivos.
 3. **Given** la confirmación, **When** cancelo, **Then** el hábito permanece.
 4. **Given** un hábito eliminado, **When** se consultan reportes históricos, **Then** sus
    registros y programación siguen disponibles (A-1).
@@ -55,6 +56,7 @@
 ### Edge Cases
 
 - Frecuencia `SEMANAL` sin días → 400; `DIARIA` con días → se ignoran o 400.
+- Duración ausente → se acepta; duración ≤ 0 → 400.
 - Nombre vacío, solo espacios o >120 → 400.
 - Editar/eliminar/marcar hábito de otro usuario → 404.
 - Marcar un hábito eliminado → 404.
@@ -68,8 +70,8 @@
 - **FR-003**: Frecuencia `DIARIA` o `SEMANAL`; días ISO 1–7 obligatorios en semanal (D7).
 - **FR-004**: Registro único por hábito+fecha con upsert y desmarcado (RF5).
 - **FR-005**: Edición append-only de programación; no recalcula el pasado (RF6).
-- **FR-006**: Eliminación lógica (`eliminado_en`, `activo=false`); conserva registros y
-  programación (RF7, A-1).
+- **FR-006**: Eliminación lógica (`eliminado_en`, `activo=false`, cierre de
+  `vigente_hasta`); conserva registros y programación histórica (RF7, A-1).
 - **FR-007**: Listado de activos con `cumplido_hoy` (RF8).
 - **FR-008**: Nombre único por usuario entre hábitos no eliminados.
 
@@ -89,8 +91,10 @@
 
 ## Assumptions & Conflicts
 
-- A-1: CU07/HU-06 piden borrado físico del historial; RF6/RF7 exigen conservarlo. Prevalece
-  el ERS: soft delete y recordatorios inactivos.
+- A-1: resuelto; CU07/HU-06 alineados al ERS (RF6/RF7): soft delete, cierre de la
+  programación vigente y recordatorios inactivos.
+- A-2: resuelto; `duracionDias` es nullable con regla > 0 cuando esté presente; MCBD ajustado.
+- A-3: resuelto; la racha por hábito usa `rachas.habito_id` único con FK en `ON DELETE RESTRICT` (V4).
 - La fecha de negocio se calcula en America/Bogota.
 - Un estudiante puede tener varios hábitos por categoría, pero no dos con el mismo nombre.
 - El listado no incluye eliminados.

@@ -24,9 +24,9 @@ coincide con otro.
 
 ## DELETE `/habitos/{id}`
 
-`204` → "Hábito eliminado correctamente.". Soft delete; conserva registros; desactiva
-recordatorios. El frontend confirma con "¿Estás seguro de que deseas eliminar este hábito?
-Esta acción no se puede deshacer.".
+`204` → "Hábito eliminado correctamente.". Soft delete; conserva registros; cierra la
+programación vigente y desactiva recordatorios. El frontend confirma con "¿Estás seguro de
+que deseas eliminar este hábito? Esta acción no se puede deshacer.".
 
 ## PUT `/habitos/{id}/registros/{fecha}`
 
