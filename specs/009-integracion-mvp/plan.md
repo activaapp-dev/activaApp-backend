@@ -129,6 +129,10 @@ Implementar según `../005-contenidos-educativos/plan.md`.
 
 RF19 Ideal; no bloquea F0–F5.
 
+### F7. Marcado como visto (opcional)
+
+RF21 Ideal; no bloquea F0–F5. Comparte `contenido_visto` con F6.
+
 ## Dependencies
 
 ```text
@@ -137,6 +141,7 @@ F0 → F4
 F3 y F4 pueden solaparse
 F2 → F5; F3 → F5; F4 → F5
 F5 → F6 (opcional)
+F5 → F7 (opcional)
 ```
 
 ## E2E Scenarios
@@ -166,8 +171,11 @@ F5 → F6 (opcional)
 ## Migration Coordination
 
 - `V1__schema.sql`: base existente (11 tablas).
-- `V2__auth_refresh_and_habits.sql`: refresh tokens, normalización de hábitos, mensaje de
-  recordatorio, estado/motivo de notificaciones, suscripciones y favoritos.
+- `V2__auth_refresh_and_habits.sql` (aplicada): refresh tokens, normalización de hábitos,
+  mensaje de recordatorio, estado/motivo de notificaciones, suscripciones y `favoritos`.
+  No editar esta migración.
+- `V3__contenido_visto.sql` (prevista): crea/evoluciona `contenido_visto` y migra
+  `favoritos`; añade `visto_en`, `favorito_en` e índices.
 - Cada migración es idempotente en entorno limpio y probada con Flyway.
 
 ## Risks
@@ -182,5 +190,5 @@ F5 → F6 (opcional)
 
 ## Out of Scope
 
-Módulos 003, 006, 007 y 008 en el MVP; favoritos solo como F6 opcional; app nativa, offline
-y login social.
+Módulos 003, 006, 007 y 008 fuera del MVP; favoritos y vistos solo como F6/F7 opcionales;
+app nativa, offline y login social.

@@ -2,7 +2,7 @@
 
 **Branch**: `007-contexto-academico` | **Date**: 2026-11-11 | **Spec**: [spec.md](./spec.md)
 
-**Input**: ERS v2.0 RF28–RF31. Contrato canónico en `../000-producto/contracts/api.md`.
+**Input**: ERS v2.0 RF29–RF32. Contrato canónico en `../000-producto/contracts/api.md`.
 
 ## Summary
 
@@ -19,9 +19,9 @@ la zona America/Bogota, y se expone en el panel con un mensaje contextual.
 
 ## Constitution Check
 
-- [x] RF28–RF31 trazados a la spec y endpoints.
+- [x] RF29–RF32 trazados a la spec y endpoints.
 - [x] Modo derivado, sin estado inconsistente.
-- [x] Validación de solapamiento y rango de fechas.
+- [x] Validación de rango; solapamientos permitidos con prioridad.
 - [x] Aislamiento por usuario.
 
 ## Module Structure
@@ -33,13 +33,13 @@ frontend/src/pages/academico/
 
 ## Design
 
-- `PeriodoAcademico`: nombre, fecha_inicio, fecha_fin, tipo (`EVALUACION`, `ENTREGA`,
-  `PERIODO`), usuario.
-- `AcademicoService`: CRUD con validación `inicio <= fin`, sin solapamiento por tipo y
-  cálculo de modo.
+- `PeriodoAcademico`: titulo, fecha_inicio, fecha_fin, tipo (`EVALUACION`, `ENTREGA`,
+  `OTRO`), usuario.
+- `AcademicoService`: CRUD con validación `inicio <= fin`; los solapamientos se permiten y
+  el modo aplica prioridad.
 - Reglas de modo:
   - `ALERTA` si hoy cae dentro de un período `EVALUACION` o `ENTREGA`.
-  - `RECUPERACION` si un `PERIODO` inicia en ≤3 días o está en curso.
+  - `RECUPERACION` si un período no cubierto por `ALERTA` inicia en ≤3 días o está en curso.
   - `NORMAL` en cualquier otro caso.
 - `AcademicoController`: `GET/POST /academico/periodos`, `PUT/DELETE
   /academico/periodos/{id}`, `GET /academico/modo`.
@@ -56,10 +56,10 @@ frontend/src/pages/academico/
 
 - Sin períodos → NORMAL.
 - Hoy en EVALUACION → ALERTA.
-- PERIODO en curso o a ≤3 días → RECUPERACION.
+- Período no crítico en curso o a ≤3 días → RECUPERACION.
 - Fechas invertidas → 400.
 - Período de otro usuario → 404.
-- Solapamiento del mismo tipo → 409.
+- Períodos solapados → permitido; prevalece ALERTA.
 
 ## Risks
 

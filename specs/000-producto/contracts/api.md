@@ -90,7 +90,7 @@ En dev, si `APP_RESET_EXPOSE_TOKEN=true`, incluye `dev_token`.
 
 `200` → `[{fecha, cumplido}]` (máximo 6 meses).
 
-## Seguimiento (RF9–RF11)
+## Seguimiento (RF9–RF12)
 
 ### GET `/seguimiento/semana`
 
@@ -129,29 +129,45 @@ cuenta tiene menos de 6 meses.
 
 `200` → últimas notificaciones enviadas (sin PII).
 
-## Contenidos (RF17–RF18, RF20)
+## Contenidos (RF17–RF21)
 
-### GET `/contenidos?categoria=ALIMENTACION`
+### GET `/contenidos?categoria_id=alimentacion&q=&page=0&size=20`
 
-`200` → `[{id,titulo,cuerpo,categoria,fuente,tipo}]` (solo activos y visibles).
+`200` → `{items:[{id,titulo,cuerpo,tipo,categoria_id,categoria_nombre,fuente,publicado_en}],page,size,total,total_pages}`
+(solo activos y visibles; orden `publicado_en` desc; `size` máximo 50).
+
+### GET `/contenidos/{id}`
+
+`200` → `{id,titulo,cuerpo,tipo,categoria_id,categoria_nombre,fuente,publicado_en,tags,url_media}`;
+`404` si no existe, está inactivo u oculto.
 
 ### GET `/contenidos/motivacional`
 
-`200` → contenido motivacional activo.
+`200` → frase (`tipo=frase`) activa/visible del día; fallback local si no hay o Mongo cae.
 
-## Administración (RF23–RF27) — `ROLE_ADMINISTRADOR`
+### Favoritos (RF19, opcional)
+
+- `PUT/DELETE /contenidos/{id}/favorito` → `204`, idempotente.
+- `GET /contenidos/favoritos?page=&size=` → mismo formato del listado.
+
+### Vistos (RF21, opcional)
+
+- `PUT/DELETE /contenidos/{id}/visto` → `204`, idempotente; no oculta el contenido.
+- `GET /contenidos/vistos?page=&size=` → mismo formato del listado.
+
+## Administración (RF24–RF28) — `ROLE_ADMINISTRADOR`
 
 ### GET `/admin/contenidos` · POST `/admin/contenidos`
 
 ```json
-{"titulo":"Hidratación","cuerpo":"...","categoria":"ALIMENTACION","fuente":"OMS","tipo":"TIP","visible_estudiantes":true,"activo":true}
+{"titulo":"Hidratación","cuerpo":"...","tipo":"tip","categoria_id":"alimentacion","fuente":"OMS","visible_estudiantes":true,"activo":true}
 ```
 
 ### PUT `/admin/contenidos/{id}` · DELETE `/admin/contenidos/{id}`
 
-`403` para estudiantes (RF27).
+`403` para estudiantes (RF28).
 
-## Contexto académico (RF28–RF31)
+## Contexto académico (RF29–RF32)
 
 ### GET/POST `/academico/periodos`
 
@@ -165,7 +181,7 @@ cuenta tiene menos de 6 meses.
 
 `200` → `{modo:"ALERTA", desde, hasta, proximo_cambio, mensaje, habitos_minimos}`
 
-## Racha (RF32–RF35)
+## Racha (RF33–RF36)
 
 ### GET `/racha`
 

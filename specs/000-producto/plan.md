@@ -48,7 +48,7 @@ America/Bogota, ventana histórica máxima 6 meses.
 - [x] Seguridad: JWT 30 min, BCrypt, roles, errores genéricos, logs sin PII.
 - [x] Contratos: `/api/v1`, errores `{code,message}`, OpenAPI generado.
 - [x] Test-first para reglas de negocio críticas.
-- [x] Simplicidad: IA, favoritos y comparación mensual fuera del MVP.
+- [x] Simplicidad: IA y comparación mensual fuera del MVP; favoritos y vistos opcionales.
 
 ## Project Structure
 

@@ -229,24 +229,25 @@ activo (HU-13 CA3).
 4. Registra `ENVIADA` o `ERROR`; un 404/410 desactiva la suscripción.
 5. Nunca supera `limite_diario` notificaciones `ENVIADA` por fecha Bogotá.
 
-## Contenidos Educativos (RF17–RF20, CU17–CU20, HU-15–HU-18)
+## Contenidos Educativos (RF17–RF21, CU17–CU20 + CU36, HU-15–HU-19)
 
-### GET `/contenidos?categoria=&q=&page=0&size=20`
+### GET `/contenidos?categoria_id=&q=&page=0&size=20`
 
-`200` → `{items:[{id,titulo,resumen,categoria,fuente,tipo,creado_en}],page,size,total,total_pages}`.
-Solo `activo=true` y `visible_estudiantes=true`; orden `creado_en` descendente; búsqueda
-case-insensitive en título y cuerpo; paginación con `size` máximo 50. Categoría inválida →
-`400`; sin resultados → lista vacía y mensaje informativo en frontend.
+`200` → `{items:[{id,titulo,cuerpo,tipo,categoria_id,categoria_nombre,fuente,publicado_en}],page,size,total,total_pages}`.
+Solo `activo=true` y `visible_estudiantes=true`; orden `publicado_en` descendente; búsqueda
+case-insensitive en título y cuerpo; paginación con `size` máximo 50. `categoria_id` inválido
+→ `400`; sin resultados → lista vacía y mensaje informativo en frontend. No se devuelve
+`resumen`; el frontend calcula la vista previa desde `cuerpo`.
 
 ### GET `/contenidos/{id}`
 
-`200` → `{id,titulo,cuerpo,categoria,fuente,fuente_url,tipo,creado_en}`.
-`404` si no existe, está inactivo u oculto (HU-15 CA8). Si no hay fuente, se muestra una nota
-(CU18 FA01); la publicación sin fuente se rechaza en administración (RF18).
+`200` → `{id,titulo,cuerpo,tipo,categoria_id,categoria_nombre,fuente,publicado_en,tags,url_media}`.
+`404` si no existe, está inactivo u oculto (HU-15 CA8). Si no hay fuente en `tip`/`rutina`, se
+muestra una nota (CU18 FA01); la publicación sin fuente se rechaza en administración (RF18).
 
 ### GET `/contenidos/motivacional`
 
-`200` → `{id,titulo,cuerpo,fuente}` del contenido `tipo=MOTIVACIONAL` activo y visible
+`200` → `{id,titulo,cuerpo,fuente}` del contenido `tipo=frase` activo y visible,
 seleccionado de forma determinista por fecha Bogotá. Si no hay, `200` con mensaje
 predeterminado local (CU20 FA01); si Mongo falla, el frontend usa el fallback sin bloquear
 la pantalla.
@@ -258,7 +259,14 @@ la pantalla.
 - `GET /contenidos/favoritos?page=&size=` → mismos campos del listado.
 - Aislado por usuario; `404` si el contenido no está activo/visible.
 
-### Administración (RF23–RF27, fuera de alcance)
+### Vistos (RF21, Ideal — fase opcional F7)
+
+- `PUT /contenidos/{id}/visto` → `204`; idempotente; crea/actualiza `visto_en`.
+- `DELETE /contenidos/{id}/visto` → `204`; idempotente; no elimina el favorito.
+- `GET /contenidos/vistos?page=&size=` → mismos campos del listado.
+- Aislado por usuario; `404` si el contenido no está activo/visible; no oculta el contenido.
+
+### Administración (RF24–RF28, fuera de alcance)
 
 Las rutas `/admin/contenidos` existen en el contrato del plan maestro, pero este plan no las
 implementa. Cualquier intento de un estudiante devuelve `403`; el seeding de microcontenidos
@@ -282,5 +290,6 @@ se hace por script.
 | RF16 | CU16 | HU-14 | GET/PUT /recordatorios/preferencias | preferencias_notificacion, notificaciones_enviadas |
 | RF17 | CU17 | HU-15 | GET /contenidos, GET /contenidos/{id} | microcontenidos |
 | RF18 | CU18 | HU-16 | GET /contenidos/{id} | microcontenidos |
-| RF19 | CU19 | HU-17 | /contenidos/favoritos, /contenidos/{id}/favorito | favoritos, microcontenidos |
+| RF19 | CU19 | HU-17 | /contenidos/favoritos, /contenidos/{id}/favorito | contenido_visto, microcontenidos |
 | RF20 | CU20 | HU-18 (página titulada HU-26) | GET /contenidos/motivacional | microcontenidos |
+| RF21 | CU36 | HU-19 | /contenidos/vistos, /contenidos/{id}/visto | contenido_visto, microcontenidos |
