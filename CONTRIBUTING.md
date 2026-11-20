@@ -6,6 +6,9 @@ Antes de implementar tu primer módulo, lee `docs/guia-trabajo-equipo.pdf`. All�
 flujo spec-driven, la puesta en marcha, las convenciones, las migraciones y la definición
 de terminado.
 
+Consulta `docs/estructura-proyecto.md` para conocer las rutas del repositorio. Al crear,
+mover o eliminar archivos, actualiza ese documento en el mismo PR.
+
 Para regenerar el PDF desde el Markdown:
 
 ```bash
