@@ -18,6 +18,7 @@ equipo está en `docs/guia-trabajo-equipo.pdf` (fuente en
 - Coordinar por PR cualquier cambio en `common/` o en migraciones compartidas.
 - Una rama por módulo y PR hacia `main`.
 - No incluir secretos, tokens ni credenciales en el repositorio.
+- Después de crear, mover o eliminar cualquier archivo o carpeta, actualizar `docs/estructura-proyecto.md` usando rutas relativas a la raíz del repositorio.
 
 ## Verificación
 
