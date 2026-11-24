@@ -2,8 +2,8 @@
 
 **Branch**: `001-gestion-usuario` | **Date**: 2026-11-11 | **Spec**: [spec.md](./spec.md)
 
-**Input**: ERS v2.0 RF1–RF3; CU01–CU03; HU-01–HU-03. Contrato canónico en
-`../000-producto/contracts/api.md`; este plan solo detalla el módulo.
+**Input**: ERS v2.0 RF1–RF3; CU01–CU03; HU-01–HU-03. Convenciones globales en
+`../000-producto/contracts/api.md`; detalle del módulo en `contracts/auth.md`.
 
 ## Summary
 
