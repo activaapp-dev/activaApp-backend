@@ -1,7 +1,7 @@
 # Quickstart: validación de los cuatro módulos
 
-**Alcance**: Usuario, Hábitos, Recordatorios y Contenidos. No incluye seguimiento,
-académico, racha, administración de contenidos ni IA.
+**Alcance**: Usuario, Hábitos, Recordatorios y Contenidos; favoritos (RF19) y vistos (RF21)
+opcionales. No incluye seguimiento, académico, racha, administración de contenidos ni IA.
 
 ## Prerrequisitos
 
@@ -85,18 +85,21 @@ API en `http://localhost:8080/api/v1`; Swagger en `/swagger-ui.html`.
 8. Notificación push → incluye el nombre del hábito; con permiso bloqueado se registra
    `OMITIDA/SIN_PERMISO`.
 
-### 6. Contenidos (RF17–RF20 / CU17–CU20 / HU-15–HU-18)
+### 6. Contenidos (RF17–RF21 / CU17–CU20 + CU36 / HU-15–HU-19)
 
-1. Abrir contenidos → tarjetas con título, resumen, categoría y fuente.
-2. Filtrar por Alimentación → solo esa categoría; sin resultados, "No hay contenidos
+1. Abrir contenidos → tarjetas con título, vista previa de `cuerpo`, categoría y fuente.
+2. Filtrar por Alimentación → solo ese `categoria_id`; sin resultados, "No hay contenidos
    disponibles en esta categoría por el momento.".
 3. Buscar por palabra clave → coincidencias; sin coincidencias, mensaje informativo.
-4. Tarjeta >150 palabras → botón "Leer más"; detalle con texto completo y fuente.
+4. Cuerpo extenso → botón "Leer más"; detalle con texto completo y fuente; sin `resumen`.
 5. Abrir por ID un contenido inactivo/oculto → 404.
-6. Paginación y orden → más recientes primero; `page/size` respetados.
-7. Panel principal → contenido motivacional del día; sin contenido, mensaje predeterminado.
+6. Paginación y orden → más recientes por `publicado_en`; `page/size` respetados.
+7. Panel principal → contenido motivacional del día (`tipo=frase`); sin contenido, mensaje
+   predeterminado.
 8. (Opcional RF19) Marcar favorito dos veces → sin duplicado; desmarcar → desaparece de la
    sección; otro estudiante no ve esos favoritos.
+9. (Opcional RF21) Marcar visto dos veces → sin duplicado; indicador persistente; el
+   contenido sigue visible y desmarcar visto no elimina el favorito.
 
 ## Pruebas automatizadas
 
@@ -111,6 +114,6 @@ límite diario y omisiones de push, filtros/búsqueda/paginación y visibilidad 
 ## Criterios de aceptación globales
 
 - Mensajes exactos de Notion en todos los casos anteriores.
-- 100% de RF1–RF8, RF13–RF18 y RF20 cubiertos por al menos una prueba.
-- RF19 cubierto solo si se ejecuta la fase opcional F6.
+- 100% de RF1–RF8 y RF13–RF21 cubiertos por al menos una prueba.
+- RF19 cubierto solo si se ejecuta la fase opcional F6; RF21 solo si se ejecuta F7.
 - Ningún log contiene contraseñas, tokens, claves push ni datos personales.

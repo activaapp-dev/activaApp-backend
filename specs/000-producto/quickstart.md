@@ -75,7 +75,7 @@ Con `APP_SEED_ADMIN=true` (default en dev) se crea:
 - email: `admin@activaapp.local`
 - password: `Admin1234`
 
-Cambiar en producción. Solo el rol ADMINISTRADOR puede publicar contenidos (RF27).
+Cambiar en producción. Solo el rol ADMINISTRADOR puede publicar contenidos (RF28).
 
 ## Solución de problemas
 

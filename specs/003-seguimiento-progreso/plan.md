@@ -2,7 +2,7 @@
 
 **Branch**: `003-seguimiento-progreso` | **Date**: 2026-11-11 | **Spec**: [spec.md](./spec.md)
 
-**Input**: ERS v2.0 RF9–RF11; CU del Subsistema 3. Contrato canónico en
+**Input**: ERS v2.0 RF9–RF12; CU del Subsistema 3. Contrato canónico en
 `../000-producto/contracts/api.md`.
 
 ## Summary
@@ -20,7 +20,7 @@ vigente; no se persiste un agregado. RF12 (comparación mensual) es Ideal y qued
 
 ## Constitution Check
 
-- [x] RF9–RF11 trazados a la spec y endpoints.
+- [x] RF9–RF12 trazados; RF12 (comparación mensual) queda fuera del MVP.
 - [x] Cálculos deterministas y probados con datos conocidos.
 - [x] Aislamiento por usuario; nunca se exponen registros ajenos.
 - [x] Ventana máxima de 6 meses.

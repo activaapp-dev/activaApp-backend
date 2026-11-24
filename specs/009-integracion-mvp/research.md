@@ -6,8 +6,8 @@
 
 | Documento | Página Notion | Uso |
 |-----------|---------------|-----|
-| ERS v2.0 (03/Jul/2026) | `c95b8f2df86f8242a0420144872a328b` | Requisitos normativos RF1–RF20, RNF7, RNF11, RNF22, restricciones |
-| Casos de Uso (35) | `88bb8f2df86f8256aea8814248b532f6` | Flujos CU01–CU08, CU13–CU20 |
+| ERS v2.0 (03/Jul/2026) | `c95b8f2df86f8242a0420144872a328b` | Requisitos normativos RF1–RF21, RNF7, RNF11, RNF22, restricciones |
+| Casos de Uso | `88bb8f2df86f8256aea8814248b532f6` | Flujos CU01–CU08, CU13–CU20 y CU36 |
 | Historias de Usuario | `351b8f2d-f86f-8148-8c6b-000b56c7a154` | Criterios de aceptación y pesos |
 | Manual Técnico | `036b8f2df86f828ab5e101babc8906e3` | Stack y arquitectura |
 | Informe General | `23eb8f2df86f82cca494811970ca3076` | Contexto |
@@ -80,20 +80,24 @@ Cuando ERS y CU/HU se contradicen, prevalece el ERS y la contradicción se regis
   en logs; si el servicio falla, se informa al guardar (CU14, HU-12).
 - Al eliminar un hábito se eliminan sus recordatorios (HU-11 CA6, HU-06 CA3).
 
-### Contenidos Educativos (RF17–RF20; CU17–CU20; HU-15–HU-18)
+### Contenidos Educativos (RF17–RF21; CU17–CU20 + CU36; HU-15–HU-19)
 
-- Listado en tarjetas: título, texto, categoría y fuente (OMS, MinSalud u otra reconocida).
-- Filtro por categoría; búsqueda por palabra clave; paginación; orden por fecha de creación
+- Listado en tarjetas: título, vista previa de `cuerpo`, `categoria_nombre` y `fuente` (OMS,
+  MinSalud u otra reconocida); no se almacena `resumen`.
+- Filtro por `categoria_id`; búsqueda por palabra clave; paginación; orden por `publicado_en`
   descendente; solo activos y visibles (HU-15 CA1–CA10, HU-16 CA1–CA10).
-- Tarjeta con máximo 150 palabras y botón "Leer más"; detalle con texto completo y fuente.
+- Tarjeta con vista previa y botón "Leer más"; detalle con texto completo (máx. 1000
+  caracteres), categoría y fuente.
 - Mensajes: sin contenidos en categoría "No hay contenidos disponibles en esta categoría por
   el momento."; sin coincidencias de búsqueda, mensaje informativo.
-- Contenido inactivo/desactivado no visible ni accesible por identificador (404).
-- Carga <3 s en red móvil; acción de favorito <2 s.
+- Contenido inactivo/oculto no visible ni accesible por identificador (404).
+- Carga <3 s en red móvil; acciones de favorito/visto <2 s.
 - Motivacional: se muestra en el panel principal; gestionado por administrador; se adapta al
-  modo académico cuando aplique (módulo 8 fuera de alcance, se deja punto de extensión).
+  modo académico cuando aplique (módulo 007 fuera de alcance, se deja punto de extensión).
 - Favoritos (RF19, Ideal): marcar/desmarcar idempotente, aislado por estudiante, sección
   dedicada, persistente, estado visual.
+- Vistos (RF21, Ideal): marcar/desmarcar idempotente, persistente, indicador visual; no
+  oculta el contenido ni elimina el favorito.
 
 ## Decisiones técnicas
 
@@ -110,11 +114,11 @@ Cuando ERS y CU/HU se contradicen, prevalece el ERS y la contradicción se regis
 | D9 | Límite diario configurable 1–5, default 5 | RF16 (ver A-4) |
 | D10 | Web Push real con VAPID, service worker y scheduler de un minuto | RF14 es Esencial |
 | D11 | Bitácora `notificaciones_enviadas` con estado y motivo | CU14 FA01, RNF20 |
-| D12 | Microcontenidos en MongoDB con índices por categoría/estado/fecha | Manual Técnico |
-| D13 | Endpoints de contenido de solo lectura para estudiantes | RF17/RF18/RF20, RF27 |
+| D12 | Microcontenidos en MongoDB con índices por `categoria_id`, estado y `publicado_en` | Manual Técnico |
+| D13 | Endpoints de contenido de solo lectura para estudiantes | RF17/RF18/RF20; admin RF24–RF28 |
 | D14 | Búsqueda, paginación y orden en servidor | HU-15/HU-16 |
-| D15 | Favoritos en tabla `favoritos` con PK (usuario, contenido) | RF19 Ideal, idempotencia |
-| D16 | Contenido motivacional determinista por fecha Bogotá y fallback local | CU20 FA01 |
+| D15 | Favoritos y vistos en `contenido_visto` con PK (usuario, contenido) | RF19/RF21 Ideal, idempotencia |
+| D16 | Contenido motivacional determinista por fecha Bogotá y fallback local (`tipo=frase`) | CU20 FA01 |
 | D17 | Errores `{code,message,details}` y mensajes exactos de Notion | RNF6, CU/HU |
 | D18 | Fechas y reinicio de límite en America/Bogota | Restricciones ERS |
 | D19 | Correo de recuperación por SMTP configurable; en dev se registra en log | RF3 |
@@ -131,7 +135,7 @@ Cuando ERS y CU/HU se contradicen, prevalece el ERS y la contradicción se regis
 | A-6 | RNF7 exige refresh token; duración no especificada | 7 días deslizantes, revocable, configurable |
 | A-7 | Notion duplica numeración: dos "HU-13", dos "HU-26"; HU-15 cita CU#12; HU-19 cita CU#13 | Se usa el ID de página como clave y la matriz de trazabilidad canónica |
 | A-8 | RF19 es Ideal; el MVP previo lo excluía | Se planifica como fase opcional F6, no bloquea el MVP |
-| A-9 | "Marcar contenido como visto" no tiene RF en ERS v2.0 | Fuera de alcance; se registra como extensión |
+| A-9 | RF21 no existía en la ERS previa | Se incorporó como Ideal y se planifica como fase opcional F7 |
 | A-10 | RF13 no limita recordatorios por hábito | Se permiten varios; la UI ofrece uno por hábito por simplicidad |
 
 ## Alternativas descartadas
@@ -139,6 +143,6 @@ Cuando ERS y CU/HU se contradicen, prevalece el ERS y la contradicción se regis
 - **Eliminación física de hábitos**: incumple RF6/RF7 y rompe RF12/HU-10.
 - **Solo registrar suscripciones sin enviar push**: incumple RF14 Esencial.
 - **Filtrado y búsqueda en cliente**: incumple paginación y rendimiento de HU-15/HU-16.
-- **Guardar favoritos en MongoDB dentro del documento de contenido**: rompe el aislamiento
-  por estudiante y la idempotencia simple.
+- **Guardar favoritos o vistos en MongoDB dentro del documento de contenido**: rompe el
+  aislamiento por estudiante y la idempotencia simple.
 - **Microservicios**: costo operativo sin beneficio para el equipo y alcance.

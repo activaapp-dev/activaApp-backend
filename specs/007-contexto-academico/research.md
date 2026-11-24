@@ -6,7 +6,7 @@
 
 **Decisión**: no persistir el modo; calcularlo en cada consulta desde los períodos.
 
-**Razón**: evita jobs de transición y estados obsoletos. RF29 solo requiere mostrarlo.
+**Razón**: evita jobs de transición y estados obsoletos. RF32 solo requiere mostrarlo.
 
 ### D2. Prioridad de modos
 
@@ -16,17 +16,17 @@
 
 ### D3. Regla de Recuperación
 
-**Decisión**: `PERIODO` en curso o con inicio a ≤3 días.
+**Decisión**: un período fuera de `ALERTA` en curso o con inicio a ≤3 días.
 
 **Razón**: el ERS no fija el umbral; el spec del equipo usa 3 días. Se aísla como constante
 para ajustarlo sin tocar el resto.
 
 ### D4. Validaciones
 
-**Decisión**: `inicio <= fin`, sin solapamiento del mismo tipo por usuario, nombre
-obligatorio.
+**Decisión**: `inicio <= fin`, solapamientos permitidos y `titulo` obligatorio.
 
-**Razón**: evita ambigüedad al calcular el modo y datos duplicados.
+**Razón**: el spec permite solapamientos y resuelve la ambigüedad con la prioridad de modo;
+bloquearlos impediría representar períodos reales que se cruzan.
 
 ## Conflictos
 

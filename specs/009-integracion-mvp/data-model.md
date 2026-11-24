@@ -117,45 +117,74 @@ America/Bogota. Se crea de forma perezosa con defaults al primer acceso.
 `activa`. Varias suscripciones por usuario (varios navegadores); se desactivan las que
 devuelvan 404/410 del servicio push.
 
-### `favoritos` (nuevo, V2 — RF19 Ideal)
+### `contenido_visto` (nuevo, V3 — RF19/RF21 Ideal)
 
-`usuario_id`, `contenido_id` (ObjectId de Mongo como CHAR(24)), `created_at`.
-PK compuesta `(usuario_id, contenido_id)` para idempotencia; FK a usuarios con CASCADE.
-Índice `(usuario_id, created_at)`.
+| Campo | Tipo | Regla |
+|-------|------|-------|
+| usuario_id | BIGINT FK usuarios | dueño del registro |
+| contenido_id | VARCHAR(24) | ObjectId de Mongo |
+| visto_en | TIMESTAMP NULL | RF21; null = no visto |
+| favorito | BOOLEAN | default false (RF19) |
+| favorito_en | TIMESTAMP NULL | cuándo se marcó favorito |
 
-## MongoDB (microcontenidos)
+PK `(usuario_id, contenido_id)` para idempotencia; índices `(usuario_id, visto_en)` y
+`(usuario_id, favorito)`. En el MCBD la tabla es `CONTENIDO_VISTO` y usa
+`idUsuario`/`id_contenido`; el tipo de `usuario_id` debe coincidir con `usuarios.id`
+(BIGINT). La V2 aplicada crea `favoritos`; la V3 debe crear o evolucionar esta tabla sin
+editar V1/V2.
 
-Colección `microcontenidos`:
+## MongoDB (microcontenidos y categorias)
+
+### `microcontenidos`
 
 ```json
 {
   "_id": "ObjectId",
+  "id_contenido": "string",
   "titulo": "Hidratación durante el estudio",
   "cuerpo": "Texto completo...",
-  "resumen": "Primeras 150 palabras o extracto",
-  "categoria": "ALIMENTACION",
+  "tipo": "tip",
+  "categoria_id": "alimentacion",
+  "categoria_nombre": "Alimentación",
   "fuente": "OMS",
-  "fuente_url": "https://...",
-  "tipo": "TIP",
-  "visible_estudiantes": true,
   "activo": true,
-  "creado_por": "ADMIN",
-  "creado_en": "ISODate",
-  "actualizado_en": "ISODate"
+  "visible_estudiantes": true,
+  "publicado_en": "ISODate",
+  "tags": ["hidratación", "agua"],
+  "url_media": null
 }
 ```
 
-- `categoria`: `ALIMENTACION` \| `ACTIVIDAD_FISICA` \| `DESCANSO` \| `ESTUDIO`.
-- `tipo`: `TIP` \| `RUTINA` \| `CONSEJO` \| `MOTIVACIONAL`.
-- `fuente`: obligatoria para `TIP`, `RUTINA` y `CONSEJO` (RF18, HU-15 CA1).
-- Índices: `{activo:1, visible_estudiantes:1, categoria:1, creado_en:-1}` y
-  `{activo:1, visible_estudiantes:1, tipo:1, creado_en:-1}`.
-- Búsqueda por palabra clave: índice de texto sobre `titulo` y `cuerpo` (o regex
-  case-insensitive con límite; se elige texto en implementación).
+- `tipo`: `tip` \| `rutina` \| `frase` (minúsculas, como Notion).
+- `fuente`: obligatoria para `tip` y `rutina`; opcional para `frase` (RF18).
+- `categoria_id` referencia `categorias.id_categoria`; `categoria_nombre` se denormaliza.
+- `visible_estudiantes` es independiente de `activo`.
+- Sin `resumen`; la vista previa del listado se calcula desde `cuerpo`.
+- Límites: `titulo` ≤120 caracteres; `cuerpo` ≤1000 caracteres.
+- Índices: `{activo:1,visible_estudiantes:1,categoria_id:1,publicado_en:-1}`,
+  `{activo:1,visible_estudiantes:1,tipo:1,publicado_en:-1}`; índice de texto sobre
+  `titulo`/`cuerpo` si se usa `$text`.
 - Los inactivos/ocultos se excluyen en todas las consultas de estudiante y devuelven 404
   por identificador.
-- `resumen` se calcula al publicar (máximo 150 palabras) para que el listado no envíe el
-  cuerpo completo.
+
+### `categorias`
+
+```json
+{
+  "_id": "ObjectId",
+  "id_categoria": "alimentacion",
+  "nombre": "Alimentación",
+  "descripcion": "Contenido sobre alimentación saludable",
+  "icono_url": "https://...",
+  "orden": 1,
+  "activo": true,
+  "total_contenidos": 12
+}
+```
+
+- `id_categoria` es la referencia usada por `microcontenidos.categoria_id`.
+- `nombre` se copia a `microcontenidos.categoria_nombre` al publicar/editar.
+- Índice único en `id_categoria`; índice `{activo:1,orden:1}`.
 
 ## Relaciones
 
@@ -166,7 +195,7 @@ usuarios 1─N recordatorios N─1 habitos
 usuarios 1─1 preferencias_notificacion
 usuarios 1─N notificaciones_enviadas N─1 recordatorios
 usuarios 1─N push_subscriptions
-usuarios 1─N favoritos N─1 microcontenidos (referencia lógica)
+usuarios 1─N contenido_visto N─1 microcontenidos (referencia lógica)
 usuarios 1─N refresh_tokens
 usuarios 1─N password_reset_tokens
 ```
@@ -180,11 +209,18 @@ usuarios 1─N password_reset_tokens
 5. Las contraseñas y tokens se almacenan hasheados; los logs no incluyen PII ni claves push.
 6. Las fechas de negocio (`fecha` de registro, conteo diario, ventana de 6 meses) usan
    America/Bogota.
+7. `contenido_id` se valida contra Mongo antes de guardar el visto/favorito; desmarcar
+   visto no elimina el favorito y viceversa.
+8. Solo se exponen contenidos con `activo=true` y `visible_estudiantes=true`; el detalle
+   de uno oculto/inactivo devuelve 404.
 
 ## Migraciones previstas
 
-- `V2__auth_refresh_and_habits.sql`: `refresh_tokens`, `habitos.nombre_normalizado`,
+- `V2__auth_refresh_and_habits.sql` (aplicada): `refresh_tokens`, `habitos.nombre_normalizado`,
   índices, `recordatorios.mensaje`, `recordatorios.updated_at`,
   `preferencias_notificacion.updated_at`, `notificaciones_enviadas.estado/motivo`,
-  `push_subscriptions.updated_at/activa`, `favoritos`.
-- Datos semilla de microcontenidos vía script de aplicación (no Flyway, por ser Mongo).
+  `push_subscriptions.updated_at/activa`, `favoritos`. No editar esta migración.
+- `V3__contenido_visto.sql` (prevista): crea/evoluciona `contenido_visto` con
+  `visto_en`, `favorito`, `favorito_en`, PK e índices; migra los datos de `favoritos`.
+- Datos semilla de `microcontenidos` y `categorias` vía script de aplicación (no Flyway,
+  por ser Mongo).

@@ -66,7 +66,7 @@ plan de integración 009 lo incluye en F3.
 **Decisión**: no persistir el modo; calcularlo al consultar a partir de `periodos_academicos`
 en zona `America/Bogota`.
 
-**Razón**: RF28 exige recálculo inmediato al editar fechas; derivarlo evita inconsistencias.
+**Razón**: RF29 exige recálculo inmediato al editar fechas; derivarlo evita inconsistencias.
 
 ### D8. Frontend sin kit de UI
 

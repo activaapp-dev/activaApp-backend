@@ -14,8 +14,9 @@
 ActivaApp es una aplicación web para estudiantes que busca convertir conocimiento sobre
 hábitos saludables en acciones diarias. El MVP cubre los requisitos funcionales
 **Esenciales** de los módulos de usuario, hábitos, seguimiento, recordatorios,
-contenidos, administración, contexto académico y racha. El asistente de IA (RF21/RF22),
-la comparación mensual (RF12) y los favoritos (RF19) quedan fuera de esta línea base.
+contenidos, administración, contexto académico y racha. El asistente de IA (RF22–RF23) y
+la comparación mensual (RF12) quedan fuera de esta línea base; los favoritos (RF19) y el
+marcado como visto (RF21) son fases opcionales.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -69,7 +70,8 @@ estado "cumplido", lo edita sin perder el registro y lo elimina conservando hist
 Como estudiante quiero ver mi porcentaje de cumplimiento semanal general y por hábito, y
 consultar mi historial de los últimos 6 meses.
 
-**Why this priority**: Sin retroalimentación el usuario abandona la app (RF9–RF11).
+**Why this priority**: Sin retroalimentación el usuario abandona la app (RF9–RF12; RF12 es
+Ideal y opcional).
 
 **Independent Test**: Con registros de prueba, el resumen semanal y el historial reflejan
 exactamente los días cumplidos y el rango desde el registro si la cuenta es nueva.
@@ -102,18 +104,18 @@ hábito; el sistema respeta esas preferencias en la cola de envío.
 
 ### User Story 5 - Consumir micro-contenidos (Priority: P2)
 
-Como estudiante quiero ver tips y rutinas breves filtrables por categoría, con fuente
-científica, y recibir mensajes motivacionales.
+Como estudiante quiero ver tips, rutinas y frases breves filtrables por categoría, con
+fuente, y recibir mensajes motivacionales; opcionalmente marco favoritos y vistos.
 
-**Independent Test**: La lista de contenidos se filtra por categoría y solo muestra
-contenidos activos y visibles para estudiantes.
+**Independent Test**: La lista se filtra por categoría, solo muestra contenidos activos y
+visibles, y los favoritos/vistos se conservan entre sesiones sin ocultar el contenido.
 
 ---
 
 ### User Story 6 - Administrar contenidos (Priority: P2)
 
 Como administrador quiero crear, editar, eliminar, clasificar y ocultar micro-contenidos,
-y que solo mi rol pueda publicarlos.
+y que solo mi rol pueda publicarlos (RF24–RF28).
 
 **Independent Test**: Un administrador crea y desactiva un contenido; un estudiante recibe
 403 al intentar crear contenidos.
@@ -169,26 +171,34 @@ rompe salvo que esté dentro de un período protegido.
 - **FR-009 (RF9)**: Resumen visual de porcentaje semanal general.
 - **FR-010 (RF10)**: Estadísticas semanales por hábito.
 - **FR-011 (RF11)**: Historial de los últimos 6 meses, filtrable por hábito.
+- **FR-012 (RF12)**: Comparación mensual de progreso de los seis meses calendario anteriores
+  (Ideal; fuera de línea base).
 - **FR-013 (RF13)**: Recordatorios por hábito con hora y días.
 - **FR-014 (RF14)**: Envío de notificaciones push web con permiso del usuario.
 - **FR-015 (RF15)**: Activar/desactivar notificaciones global o por hábito.
 - **FR-016 (RF16)**: Límite diario de notificaciones (máximo 5, configurable).
 - **FR-017 (RF17)**: Micro-contenidos filtrables por categoría.
 - **FR-018 (RF18)**: Consejos con fuente de respaldo científico.
+- **FR-019 (RF19)**: Marcar/desmarcar microcontenidos como favoritos y acceder a una sección
+  dedicada (Ideal; fase opcional).
 - **FR-020 (RF20)**: Contenido motivacional.
-- **FR-023 (RF23)**: Administrador crea micro-contenidos con título, cuerpo, categoría y fuente.
-- **FR-024 (RF24)**: Administrador edita micro-contenidos.
-- **FR-025 (RF25)**: Administrador elimina micro-contenidos.
-- **FR-026 (RF26)**: Administrador clasifica, controla visibilidad y activa/desactiva.
-- **FR-027 (RF27)**: Solo ADMINISTRADOR puede crear/publicar contenidos.
-- **FR-028 (RF28)**: Estudiante agrega, modifica o elimina fechas de su calendario.
-- **FR-029 (RF29)**: Activación automática de modo Normal/Alerta/Recuperación.
-- **FR-030 (RF30)**: Mensajes adaptativos y reducción de exigencia en alta carga.
-- **FR-031 (RF31)**: Panel muestra modo activo y próximo cambio.
-- **FR-032 (RF32)**: Contador de racha y récord histórico.
-- **FR-033 (RF33)**: Alerta cuando la racha está en riesgo al final del día.
-- **FR-034 (RF34)**: Mensaje empático al perder la racha.
-- **FR-035 (RF35)**: Protección de racha durante alta carga académica.
+- **FR-021 (RF21)**: Marcar/desmarcar y persistir microcontenidos como vistos, con indicador
+  visual sin ocultarlos (Ideal; fase opcional).
+- **FR-022 (RF22)**: Chatbot de consulta sobre hábitos saludables (Ideal; fuera de línea base).
+- **FR-023 (RF23)**: Recomendaciones personalizadas por IA (Ideal; fuera de línea base).
+- **FR-024 (RF24)**: Administrador crea micro-contenidos con título, cuerpo, categoría y fuente.
+- **FR-025 (RF25)**: Administrador edita micro-contenidos.
+- **FR-026 (RF26)**: Administrador elimina micro-contenidos.
+- **FR-027 (RF27)**: Administrador clasifica, controla visibilidad y activa/desactiva.
+- **FR-028 (RF28)**: Solo ADMINISTRADOR puede crear/publicar contenidos.
+- **FR-029 (RF29)**: Estudiante agrega, modifica o elimina fechas de su calendario.
+- **FR-030 (RF30)**: Activación automática de modo Normal/Alerta/Recuperación.
+- **FR-031 (RF31)**: Mensajes adaptativos y reducción de exigencia en alta carga.
+- **FR-032 (RF32)**: Panel muestra modo activo y próximo cambio.
+- **FR-033 (RF33)**: Contador de racha y récord histórico.
+- **FR-034 (RF34)**: Alerta cuando la racha está en riesgo al final del día.
+- **FR-035 (RF35)**: Mensaje empático al perder la racha.
+- **FR-036 (RF36)**: Protección de racha durante alta carga académica.
 
 ### Non-Functional Requirements (resumen)
 
@@ -212,7 +222,9 @@ rompe salvo que esté dentro de un período protegido.
 - **NotificacionEnviada**: bitácora para respetar el límite diario.
 - **PeriodoAcademico**: rango de alta carga del calendario personal.
 - **Racha**: contador y récord por estudiante.
-- **Microcontenido**: documento Mongo con categoría, fuente y visibilidad.
+- **Microcontenido**: documento Mongo con tipo, categoría, fuente, visibilidad y publicación.
+- **Categoria**: catálogo Mongo de categorías de contenidos.
+- **ContenidoVisto**: registro MySQL de favorito/visto por usuario y contenido.
 
 ## Success Criteria *(mandatory)*
 
@@ -228,5 +240,6 @@ rompe salvo que esté dentro de un período protegido.
   solo si `APP_RESET_EXPOSE_TOKEN=true`.
 - Las notificaciones push usan Web Push/VAPID; el navegador debe tener permiso y estar abierto.
 - La zona horaria de negocio es `America/Bogota`.
-- Los micro-contenidos viven en MongoDB; el resto del dominio en MySQL.
+- Los micro-contenidos y las categorías viven en MongoDB; favoritos y vistos en MySQL.
+- El listado de contenidos no almacena `resumen`; la vista previa se calcula desde `cuerpo`.
 - No hay modo invitado ni aplicación móvil nativa.

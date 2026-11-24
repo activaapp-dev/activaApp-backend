@@ -2,7 +2,7 @@
 
 **Feature Branch**: `003-seguimiento-progreso` · **Status**: Draft
 
-**Input**: ERS §4.3 y RF9–RF11 · Casos de uso Subsistema 3.
+**Input**: ERS §4.3 y RF9–RF12 · Casos de uso Subsistema 3.
 
 ## User Scenarios & Testing
 

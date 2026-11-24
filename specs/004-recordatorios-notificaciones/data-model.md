@@ -48,7 +48,7 @@ sin borrar recordatorios ni sobrescribir sus estados individuales (A-12/A-13).
 | id | BIGINT PK | auto |
 | usuario_id | BIGINT FK | destinatario |
 | recordatorio_id | BIGINT FK | SET NULL |
-| tipo | VARCHAR(30) | `RECORDATORIO`, `RACHA`, ... |
+| tipo | VARCHAR(30) | `RECORDATORIO`, `RACHA_RIESGO`, `MOTIVACIONAL` |
 | estado | VARCHAR(20) | `ENVIADA`, `OMITIDA`, `ERROR` |
 | motivo | VARCHAR(40) | `LIMITE`, `SIN_PERMISO`, `GLOBAL_OFF`, `HABITO_OFF`, `SIN_SUSCRIPCION`, `ERROR_PUSH` |
 | enviada_en | TIMESTAMP | fecha/hora Bogotá |
