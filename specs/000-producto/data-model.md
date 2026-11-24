@@ -47,8 +47,8 @@
 | usuario_id | BIGINT FK usuarios | dueño |
 | nombre | VARCHAR(120) | obligatorio |
 | categoria | VARCHAR(30) | ALIMENTACION / ACTIVIDAD_FISICA / DESCANSO / ESTUDIO |
-| frecuencia | VARCHAR(20) | DIARIA / SEMANAL / PERSONALIZADA |
-| dias_semana | VARCHAR(20) NULL | CSV ISO para SEMANAL/PERSONALIZADA |
+| frecuencia | VARCHAR(20) | DIARIA / SEMANAL |
+| dias_semana | VARCHAR(20) NULL | CSV ISO ordenado para SEMANAL; vacío en DIARIA |
 | duracion_dias | INT NULL | duración objetivo |
 | activo | BOOLEAN | default true |
 | created_at / updated_at | TIMESTAMP | |
@@ -61,14 +61,14 @@
 | Columna | Tipo | Reglas |
 |---------|------|--------|
 | id | BIGINT PK | |
-| habito_id | BIGINT FK habitos | |
+| habito_id | BIGINT FK habitos | ON DELETE RESTRICT (V5) |
 | frecuencia | VARCHAR(20) | versión vigente |
 | dias_semana | VARCHAR(20) NULL | versión vigente |
 | vigente_desde | DATE | inicio de la versión |
 | vigente_hasta | DATE NULL | null = versión actual |
 
-Regla: al editar frecuencia se cierra la versión anterior (`vigente_hasta = hoy-1`) y se
-inserta una nueva. Nunca se actualizan registros pasados (RF6/RF7).
+Regla: al editar frecuencia se cierra la versión anterior (`vigente_hasta = hoy`) y se
+inserta una nueva con `vigente_desde = hoy`. Nunca se actualizan registros pasados (RF6/RF7).
 
 ### registros_habito
 

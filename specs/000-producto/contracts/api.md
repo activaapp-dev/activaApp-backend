@@ -76,19 +76,22 @@ En dev, si `APP_RESET_EXPOSE_TOKEN=true`, incluye `dev_token`.
 
 ### PUT `/habitos/{id}` · DELETE `/habitos/{id}`
 
-`200` actualizado · `204` eliminado (soft delete). Solo el dueño; `404` si no existe.
+`200` actualizado · `204` eliminado sin cuerpo (soft delete); el front muestra
+"Hábito eliminado correctamente.". Solo el dueño; `404` si no existe.
 
-### POST `/habitos/{id}/registros`
+### PUT `/habitos/{id}/registros/{fecha}`
 
 ```json
-{"fecha":"2026-11-11","cumplido":true}
+{"cumplido":true}
 ```
 
-`200` → `{habito_id, fecha, cumplido}` (idempotente por hábito+fecha).
+`200` → `{habito_id, fecha, cumplido}` (idempotente por hábito+fecha). La fecha va en la
+ruta; el front envía hoy en Bogotá por defecto y admite backdating dentro de
+`[hoy.minusMonths(6), hoy]`. Fuera de rango → `400`; hábito ajeno o eliminado → `404`.
 
 ### GET `/habitos/{id}/registros?desde=2026-05-11&hasta=2026-11-11`
 
-`200` → `[{fecha, cumplido}]` (máximo 6 meses).
+`200` → `[{fecha, cumplido}]` (máximo 6 meses; permite hábito propio eliminado).
 
 ## Seguimiento (RF9–RF11)
 

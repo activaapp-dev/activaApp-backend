@@ -217,7 +217,8 @@ activaApp-backend/
 |   |   |       |       |-- V1__schema.sql
 |   |   |       |       |-- V2__auth_refresh_and_habits.sql
 |   |   |       |       |-- V3__habits_fk_restrict.sql
-|   |   |       |       +-- V4__racha_habito_fk_restrict.sql
+|   |   |       |       |-- V4__racha_habito_fk_restrict.sql
+|   |   |       |       +-- V5__habito_programaciones_fk_restrict.sql
 |   |   |       |-- application.yml
 |   |   |       +-- application-prod.yml
 |   |   +-- test
@@ -353,15 +354,15 @@ Estos archivos aún no existen. Se crean solo por iteraciones autorizadas.
 | `backend/src/main/java/com/activaapp/habito/entity/Habito.java` | pendiente | T207 |
 | `backend/src/main/java/com/activaapp/habito/entity/Categoria.java` | pendiente | T207 |
 | `backend/src/main/java/com/activaapp/habito/entity/Frecuencia.java` | pendiente | T207 |
-| `backend/src/main/java/com/activaapp/habito/entity/RegistroCumplimiento.java` | pendiente | T207 |
-| `backend/src/main/java/com/activaapp/habito/entity/CambioProgramacion.java` | pendiente | T207 |
+| `backend/src/main/java/com/activaapp/habito/entity/HabitoProgramacion.java` | pendiente | T207 |
+| `backend/src/main/java/com/activaapp/habito/entity/RegistroHabito.java` | pendiente | T207 |
 | `backend/src/main/java/com/activaapp/habito/repository/HabitoRepository.java` | pendiente | T208 |
-| `backend/src/main/java/com/activaapp/habito/repository/RegistroCumplimientoRepository.java` | pendiente | T208 |
-| `backend/src/main/java/com/activaapp/habito/repository/CambioProgramacionRepository.java` | pendiente | T208 |
+| `backend/src/main/java/com/activaapp/habito/repository/HabitoProgramacionRepository.java` | pendiente | T208 |
+| `backend/src/main/java/com/activaapp/habito/repository/RegistroHabitoRepository.java` | pendiente | T208 |
 | `backend/src/main/java/com/activaapp/habito/dto/CrearHabitoRequest.java` | pendiente | T209 |
 | `backend/src/main/java/com/activaapp/habito/dto/ActualizarHabitoRequest.java` | pendiente | T209 |
 | `backend/src/main/java/com/activaapp/habito/dto/HabitoResponse.java` | pendiente | T209 |
-| `backend/src/main/java/com/activaapp/habito/dto/RegistroCumplimientoResponse.java` | pendiente | T209 |
+| `backend/src/main/java/com/activaapp/habito/dto/RegistroHabitoResponse.java` | pendiente | T209 |
 | `backend/src/main/java/com/activaapp/habito/dto/EstadisticasHabitoResponse.java` | pendiente | T209 |
 | `backend/src/main/java/com/activaapp/habito/service/HabitoService.java` | pendiente | T210-T214 |
 | `backend/src/main/java/com/activaapp/habito/controller/HabitoController.java` | pendiente | T215 |
