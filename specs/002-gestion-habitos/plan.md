@@ -16,7 +16,8 @@ ofrece lista, formulario, confirmación y toggle diario.
 
 - **Backend**: Java 17, Spring Boot 3.3.5, Spring Data JPA, Validation, Flyway.
 - **Frontend**: React 18, React Router 6, Axios.
-- **Storage**: MySQL `habitos`, `habito_programaciones`, `registros_habito`.
+- **Storage**: MySQL `habitos`, `habito_programaciones`, `registros_habito`, `rachas`;
+  FKs de hábito/registro/recordatorio/racha en `ON DELETE RESTRICT` (V3/V4).
 - **Zona horaria**: America/Bogota para la fecha de cumplimiento y la ventana de 6 meses.
 
 ## Constitution Check
@@ -41,6 +42,7 @@ frontend/src/pages/habitos/
   activo, eliminado_en.
 - `HabitoProgramacion`: versión de frecuencia/días con `vigente_desde`/`vigente_hasta`.
 - `RegistroHabito`: único por hábito+fecha; `cumplido` booleano.
+- `RachaHabito`: única por hábito (1:1 con `Habito`); FK en `ON DELETE RESTRICT`.
 - `HabitoService`: listar con `cumplido_hoy`; crear con nombre único; editar cerrando la
   programación vigente; eliminar lógicamente y desactivar recordatorios; upsert/toggle de
   cumplimiento.
