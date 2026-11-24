@@ -7,18 +7,19 @@
 
 ## Summary
 
-Implementar recordatorios por hábito, preferencias globales/individuales, límite diario y
-envío real de Web Push con VAPID. Un scheduler por minuto evalúa recordatorios en
-America/Bogota y registra cada envío u omisión con su motivo. El frontend gestiona permisos
-del navegador, formulario, toggles y límite.
+Implementar recordatorios por hábito, preferencias en dos niveles (global, hábito y
+recordatorio), límite diario 1–10 y envío real de Web Push con VAPID. Un scheduler por minuto
+evalúa recordatorios en America/Bogota con orden determinista y registra cada envío u omisión
+con su motivo. El frontend gestiona permisos del navegador, formulario, toggles y límite.
 
 ## Technical Context
 
 - **Backend**: Java 17, Spring Boot 3.3.5, JPA, Validation, Scheduler, Web Push (VAPID).
 - **Frontend**: React 18, Service Worker, Push API, Notification API.
 - **Storage**: MySQL `recordatorios`, `preferencias_notificacion`,
-  `notificaciones_enviadas`, `push_subscriptions`.
-- **Zona horaria**: America/Bogota; reinicio del conteo a las 00:00.
+  `preferencias_habito_notificacion` (V3), `notificaciones_enviadas`,
+  `push_subscriptions`.
+- **Zona horaria**: America/Bogota fija, sin DST; reinicio del conteo a las 00:00.
 
 ## Constitution Check
 
@@ -40,24 +41,27 @@ frontend/public/sw.js
 ### Backend
 
 - `Recordatorio`: hábito, usuario, mensaje, hora, días ISO, activo.
-- `PreferenciaNotificacion`: interruptor global y `limite_diario` 1–5 (default 5).
+- `PreferenciaNotificacion`: interruptor global y `limite_diario` 1–10 (default 5).
+- `PreferenciaHabitoNotificacion`: interruptor por hábito (V3).
 - `NotificacionEnviada`: estado `ENVIADA|OMITIDA|ERROR` y motivo.
 - `PushSubscription`: endpoint, p256dh, auth, activa.
-- `RecordatorioService`: CRUD, toggles, preferencias y `puedeEnviar()`.
+- `RecordatorioService`: CRUD, toggles en dos niveles, preferencias y `puedeEnviar()`.
 - `PushService`: envía con VAPID; 404/410 desactiva suscripción.
-- `NotificacionScheduler`: cada minuto; evalúa día/hora Bogotá; omite y registra.
-- `RecordatorioController`: CRUD, preferencias, suscripciones e historial.
+- `NotificacionScheduler`: cada minuto; evalúa día/hora Bogotá, ordena por hora/ID y registra
+  omisiones sin reprogramarlas.
+- `RecordatorioController`: CRUD, preferencias, toggles por hábito/recordatorio,
+  suscripciones e historial.
 
 ### Frontend
 
-- Página Recordatorios: formulario (mensaje, hora, días), toggles global/por hábito, límite,
-  estado de permiso y registro de suscripción.
+- Página Recordatorios: formulario (mensaje, hora, días), toggles global/hábito/recordatorio,
+  límite, estado de permiso y registro de suscripción.
 - `sw.js`: recibe push y abre la app en el hábito correspondiente.
 
 ## Phases
 
-1. Tests: validaciones, toggles, límite, omisiones y suscripciones.
-2. Entidades, repositorios y migración V2.
+1. Tests: validaciones, toggles en dos niveles, límite 1–10, omisiones y suscripciones.
+2. Entidades, repositorios y migración V3 (`preferencias_habito_notificacion`).
 3. Servicios de recordatorio y preferencias.
 4. `PushService`, scheduler y bitácora.
 5. Controlador y endpoints.
@@ -66,8 +70,9 @@ frontend/public/sw.js
 
 ## Testing
 
-- Reloj fijo: 5 envíos, sexto omitido; reinicio a medianoche.
-- Global off, hábito off, sin permiso, sin suscripción y push exitoso.
+- Reloj fijo: 5 envíos, sexto omitido; reinicio a medianoche; rango aceptado 1–10.
+- Orden por hora/ID y omisiones no reprogramadas.
+- Global off, hábito off, recordatorio off, sin permiso, sin suscripción y push exitoso.
 - Rotación de suscripciones y desactivación ante 404/410.
 - Mensajes exactos y códigos de error.
 
@@ -75,10 +80,23 @@ frontend/public/sw.js
 
 | Riesgo | Mitigación |
 |--------|------------|
-| A-3/A-4 límites contradictorios | Constante configurable 1–5 y aclaración registrada |
+| Límite interpretado como tope de activos | Documentado: solo se limita el envío; el sexto se guarda |
 | Navegador cerrado | Web Push no garantiza entrega; registrar omisión |
 | Claves push en logs | Excluir del logger y de la bitácora |
 | Scheduler duplicado en varias instancias | Lock o `ShedLock` cuando haya más de una instancia |
+| Estado de hábito y recordatorio divergentes | Tabla V3 separada; apagar hábito no sobrescribe recordatorios |
+
+## Decisiones cerradas con QA/PO
+
+La matriz completa está en `spec.md`. No quedan pendientes:
+
+- **A-3**: sin tope de activos; se limita el envío.
+- **A-7**: rango 1–10, default 5.
+- **A-9**: `America/Bogota` fija, 00:00, sin DST.
+- **A-10**: hora ascendente y desempate por ID.
+- **A-12**: dos niveles independientes; envío efectivo AND.
+- **A-5/A-15**: catálogo mínimo; sin confirmaciones para toggles ni límite.
+- **Eliminación**: soft delete del hábito; recordatorios inactivos; historial conservado.
 
 ## Out of Scope
 

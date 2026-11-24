@@ -4,28 +4,43 @@
 
 ## Phase 1 — Tests
 
-- [ ] T401 [P] [US1] Validación de mensaje, hora `HH:MM` y días; hábito propio
-- [ ] T402 [P] [US2] Preferencia global off prevalece; toggle por hábito persiste
-- [ ] T403 [P] [US3] Límite 1–5/default 5, rechazo fuera de rango y reinicio a medianoche
-- [ ] T404 [P] [US4] Envío con nombre de hábito; omisiones por límite, permiso y suscripción
+- [ ] T401 [P] [US1] Validación de mensaje, hora `HH:MM` y días; diaria = `1,2,3,4,5,6,7`; hábito propio
+- [ ] T402 [P] [US2] Dos niveles: global off prevalece; toggle por hábito y por recordatorio persisten de forma independiente
+- [ ] T403 [P] [US3] Límite 1–10/default 5 (D2, A-7), rechazo fuera de rango y reinicio a medianoche Bogotá
+- [ ] T404 [P] [US4] Envío con mensaje configurado y nombre de hábito; omisiones por límite, permiso, hábito y suscripción; orden hora/ID sin reprogramación
 - [ ] T405 [P] [US4] Rotación de suscripciones y desactivación ante 404/410
 
 ## Phase 2 — Implementación
 
-- [ ] T406 [P] Entidades `Recordatorio`, `PreferenciaNotificacion`, `NotificacionEnviada`,
-      `PushSubscription` + repositorios
+- [ ] T406 [P] Entidades `Recordatorio`, `PreferenciaNotificacion`,
+      `PreferenciaHabitoNotificacion`, `NotificacionEnviada`, `PushSubscription` +
+      repositorios
 - [ ] T407 [US1] `RecordatorioService` CRUD con mensaje/hora/días
-- [ ] T408 [US2] Preferencias global y por hábito; `PATCH` de estado
-- [ ] T409 [US3] `PuedeEnviarService` con conteo diario Bogotá y límite 1–5
+- [ ] T408 [US2] Preferencias global, por hábito y por recordatorio; `PATCH` de estado en ambos niveles
+- [ ] T409 [US3] `PuedeEnviarService` con conteo diario Bogotá y límite 1–10
 - [ ] T410 [US4] `PushService` VAPID, envío, 404/410 y bitácora estado/motivo
 - [ ] T411 [US4] Scheduler por minuto y endpoint de suscripciones
 - [ ] T412 [US1-4] `RecordatorioController` y endpoint de historial
-- [ ] T413 [US1-4] Página Recordatorios: permiso, formulario, toggles y límite
+- [ ] T413 [US1-4] Página Recordatorios: permiso, formulario, toggles en dos niveles y límite
 - [ ] T414 [US4] Service worker `frontend/public/sw.js` y registro de suscripción
+- [ ] T415 [US2] Migración V3: tabla `preferencias_habito_notificacion`
+- [ ] T416 [US2] Endpoint `PATCH /recordatorios/habitos/{habito_id}/estado`
+- [ ] T417 [US4] Orden determinista `hora`/ID y registro de omisiones sin reprogramación
 
 ## Dependencies
 
-T406 → T407 → T408 → T409 → T410 → T411 → T412 → T413. T414 en paralelo tras T411.
+T406 → T407 → T408 → T409 → T410 → T411 → T412 → T413. T415 → T408/T416. T414 y T417
+en paralelo tras T411.
+
+## Decisiones cerradas
+
+- **A-3**: sin tope de activos; se limita el envío y se registra `LIMITE`.
+- **A-7**: rango 1–10, default 5; RF16 “máximo 5” se interpreta como default.
+- **A-9**: `America/Bogota` fija, 00:00, sin DST.
+- **A-10**: hora ascendente y desempate por ID; omitidos sin reprogramación.
+- **A-12**: dos niveles independientes; envío efectivo = global AND hábito AND recordatorio.
+- **A-5/A-15**: catálogo mínimo; sin confirmaciones para toggles ni límite.
+- **Eliminación**: soft delete del hábito; recordatorios inactivos; historial conservado.
 
 ## Checkpoint
 
