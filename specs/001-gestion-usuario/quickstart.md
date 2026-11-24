@@ -12,13 +12,15 @@ Backend con MySQL y migraciones aplicadas; variables `JWT_SECRET`, `SMTP_*` y
    registrada.".
 3. **Contraseña débil** → 400 con el mensaje de complejidad; confirmación distinta → 400
    "Las contraseñas no coinciden".
-4. **Doble envío** → una cuenta y una sesión.
+4. **Doble envío** → una cuenta y una sesión: primero 201, segundo 409 "Este correo ya tiene
+   una cuenta registrada." sin otro token.
 5. **Login válido** → 200 con tokens; **credenciales erradas** → 401 "Usuario o contraseña
    inválidos.".
 6. **Cinco fallos** → 429 "Demasiados intentos fallidos. Intente de nuevo en 15 minutos.".
 7. **Inactividad 30 min** → sesión cerrada.
 8. **Refresh** → nuevo par; el token anterior queda revocado; reutilizarlo → 401.
-9. **Recuperación** → 202 con enlace; correo inexistente → 404; token vencido → 400.
+9. **Recuperación** → 202 con enlace; correo inexistente → 404; token vencido → 400; exceso
+   (5/IP/hora o 3/correo/hora) → 429 `RATE_LIMIT_EXCEDIDO` con `Retry-After`.
 10. **Reset exitoso** → 204, mensaje "Contraseña actualizada correctamente." y login con la
     nueva contraseña.
 

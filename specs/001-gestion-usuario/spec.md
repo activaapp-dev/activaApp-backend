@@ -9,7 +9,7 @@
 ### US1 — Registro de estudiante (RF1 / CU01 / HU-01)
 
 **Independent Test**: registro válido crea cuenta, inicia sesión y redirige; duplicado
-devuelve el mensaje exacto sin crear otra cuenta.
+devuelve 409 con el mensaje exacto sin crear otra cuenta ni otra sesión.
 
 1. **Given** nombre, correo nuevo y contraseña válida con confirmación, **When** registro,
    **Then** 201, sesión iniciada y redirección al panel mostrando el nombre.
@@ -24,7 +24,8 @@ devuelve el mensaje exacto sin crear otra cuenta.
 6. **Given** correo existente con otra capitalización o espacios, **When** registro, **Then**
    409 "Este correo ya tiene una cuenta registrada.".
 7. **Given** doble clic o doble envío, **When** llegan dos solicitudes, **Then** se crea una
-   cuenta y una sola sesión.
+   cuenta y una sola sesión: el primer request responde 201 y el segundo 409 "Este correo ya
+   tiene una cuenta registrada." sin emitir otro token.
 8. **Given** fallo del servidor, **When** registro, **Then** "No pudimos completar el
    registro. Intenta nuevamente.".
 
@@ -58,6 +59,9 @@ devuelve el mensaje exacto sin crear otra cuenta.
    actualizada correctamente." y redirección al login; el token no se reutiliza.
 5. **Given** token expirado o usado, **When** lo reutilizo, **Then** 400 "Este enlace ha
    expirado. Solicita uno nuevo.".
+6. **Given** más de 5 solicitudes por IP en una hora o 3 por correo, **When** solicito
+   recuperación, **Then** 429 `RATE_LIMIT_EXCEDIDO` con `Retry-After` y mensaje "Demasiadas
+   solicitudes. Intenta nuevamente más tarde.".
 
 ### Edge Cases
 
@@ -77,7 +81,8 @@ devuelve el mensaje exacto sin crear otra cuenta.
 - **FR-003**: Recuperación con token hasheado de un solo uso y expiración de 30 min; envío
   por SMTP configurable (log en desarrollo).
 - **FR-004**: Contraseñas con BCrypt; sesión cerrada tras 30 min de inactividad (RNF22).
-- **FR-005**: Registro idempotente ante doble envío y unicidad de correo case-insensitive.
+- **FR-005**: Unicidad de correo case-insensitive; ante doble envío se crea una sola cuenta
+  y el segundo request responde 409 sin emitir otra sesión.
 
 ### Key Entities
 
@@ -96,7 +101,8 @@ devuelve el mensaje exacto sin crear otra cuenta.
 ## Assumptions & Conflicts
 
 - A-5: HU-03/CU03 exigen revelar cuando el correo no existe; se sigue Notion y se documenta
-  el riesgo de enumeración.
+  el riesgo de enumeración. Mitigación concreta: 5 solicitudes/IP/hora, 3 por correo/hora,
+  `429 RATE_LIMIT_EXCEDIDO` con `Retry-After` y monitoreo con hash de IP/correo y alerta.
 - A-6: la duración del refresh no está especificada; se adopta 7 días deslizantes,
   configurable y revocable.
 - No hay login social, modo invitado ni verificación de correo en el MVP.

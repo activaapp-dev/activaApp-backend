@@ -19,6 +19,8 @@ Base `/api/v1` según convenciones globales de `../../000-producto/contracts/api
 | Correo existente | 409 | `EMAIL_YA_EXISTE` | "Este correo ya tiene una cuenta registrada." |
 | Error interno | 500 | `REGISTRO_FALLIDO` | "No pudimos completar el registro. Intenta nuevamente." |
 
+El segundo request de un doble envío usa la misma `409 EMAIL_YA_EXISTE` y no emite tokens.
+
 ## POST `/auth/login` (público)
 
 `200` → tokens y datos del usuario.
@@ -46,6 +48,9 @@ Base `/api/v1` según convenciones globales de `../../000-producto/contracts/api
 
 `202` → "Te enviamos un enlace a tu correo para restablecer tu contraseña."
 `404` → "No encontramos una cuenta con ese correo". `400` si el correo es inválido.
+`429 RATE_LIMIT_EXCEDIDO` → "Demasiadas solicitudes. Intenta nuevamente más tarde." con
+`Retry-After` al superar 5 solicitudes/IP/hora o 3 por correo/hora. Logs con hash de IP/correo
+y alerta al exceder el umbral.
 
 ## POST `/auth/reset-password` (público)
 

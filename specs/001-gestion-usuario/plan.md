@@ -72,7 +72,7 @@ frontend/src/context/AuthContext.jsx
 ## Testing
 
 - Unitarios: normalización de correo, complejidad, bloqueo, rotación y reutilización.
-- MockMvc: códigos y mensajes exactos; 409 de duplicado; 429 de bloqueo.
+- MockMvc: códigos y mensajes exactos; 409 del segundo registro; 429 de bloqueo y de rate limit.
 - Integración: registro → login → refresh → logout → login con nueva contraseña.
 - Seguridad: token vencido/revocado; acceso sin token.
 
@@ -80,10 +80,10 @@ frontend/src/context/AuthContext.jsx
 
 | Riesgo | Mitigación |
 |--------|------------|
-| Enumeración de correo en recuperación (A-5) | Mensaje exigido por HU-03; rate limit y monitoreo |
+| Enumeración de correo en recuperación (A-5) | Mensaje exigido por HU-03; 5/IP/hora, 3/correo/hora, `429 RATE_LIMIT_EXCEDIDO`, `Retry-After`, logs con hash y alerta |
 | Refresh mal rotado | Hash, revocación y prueba de reutilización |
 | Reloj y expiraciones | `Clock` inyectable y zona Bogotá |
-| Doble envío de registro | Transacción + unique + manejo de conflicto |
+| Doble envío de registro | Transacción + unique + 409 `EMAIL_YA_EXISTE` al perdedor, sin segunda sesión |
 
 ## Out of Scope
 
