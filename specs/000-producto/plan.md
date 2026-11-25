@@ -66,6 +66,8 @@ specs/000-producto/
 specs/001-gestion-usuario/ ... specs/008-racha-habitos/
 ```
 
+Convención transversal de pruebas: cada módulo espeja su paquete en `backend/src/test/java/com/activaapp/<modulo>/` (`*IntegrationTest`, `*UnitTest`); tests app-wide/cross-cutting pueden quedar en `backend/src/test/java/com/activaapp/`. Detalle por módulo en su `specs/00X-*/plan.md` y casos en `tasks.md`.
+
 ### Source Code (repository root)
 
 ```text
@@ -123,6 +125,7 @@ es REST con JWT.
 - Fundacional: seguridad, errores, migraciones, layout.
 - Módulos en orden de prioridad: usuario → hábitos → seguimiento → recordatorios →
   contenidos/admin → académico → racha.
+- Por módulo: implementar tests (TDD cuando aplique) en `backend/src/test/java/com/activaapp/<modulo>/`, luego código, luego verificar `mvn -f backend/pom.xml test`.
 - Polish: Swagger, seed demo, CI, documentación.
 
 ## Complexity Tracking

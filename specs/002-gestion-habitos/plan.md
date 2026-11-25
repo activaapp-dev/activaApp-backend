@@ -31,8 +31,11 @@ ofrece lista, formulario, confirmación y toggle diario.
 
 ```text
 backend/src/main/java/com/activaapp/habito/{controller,service,repository,entity,dto}
+backend/src/test/java/com/activaapp/habito/
 frontend/src/pages/habitos/
 ```
+
+Convención de tests (módulo): espejar paquete `com.activaapp.<modulo>` en `backend/src/test/java/com/activaapp/<modulo>/`; no mezclar tests de un módulo en la raíz salvo tests transversales/app-wide. Naming: `*IntegrationTest` para MockMvc/contexto Spring, `*UnitTest` para lógica aislada.
 
 ## Design
 
@@ -64,10 +67,15 @@ frontend/src/pages/habitos/
 
 ## Testing
 
-- Unitarios: nombre duplicado case-insensitive, frecuencia semanal sin días, ventana de 6
-  meses, toggle.
-- Integración: editar y eliminar no borran `registros_habito` ni programaciones.
-- Seguridad: hábito de otro usuario → 404; sin token → 401.
+- **Ruta**: `backend/src/test/java/com/activaapp/habito/` (paquete espejo de `src/main`).
+- **Patrón base**: `@SpringBootTest`, `@AutoConfigureMockMvc`, `@ActiveProfiles("test")`; H2/Flyway perfil test; limpiar datos por FK en `@BeforeEach` cuando no se use `@Transactional`.
+- **Comandos**:
+  - módulo: `mvn -f backend/pom.xml -Dtest="com.activaapp.habito.*Test" test`
+  - clase: `mvn -f backend/pom.xml -Dtest=HabitoUs1IntegrationTest test`
+  - suite: `mvn -f backend/pom.xml test`
+- **Unitarios**: nombre duplicado case-insensitive, frecuencia semanal sin días, ventana de 6 meses, toggle.
+- **Integración**: editar y eliminar no borran `registros_habito` ni programaciones.
+- **Seguridad**: hábito de otro usuario → 404; sin token → 401.
 
 ## Risks
 

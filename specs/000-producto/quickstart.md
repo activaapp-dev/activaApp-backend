@@ -64,9 +64,19 @@ curl -X POST http://localhost:8080/api/v1/habitos \
 ## 6. Tests y build
 
 ```bash
+# Suite completa backend
 cd backend && mvn test
+
+# Solo un módulo (ejemplo hábitos)
+cd backend && mvn -Dtest="com.activaapp.habito.*Test" test
+
+# Clase específica
+cd backend && mvn -Dtest=HabitoUs1IntegrationTest test
+
 cd frontend && npm run lint && npm run build
 ```
+
+Convención: tests por módulo en `backend/src/test/java/com/activaapp/<modulo>/`, espejando paquete de `src/main`; tests transversales/app-wide en `backend/src/test/java/com/activaapp/`.
 
 ## 7. Usuario administrador de desarrollo
 

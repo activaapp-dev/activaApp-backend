@@ -17,6 +17,17 @@
 
 ## Pruebas
 
+Ruta canónica módulo: `backend/src/test/java/com/activaapp/habito/`.
+
 ```bash
-mvn -f backend/pom.xml test -Dtest='*Habito*'
+# Todos los tests del repo
+mvn -f backend/pom.xml test
+
+# Solo módulo hábitos
+mvn -f backend/pom.xml -Dtest="com.activaapp.habito.*Test" test
+
+# Clase específica
+mvn -f backend/pom.xml -Dtest=HabitoUs1IntegrationTest test
 ```
+
+Convención: espejar paquete `com.activaapp.<modulo>` bajo `src/test/java`; usar `@SpringBootTest`, `@AutoConfigureMockMvc`, `@ActiveProfiles("test")`; limpiar datos por FK antes de sembrar cuando no se use `@Transactional`.
