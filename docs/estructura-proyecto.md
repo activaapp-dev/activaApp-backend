@@ -200,6 +200,7 @@ activaApp-backend/
 |   |   |   |           |   |-- entity
 |   |   |   |           |   |   |-- .gitkeep
 |   |   |   |           |   |   |-- EstadoUsuario.java
+|   |   |   |           |   |   |-- PasswordResetToken.java
 |   |   |   |           |   |   |-- RefreshToken.java
 |   |   |   |           |   |   |-- Rol.java
 |   |   |   |           |   |   +-- Usuario.java
