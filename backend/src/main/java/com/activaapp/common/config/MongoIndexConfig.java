@@ -18,6 +18,7 @@ public class MongoIndexConfig {
 
     private static final Logger log = LoggerFactory.getLogger(MongoIndexConfig.class);
     private static final String COLLECTION = "microcontenidos";
+    private static final String CATEGORIAS_COLLECTION = "categorias";
 
     private final MongoTemplate mongoTemplate;
 
@@ -32,19 +33,25 @@ public class MongoIndexConfig {
             indexOps.ensureIndex(new Index()
                     .on("activo", Sort.Direction.ASC)
                     .on("visible_estudiantes", Sort.Direction.ASC)
-                    .on("categoria", Sort.Direction.ASC)
-                    .on("creado_en", Sort.Direction.DESC));
+                    .on("categoria_id", Sort.Direction.ASC)
+                    .on("publicado_en", Sort.Direction.DESC));
             indexOps.ensureIndex(new Index()
                     .on("activo", Sort.Direction.ASC)
                     .on("visible_estudiantes", Sort.Direction.ASC)
                     .on("tipo", Sort.Direction.ASC)
-                    .on("creado_en", Sort.Direction.DESC));
+                    .on("publicado_en", Sort.Direction.DESC));
             TextIndexDefinition textIndex = new TextIndexDefinition.TextIndexDefinitionBuilder()
                     .onField("titulo")
                     .onField("cuerpo")
                     .build();
             indexOps.ensureIndex(textIndex);
-            log.info("Índices de MongoDB verificados para {}", COLLECTION);
+
+            IndexOperations categoriaIndexOps = mongoTemplate.indexOps(CATEGORIAS_COLLECTION);
+            categoriaIndexOps.ensureIndex(new Index().on("id_categoria", Sort.Direction.ASC).unique());
+            categoriaIndexOps.ensureIndex(new Index()
+                    .on("activo", Sort.Direction.ASC)
+                    .on("orden", Sort.Direction.ASC));
+            log.info("Índices de MongoDB verificados para {} y {}", COLLECTION, CATEGORIAS_COLLECTION);
         } catch (Exception ex) {
             log.warn("No se pudieron crear los índices de MongoDB: {}", ex.getMessage());
         }
