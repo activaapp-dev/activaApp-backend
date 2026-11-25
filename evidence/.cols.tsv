@@ -1,0 +1,94 @@
+favoritos	usuario_id	bigint	NO	PRI	
+favoritos	contenido_id	char(24)	NO	PRI	
+favoritos	created_at	timestamp	NO		DEFAULT_GENERATED
+habito_programaciones	id	bigint	NO	PRI	auto_increment
+habito_programaciones	habito_id	bigint	NO	MUL	
+habito_programaciones	frecuencia	varchar(20)	NO		
+habito_programaciones	dias_semana	varchar(20)	YES		
+habito_programaciones	vigente_desde	date	NO		
+habito_programaciones	vigente_hasta	date	YES		
+habitos	id	bigint	NO	PRI	auto_increment
+habitos	usuario_id	bigint	NO	MUL	
+habitos	nombre	varchar(120)	NO		
+habitos	categoria	varchar(30)	NO		
+habitos	frecuencia	varchar(20)	NO		
+habitos	dias_semana	varchar(20)	YES		
+habitos	duracion_dias	int	YES		
+habitos	activo	tinyint(1)	NO		
+habitos	created_at	timestamp	NO		DEFAULT_GENERATED
+habitos	updated_at	timestamp	NO		DEFAULT_GENERATED
+habitos	eliminado_en	timestamp	YES		
+habitos	nombre_normalizado	varchar(120)	YES		
+notificaciones_enviadas	id	bigint	NO	PRI	auto_increment
+notificaciones_enviadas	usuario_id	bigint	NO	MUL	
+notificaciones_enviadas	recordatorio_id	bigint	YES	MUL	
+notificaciones_enviadas	tipo	varchar(30)	NO		
+notificaciones_enviadas	enviada_en	timestamp	NO		DEFAULT_GENERATED
+notificaciones_enviadas	detalle	varchar(255)	YES		
+notificaciones_enviadas	estado	varchar(20)	NO		
+notificaciones_enviadas	motivo	varchar(40)	YES		
+password_reset_tokens	id	bigint	NO	PRI	auto_increment
+password_reset_tokens	usuario_id	bigint	NO	MUL	
+password_reset_tokens	token_hash	varchar(128)	NO	UNI	
+password_reset_tokens	expira_en	timestamp	NO		
+password_reset_tokens	usado	tinyint(1)	NO		
+password_reset_tokens	created_at	timestamp	NO		DEFAULT_GENERATED
+periodos_academicos	id	bigint	NO	PRI	auto_increment
+periodos_academicos	usuario_id	bigint	NO	MUL	
+periodos_academicos	titulo	varchar(120)	NO		
+periodos_academicos	tipo	varchar(20)	NO		
+periodos_academicos	fecha_inicio	date	NO		
+periodos_academicos	fecha_fin	date	NO		
+periodos_academicos	created_at	timestamp	NO		DEFAULT_GENERATED
+preferencias_notificacion	id	bigint	NO	PRI	auto_increment
+preferencias_notificacion	usuario_id	bigint	NO	UNI	
+preferencias_notificacion	notificaciones_activas	tinyint(1)	NO		
+preferencias_notificacion	limite_diario	int	NO		
+preferencias_notificacion	updated_at	timestamp	YES		
+push_subscriptions	id	bigint	NO	PRI	auto_increment
+push_subscriptions	usuario_id	bigint	NO	MUL	
+push_subscriptions	endpoint	varchar(500)	NO	UNI	
+push_subscriptions	p256dh	varchar(255)	NO		
+push_subscriptions	auth	varchar(255)	NO		
+push_subscriptions	created_at	timestamp	NO		DEFAULT_GENERATED
+push_subscriptions	activa	tinyint(1)	NO		
+push_subscriptions	updated_at	timestamp	YES		
+rachas	id	bigint	NO	PRI	auto_increment
+rachas	usuario_id	bigint	NO	UNI	
+rachas	dias_consecutivos	int	NO		
+rachas	record_historico	int	NO		
+rachas	ultima_fecha_cumplimiento	date	YES		
+rachas	protegida_hasta	date	YES		
+rachas	actualizada_en	timestamp	NO		DEFAULT_GENERATED
+rachas	habito_id	bigint	YES	UNI	
+recordatorios	id	bigint	NO	PRI	auto_increment
+recordatorios	habito_id	bigint	NO	MUL	
+recordatorios	usuario_id	bigint	NO	MUL	
+recordatorios	hora	time	NO		
+recordatorios	dias_semana	varchar(20)	NO		
+recordatorios	activo	tinyint(1)	NO		
+recordatorios	created_at	timestamp	NO		DEFAULT_GENERATED
+recordatorios	mensaje	varchar(140)	YES		
+recordatorios	updated_at	timestamp	YES		
+refresh_tokens	id	bigint	NO	PRI	auto_increment
+refresh_tokens	usuario_id	bigint	NO	MUL	
+refresh_tokens	token_hash	varchar(128)	NO	UNI	
+refresh_tokens	expira_en	timestamp	NO		
+refresh_tokens	revocado	tinyint(1)	NO		
+refresh_tokens	created_at	timestamp	NO		DEFAULT_GENERATED
+registros_habito	id	bigint	NO	PRI	auto_increment
+registros_habito	habito_id	bigint	NO	MUL	
+registros_habito	usuario_id	bigint	NO	MUL	
+registros_habito	fecha	date	NO		
+registros_habito	cumplido	tinyint(1)	NO		
+registros_habito	registrado_en	timestamp	NO		DEFAULT_GENERATED
+usuarios	id	bigint	NO	PRI	auto_increment
+usuarios	nombre_completo	varchar(150)	NO		
+usuarios	email	varchar(255)	NO	UNI	
+usuarios	password_hash	varchar(255)	NO		
+usuarios	rol	varchar(20)	NO		
+usuarios	estado	varchar(20)	NO		
+usuarios	intentos_fallidos	int	NO		
+usuarios	bloqueado_hasta	timestamp	YES		
+usuarios	created_at	timestamp	NO		DEFAULT_GENERATED
+usuarios	updated_at	timestamp	NO		DEFAULT_GENERATED

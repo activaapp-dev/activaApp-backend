@@ -1,0 +1,13 @@
+favoritos	usuario_id,contenido_id,created_at
+habito_programaciones	id,habito_id,frecuencia,dias_semana,vigente_desde,vigente_hasta
+habitos	id,usuario_id,nombre,categoria,frecuencia,dias_semana,duracion_dias,activo,created_at,updated_at,eliminado_en,nombre_normalizado
+notificaciones_enviadas	id,usuario_id,recordatorio_id,tipo,enviada_en,detalle,estado,motivo
+password_reset_tokens	id,usuario_id,token_hash,expira_en,usado,created_at
+periodos_academicos	id,usuario_id,titulo,tipo,fecha_inicio,fecha_fin,created_at
+preferencias_notificacion	id,usuario_id,notificaciones_activas,limite_diario,updated_at
+push_subscriptions	id,usuario_id,endpoint,p256dh,auth,created_at,activa,updated_at
+rachas	id,usuario_id,dias_consecutivos,record_historico,ultima_fecha_cumplimiento,protegida_hasta,actualizada_en
+recordatorios	id,habito_id,usuario_id,hora,dias_semana,activo,created_at,mensaje,updated_at
+refresh_tokens	id,usuario_id,token_hash,expira_en,revocado,created_at
+registros_habito	id,habito_id,usuario_id,fecha,cumplido,registrado_en
+usuarios	id,nombre_completo,email,password_hash,rol,estado,intentos_fallidos,bloqueado_hasta,created_at,updated_at

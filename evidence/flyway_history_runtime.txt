@@ -1,0 +1,4 @@
+1	1	schema	1
+2	2	auth refresh and habits	1
+3	3	habits fk restrict	1
+4	4	racha habito fk restrict	1

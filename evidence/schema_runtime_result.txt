@@ -1,0 +1,1 @@
+OK: esquema en caliente == esquema de migraciones

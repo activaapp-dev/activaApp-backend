@@ -1,0 +1,15 @@
+# tabla	filas_exactas	MB
+favoritos	100	0.03
+flyway_schema_history	4	0.03
+habito_programaciones	500	0.08
+habitos	500	0.16
+notificaciones_enviadas	500	0.11
+password_reset_tokens	0	0.05
+periodos_academicos	100	0.03
+preferencias_notificacion	50	0.03
+push_subscriptions	50	0.05
+rachas	50	0.05
+recordatorios	500	0.11
+refresh_tokens	0	0.05
+registros_habito	10000	2.27
+usuarios	51	0.03

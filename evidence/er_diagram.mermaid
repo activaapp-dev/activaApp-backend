@@ -1,0 +1,137 @@
+erDiagram
+  favoritos {
+    bigint usuario_id PK
+    char contenido_id PK
+    timestamp created_at
+  }
+  habito_programaciones {
+    bigint id PK AI
+    bigint habito_id
+    varchar frecuencia
+    varchar dias_semana
+    date vigente_desde
+    date vigente_hasta
+  }
+  habitos {
+    bigint id PK AI
+    bigint usuario_id
+    varchar nombre
+    varchar categoria
+    varchar frecuencia
+    varchar dias_semana
+    int duracion_dias
+    tinyint activo
+    timestamp created_at
+    timestamp updated_at
+    timestamp eliminado_en
+    varchar nombre_normalizado
+  }
+  notificaciones_enviadas {
+    bigint id PK AI
+    bigint usuario_id
+    bigint recordatorio_id
+    varchar tipo
+    timestamp enviada_en
+    varchar detalle
+    varchar estado
+    varchar motivo
+  }
+  password_reset_tokens {
+    bigint id PK AI
+    bigint usuario_id
+    varchar token_hash UK
+    timestamp expira_en
+    tinyint usado
+    timestamp created_at
+  }
+  periodos_academicos {
+    bigint id PK AI
+    bigint usuario_id
+    varchar titulo
+    varchar tipo
+    date fecha_inicio
+    date fecha_fin
+    timestamp created_at
+  }
+  preferencias_notificacion {
+    bigint id PK AI
+    bigint usuario_id UK
+    tinyint notificaciones_activas
+    int limite_diario
+    timestamp updated_at
+  }
+  push_subscriptions {
+    bigint id PK AI
+    bigint usuario_id
+    varchar endpoint UK
+    varchar p256dh
+    varchar auth
+    timestamp created_at
+    tinyint activa
+    timestamp updated_at
+  }
+  rachas {
+    bigint id PK AI
+    bigint usuario_id UK
+    int dias_consecutivos
+    int record_historico
+    date ultima_fecha_cumplimiento
+    date protegida_hasta
+    timestamp actualizada_en
+    bigint habito_id UK
+  }
+  recordatorios {
+    bigint id PK AI
+    bigint habito_id
+    bigint usuario_id
+    time hora
+    varchar dias_semana
+    tinyint activo
+    timestamp created_at
+    varchar mensaje
+    timestamp updated_at
+  }
+  refresh_tokens {
+    bigint id PK AI
+    bigint usuario_id
+    varchar token_hash UK
+    timestamp expira_en
+    tinyint revocado
+    timestamp created_at
+  }
+  registros_habito {
+    bigint id PK AI
+    bigint habito_id
+    bigint usuario_id
+    date fecha
+    tinyint cumplido
+    timestamp registrado_en
+  }
+  usuarios {
+    bigint id PK AI
+    varchar nombre_completo
+    varchar email UK
+    varchar password_hash
+    varchar rol
+    varchar estado
+    int intentos_fallidos
+    timestamp bloqueado_hasta
+    timestamp created_at
+    timestamp updated_at
+  }
+  usuarios ||--o{ favoritos : "usuario_id"
+  habitos ||--o{ habito_programaciones : "habito_id"
+  usuarios ||--o{ habitos : "usuario_id"
+  recordatorios ||--o{ notificaciones_enviadas : "recordatorio_id"
+  usuarios ||--o{ notificaciones_enviadas : "usuario_id"
+  usuarios ||--o{ password_reset_tokens : "usuario_id"
+  usuarios ||--o{ periodos_academicos : "usuario_id"
+  usuarios ||--o{ preferencias_notificacion : "usuario_id"
+  usuarios ||--o{ push_subscriptions : "usuario_id"
+  habitos ||--o{ rachas : "habito_id"
+  usuarios ||--o{ rachas : "usuario_id"
+  habitos ||--o{ recordatorios : "habito_id"
+  usuarios ||--o{ recordatorios : "usuario_id"
+  usuarios ||--o{ refresh_tokens : "usuario_id"
+  habitos ||--o{ registros_habito : "habito_id"
+  usuarios ||--o{ registros_habito : "usuario_id"

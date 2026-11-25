@@ -1,0 +1,16 @@
+favoritos	usuario_id	usuarios
+habito_programaciones	habito_id	habitos
+habitos	usuario_id	usuarios
+notificaciones_enviadas	recordatorio_id	recordatorios
+notificaciones_enviadas	usuario_id	usuarios
+password_reset_tokens	usuario_id	usuarios
+periodos_academicos	usuario_id	usuarios
+preferencias_notificacion	usuario_id	usuarios
+push_subscriptions	usuario_id	usuarios
+rachas	habito_id	habitos
+rachas	usuario_id	usuarios
+recordatorios	habito_id	habitos
+recordatorios	usuario_id	usuarios
+refresh_tokens	usuario_id	usuarios
+registros_habito	habito_id	habitos
+registros_habito	usuario_id	usuarios

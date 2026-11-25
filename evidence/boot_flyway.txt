@@ -1,0 +1,8 @@
+2026-11-24T20:38:17.434-05:00  INFO 5198 --- [activaapp-backend] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13307/activaapp (MySQL 8.0)
+2026-11-24T20:38:17.647-05:00  INFO 5198 --- [activaapp-backend] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `activaapp` to version "1 - schema"
+2026-11-24T20:38:18.111-05:00  INFO 5198 --- [activaapp-backend] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `activaapp` to version "2 - auth refresh and habits"
+2026-11-24T20:38:18.757-05:00  INFO 5198 --- [activaapp-backend] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `activaapp` to version "3 - habits fk restrict"
+2026-11-24T20:38:19.026-05:00  INFO 5198 --- [activaapp-backend] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `activaapp` to version "4 - racha habito fk restrict"
+2026-11-24T20:38:19.161-05:00  INFO 5198 --- [activaapp-backend] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 4 migrations to schema `activaapp`, now at version v4 (execution time 00:01.396s)
+2026-11-24T20:38:23.516-05:00  INFO 5198 --- [activaapp-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8099 (http) with context path '/'
+2026-11-24T20:38:23.534-05:00  INFO 5198 --- [activaapp-backend] [           main] com.activaapp.ActivaAppApplication       : Started ActivaAppApplication in 10.732 seconds (process running for 11.414)

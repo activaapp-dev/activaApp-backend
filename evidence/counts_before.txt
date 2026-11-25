@@ -1,0 +1,14 @@
+# tabla|filas|digest(cols originales)
+favoritos|100|220035397861
+habito_programaciones|500|1085014667163
+habitos|500|1094888890142
+notificaciones_enviadas|500|1102831960328
+password_reset_tokens|0|0
+periodos_academicos|100|224192770542
+preferencias_notificacion|50|94766099442
+push_subscriptions|50|106335951668
+rachas|50|109510424361
+recordatorios|500|1059552141976
+refresh_tokens|0|0
+registros_habito|10000|21370253667659
+usuarios|51|101098687014

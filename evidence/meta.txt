@@ -1,0 +1,4 @@
+# fecha: 2026-11-25T01:35:43Z
+# mysql: 8.0.46
+# flyway: flyway/flyway:10
+# migraciones: V1__schema.sql V2__auth_refresh_and_habits.sql V3__habits_fk_restrict.sql V4__racha_habito_fk_restrict.sql 
