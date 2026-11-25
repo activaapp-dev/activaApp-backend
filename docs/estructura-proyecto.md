@@ -248,7 +248,9 @@ activaApp-backend/
 |   |       |   +-- com
 |   |       |       +-- activaapp
 |   |       |           |-- ActivaAppApplicationTests.java
-|   |       |           +-- F0AuthFlowTest.java
+|   |       |           |-- F0AuthFlowTest.java
+|   |       |           +-- recordatorio
+|   |       |               +-- RecordatorioValidationTest.java
 |   |       +-- resources
 |   |           +-- application.yml
 |   +-- pom.xml
