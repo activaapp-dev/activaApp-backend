@@ -15,7 +15,24 @@ La API no añade un campo `mensaje`.
 {"nombre":"Caminar 20 min","categoria":"ACTIVIDAD_FISICA","frecuencia":"SEMANAL","dias_semana":"1,3,5","duracion_dias":30}
 ```
 
-`201` → hábito; mensaje "Hábito creado exitosamente.".
+`201`:
+
+```json
+{
+  "mensaje": "Hábito creado exitosamente.",
+  "habito": {
+    "id": 1,
+    "nombre": "Caminar 20 min",
+    "categoria": "ACTIVIDAD_FISICA",
+    "frecuencia": "SEMANAL",
+    "dias_semana": "1,3,5",
+    "duracion_dias": 30,
+    "activo": true,
+    "cumplido_hoy": false
+  }
+}
+```
+
 `dias_semana` es CSV ISO ordenado y sin duplicados: `""` en `DIARIA`, `1,3,5` en `SEMANAL`.
 `DIARIA` con días o `SEMANAL` sin días/duplicados/desorden → `400 FRECUENCIA_INVALIDA`.
 `duracion_dias` nullable; si está presente debe ser > 0. El nombre se normaliza con

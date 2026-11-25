@@ -144,8 +144,13 @@ activaApp-backend/
 |   |   |   |           |-- habito
 |   |   |   |           |   |-- controller
 |   |   |   |           |   |   +-- .gitkeep
+|   |   |   |           |   |-- controller
+|   |   |   |           |   |   +-- HabitoController.java
 |   |   |   |           |   |-- dto
-|   |   |   |           |   |   +-- .gitkeep
+|   |   |   |           |   |   |-- HabitoCreadoResponse.java
+|   |   |   |           |   |   |-- HabitoRequest.java
+|   |   |   |           |   |   |-- HabitoResponse.java
+|   |   |   |           |   |   +-- RegistroRequest.java
 |   |   |   |           |   |-- entity
 |   |   |   |           |   |   |-- Categoria.java
 |   |   |   |           |   |   |-- Frecuencia.java
@@ -157,7 +162,7 @@ activaApp-backend/
 |   |   |   |           |   |   |-- HabitoRepository.java
 |   |   |   |           |   |   +-- RegistroHabitoRepository.java
 |   |   |   |           |   +-- service
-|   |   |   |           |       +-- .gitkeep
+|   |   |   |           |       +-- HabitoService.java
 |   |   |   |           |-- racha
 |   |   |   |           |   |-- controller
 |   |   |   |           |   |   +-- .gitkeep
@@ -232,7 +237,9 @@ activaApp-backend/
 |   |       |   +-- com
 |   |       |       +-- activaapp
 |   |       |           |-- ActivaAppApplicationTests.java
-|   |       |           +-- F0AuthFlowTest.java
+|   |       |           |-- F0AuthFlowTest.java
+|   |       |           +-- habito
+|   |       |               +-- HabitoUs1IntegrationTest.java
 |   |       +-- resources
 |   |           +-- application.yml
 |   +-- pom.xml
@@ -365,12 +372,13 @@ Estos archivos aún no existen. Se crean solo por iteraciones autorizadas.
 | `backend/src/main/java/com/activaapp/habito/repository/HabitoRepository.java` | creado | T208 |
 | `backend/src/main/java/com/activaapp/habito/repository/HabitoProgramacionRepository.java` | creado | T208 |
 | `backend/src/main/java/com/activaapp/habito/repository/RegistroHabitoRepository.java` | creado | T208 |
+| `backend/src/main/java/com/activaapp/habito/dto/HabitoCreadoResponse.java` | creado | T211 |
 | `backend/src/main/java/com/activaapp/habito/dto/HabitoRequest.java` | creado | T209 |
 | `backend/src/main/java/com/activaapp/habito/dto/HabitoResponse.java` | creado | T209 |
 | `backend/src/main/java/com/activaapp/habito/dto/RegistroRequest.java` | creado | T209 |
 | `backend/src/main/java/com/activaapp/habito/dto/EstadisticasHabitoResponse.java` | pendiente | T209 |
-| `backend/src/main/java/com/activaapp/habito/service/HabitoService.java` | pendiente | T210-T214 |
-| `backend/src/main/java/com/activaapp/habito/controller/HabitoController.java` | pendiente | T215 |
+| `backend/src/main/java/com/activaapp/habito/service/HabitoService.java` | creado | T210-T211 parcial |
+| `backend/src/main/java/com/activaapp/habito/controller/HabitoController.java` | creado | T215 parcial US1 |
 | `backend/src/test/java/com/activaapp/habito/` | pendiente | T201-T206 |
 
 Cuando un archivo pase a existir, se agrega al árbol real y se actualiza su estado en esta tabla.
