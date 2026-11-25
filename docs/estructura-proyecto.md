@@ -147,9 +147,15 @@ activaApp-backend/
 |   |   |   |           |   |-- dto
 |   |   |   |           |   |   +-- .gitkeep
 |   |   |   |           |   |-- entity
-|   |   |   |           |   |   +-- .gitkeep
+|   |   |   |           |   |   |-- Categoria.java
+|   |   |   |           |   |   |-- Frecuencia.java
+|   |   |   |           |   |   |-- Habito.java
+|   |   |   |           |   |   |-- HabitoProgramacion.java
+|   |   |   |           |   |   +-- RegistroHabito.java
 |   |   |   |           |   |-- repository
-|   |   |   |           |   |   +-- .gitkeep
+|   |   |   |           |   |   |-- HabitoProgramacionRepository.java
+|   |   |   |           |   |   |-- HabitoRepository.java
+|   |   |   |           |   |   +-- RegistroHabitoRepository.java
 |   |   |   |           |   +-- service
 |   |   |   |           |       +-- .gitkeep
 |   |   |   |           |-- racha
@@ -351,14 +357,14 @@ Estos archivos aún no existen. Se crean solo por iteraciones autorizadas.
 
 | Ruta | Estado | Tarea |
 | --- | --- | --- |
-| `backend/src/main/java/com/activaapp/habito/entity/Habito.java` | pendiente | T207 |
-| `backend/src/main/java/com/activaapp/habito/entity/Categoria.java` | pendiente | T207 |
-| `backend/src/main/java/com/activaapp/habito/entity/Frecuencia.java` | pendiente | T207 |
-| `backend/src/main/java/com/activaapp/habito/entity/HabitoProgramacion.java` | pendiente | T207 |
-| `backend/src/main/java/com/activaapp/habito/entity/RegistroHabito.java` | pendiente | T207 |
-| `backend/src/main/java/com/activaapp/habito/repository/HabitoRepository.java` | pendiente | T208 |
-| `backend/src/main/java/com/activaapp/habito/repository/HabitoProgramacionRepository.java` | pendiente | T208 |
-| `backend/src/main/java/com/activaapp/habito/repository/RegistroHabitoRepository.java` | pendiente | T208 |
+| `backend/src/main/java/com/activaapp/habito/entity/Habito.java` | creado | T207 |
+| `backend/src/main/java/com/activaapp/habito/entity/Categoria.java` | creado | T207 |
+| `backend/src/main/java/com/activaapp/habito/entity/Frecuencia.java` | creado | T207 |
+| `backend/src/main/java/com/activaapp/habito/entity/HabitoProgramacion.java` | creado | T207 |
+| `backend/src/main/java/com/activaapp/habito/entity/RegistroHabito.java` | creado | T207 |
+| `backend/src/main/java/com/activaapp/habito/repository/HabitoRepository.java` | creado | T208 |
+| `backend/src/main/java/com/activaapp/habito/repository/HabitoProgramacionRepository.java` | creado | T208 |
+| `backend/src/main/java/com/activaapp/habito/repository/RegistroHabitoRepository.java` | creado | T208 |
 | `backend/src/main/java/com/activaapp/habito/dto/CrearHabitoRequest.java` | pendiente | T209 |
 | `backend/src/main/java/com/activaapp/habito/dto/ActualizarHabitoRequest.java` | pendiente | T209 |
 | `backend/src/main/java/com/activaapp/habito/dto/HabitoResponse.java` | pendiente | T209 |
