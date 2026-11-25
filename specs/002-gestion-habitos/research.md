@@ -55,6 +55,39 @@ El MCBD se ajusta a `INT NULL` para coincidir con V1 y el data-model local.
 **Razón**: V1 ya define la columna como `INT NULL`; exigir `NOT NULL` requeriría backfill y
 una migración adicional sin beneficio funcional.
 
+### D8. Lista vacía
+
+**Decisión**: `GET /habitos` responde `200 []`; la invitación la muestra el frontend con el
+texto de CP8; la API no incluye un campo `mensaje`.
+
+**Razón**: el ERS/HU definen el mensaje, no un campo de respuesta; CP8 fija el literal.
+
+### D9. Porcentaje semanal
+
+**Decisión**: el módulo 002 no calcula porcentajes; expone `cumplido_hoy` y registros. El
+cálculo semanal es `cumplidos / esperados` según la programación vigente de la semana ISO;
+los días sin registro cuentan como no cumplido.
+
+**Razón**: RF9/RF10 y CP8 describen el indicador en seguimiento, fuera de este módulo.
+
+### D10. Frecuencia, días y nombre
+
+**Decisión**: `dias_semana` es CSV ISO ordenado y sin duplicados: `""` en `DIARIA`,
+`1,3,5` en `SEMANAL`; `DIARIA` con días → 400. El duplicado usa exactamente
+`lower(trim(nombre))` entre hábitos no eliminados del mismo usuario y conserva espacios
+internos.
+
+**Razón**: `data-model.md` y CP4.2; el contrato debe ser determinista para front y pruebas.
+
+### D11. Ventana de fecha y eliminados
+
+**Decisión**: registros dentro de `[hoy.minusMonths(6), hoy]` en America/Bogota; fuera de
+rango → 400. El front usa hoy por defecto y puede hacer backdating. `PUT` de registros da
+404 para hábito eliminado; `GET` de registros permite el historial del hábito propio
+eliminado y limita el rango a 6 meses.
+
+**Razón**: RF11 y HU-07; conservar el historial exige poder consultarlo tras el soft delete.
+
 ## Conflictos
 
 | ID | Conflicto | Tratamiento |
@@ -64,6 +97,9 @@ una migración adicional sin beneficio funcional.
 | B6 | `RACHA_HABITO` en CASCADE vs conservación histórica | Resuelto: FK por hábito en RESTRICT (V4, D6) |
 | — | Spec anterior permitía frecuencia PERSONALIZADA | Se limita a DIARIA/SEMANAL |
 | — | CU04 no menciona nombre duplicado; HU-04 sí | Se incluye la validación de HU-04 |
+| — | `DELETE` 204 con mensaje en el body | Resuelto: 204 sin body; mensaje en el front |
+| — | HU-07 fecha automática vs `{fecha}` explícita | Resuelto: front envía hoy por defecto y admite backdating de 6 meses |
+| — | `POST /habitos/{id}/registros` vs `PUT .../{fecha}` | Resuelto: contrato canónico `PUT .../{fecha}` |
 
 ## Riesgos
 
@@ -73,3 +109,4 @@ una migración adicional sin beneficio funcional.
 - Hábitos eliminados en listados: filtrar siempre por `eliminado_en IS NULL`.
 - La página "Refinamiento de Historias — Módulo Gestión de Hábitos" no fue accesible por la
   integración de Notion; no se pudo revisar su contenido.
+- Backdating: validar siempre el rango en servidor y no recalcular programaciones pasadas.

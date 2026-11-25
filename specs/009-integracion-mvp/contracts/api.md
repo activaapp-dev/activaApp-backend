@@ -109,8 +109,9 @@ contraseña con los mismos mensajes del registro.
 ### GET `/habitos`
 
 `200` → `[{id,nombre,categoria,frecuencia,dias_semana,duracion_dias,activo,cumplido_hoy}]`.
-Solo activos y no eliminados del usuario autenticado. Si la lista está vacía, el frontend
-muestra la invitación a crear el primer hábito (CU08 FA01).
+Solo activos y no eliminados del usuario autenticado. Si la lista está vacía, responde
+`200 []` y el frontend muestra "Aún no tienes hábitos registrados. ¡Crea tu primer hábito
+para ver tu progreso!" (CP8); la API no añade un campo `mensaje`.
 
 ### POST `/habitos`
 
@@ -127,7 +128,9 @@ muestra la invitación a crear el primer hábito (CU08 FA01).
 | Frecuencia/días inválidos | 400 | `FRECUENCIA_INVALIDA` | mensaje de validación |
 
 Categorías: `ALIMENTACION`, `ACTIVIDAD_FISICA`, `DESCANSO`, `ESTUDIO`.
-Frecuencias: `DIARIA` (sin días) o `SEMANAL` (días ISO 1–7 obligatorios).
+Frecuencias: `DIARIA` (`dias_semana` vacío) o `SEMANAL` (CSV ISO 1–7 ordenado y sin
+duplicados). `DIARIA` con días o `SEMANAL` sin días/duplicados/desorden → `400`.
+El nombre se normaliza con `lower(trim(nombre))` y conserva espacios internos.
 
 ### PUT `/habitos/{id}`
 
@@ -137,10 +140,10 @@ es del usuario; `409 HABITO_DUPLICADO` si el nuevo nombre coincide con otro.
 
 ### DELETE `/habitos/{id}`
 
-`204` → "Hábito eliminado correctamente.". Soft delete (`eliminado_en`, `activo=false`);
-conserva registros y programación (A-1); desactiva recordatorios asociados. El frontend
-confirma con "¿Estás seguro de que deseas eliminar este hábito? Esta acción no se puede
-deshacer.".
+`204` sin cuerpo; el frontend muestra "Hábito eliminado correctamente." tras la respuesta.
+Soft delete (`eliminado_en`, `activo=false`); conserva registros y programación (A-1);
+desactiva recordatorios asociados. El frontend confirma con "¿Estás seguro de que deseas
+eliminar este hábito? Esta acción no se puede deshacer.".
 
 ### PUT `/habitos/{id}/registros/{fecha}`
 
@@ -149,14 +152,16 @@ deshacer.".
 ```
 
 `200` → `{habito_id,fecha,cumplido}`; mensaje "Cumplimiento registrado.".
-Upsert único por hábito+fecha; `cumplido=false` desmarca (CU05 FA01). Fecha por defecto hoy
-en Bogotá. `400` si la fecha es futura o supera 6 meses; `404` si el hábito no es del usuario.
+Upsert único por hábito+fecha; `cumplido=false` desmarca (CU05 FA01). El front envía hoy en
+Bogotá por defecto y puede hacer backdating dentro de `[hoy.minusMonths(6), hoy]`. Fuera de
+rango → `400 FECHA_FUERA_RANGO`; `404` si el hábito es ajeno o está eliminado.
 Error de conexión en frontend: "No se pudo registrar el cumplimiento. Intenta de nuevo.".
 
 ### GET `/habitos/{id}/registros?desde=...&hasta=...`
 
-`200` → `[{fecha,cumplido}]`; máximo 6 meses. Sin registros, lista vacía; el frontend
-muestra los días sin registro como "No cumplido" para estadísticas.
+`200` → `[{fecha,cumplido}]`; máximo 6 meses. Sin registros, `200 []`; permite consultar el
+historial de un hábito propio eliminado. El frontend muestra los días sin registro como
+"No cumplido" para estadísticas.
 
 ## Recordatorios y Notificaciones (RF13–RF16, CU13–CU16, HU-11–HU-14)
 

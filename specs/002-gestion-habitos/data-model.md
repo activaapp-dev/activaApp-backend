@@ -23,7 +23,8 @@ Delta sobre `../000-producto/data-model.md`.
 ## `habito_programaciones`
 
 `habito_id`, `frecuencia`, `dias_semana`, `vigente_desde`, `vigente_hasta`. Append-only:
-nunca se modifica una fila cerrada. Índice `(habito_id, vigente_desde)`.
+nunca se modifica una fila cerrada. Índice `(habito_id, vigente_desde)`. FK
+`habito_id` → `habitos(id)` con `ON DELETE RESTRICT` (V5) para conservar el historial.
 
 ## `registros_habito`
 
