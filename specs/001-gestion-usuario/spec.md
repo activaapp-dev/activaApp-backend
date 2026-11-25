@@ -103,6 +103,8 @@ devuelve el mensaje exacto sin crear otra cuenta.
 
 ## Traceability
 
+Base: `/api/v1`.
+
 | RF | CU | HU | Endpoint |
 |----|----|----|----------|
 | RF1 | CU01 | HU-01 | POST /auth/register |

@@ -2,8 +2,8 @@
 
 **Feature Branch**: `009-integracion-mvp` · **Status**: Draft
 
-**Input**: ERS v2.0 RF1–RF8 y RF13–RF20 · CU01–CU08 y CU13–CU20 · HU-01–HU-07 y
-HU-11–HU-18 (Notion). Especificaciones detalladas: `../001-gestion-usuario`,
+**Input**: ERS v2.0 RF1–RF8 y RF13–RF21 · CU01–CU08, CU13–CU20 y CU36 · HU-01–HU-07 y
+HU-11–HU-19 (Notion). Especificaciones detalladas: `../001-gestion-usuario`,
 `../002-gestion-habitos`, `../004-recordatorios-notificaciones`,
 `../005-contenidos-educativos`.
 
@@ -14,10 +14,11 @@ HU-11–HU-18 (Notion). Especificaciones detalladas: `../001-gestion-usuario`,
 | Gestión de Usuario | RF1–RF3 | CU01–CU03 | HU-01–HU-03 | 001 |
 | Gestión de Hábitos | RF4–RF8 | CU04–CU08 | HU-04–HU-07 | 002 |
 | Recordatorios y Notificaciones | RF13–RF16 | CU13–CU16 | HU-11–HU-14 | 004 |
-| Contenidos Educativos | RF17–RF20 | CU17–CU20 | HU-15–HU-18 | 005 |
+| Contenidos Educativos | RF17–RF21 | CU17–CU20 + CU36 | HU-15–HU-19 | 005 |
 
-RF19 (favoritos) es Ideal y se planifica como fase opcional. Quedan fuera: seguimiento,
-IA, administración de contenidos, contexto académico, racha y "marcar como visto".
+RF19 (favoritos) y RF21 (marcado como visto) son Ideal y se planifican como fases
+opcionales. Quedan fuera: seguimiento (RF9–RF12), IA (RF22–RF23), administración de
+contenidos (RF24–RF28), contexto académico (RF29–RF32) y racha (RF33–RF36).
 
 ## User Scenarios
 
@@ -41,9 +42,10 @@ nombre del hábito solo si otorgó permiso. Cada omisión se registra con su mot
 
 ### US4 — Contenidos educativos (P1)
 
-El estudiante explora microcontenidos activos por categoría, busca por palabra clave, pagina,
-lee el detalle con fuente científica y ve el contenido motivacional del día. Los contenidos
-inactivos no son visibles ni accesibles. Favoritos (RF19) es opcional.
+El estudiante explora microcontenidos activos y visibles por categoría, busca por palabra
+clave, pagina, lee el detalle con fuente científica y ve el contenido motivacional del día.
+Los contenidos inactivos u ocultos no son visibles ni accesibles. Favoritos (RF19) y visto
+(RF21) son opcionales.
 
 ## Functional Requirements
 
@@ -54,8 +56,10 @@ inactivos no son visibles ni accesibles. Favoritos (RF19) es opcional.
 - **FR-004**: Listado, filtro, búsqueda, paginación, detalle, fuente y motivacional según
   RF17, RF18 y RF20.
 - **FR-005**: Favoritos idempotentes y aislados por estudiante (RF19, opcional).
-- **FR-006**: Todos los mensajes visibles coinciden literalmente con CU/HU.
-- **FR-007**: Fechas y conteos diarios en America/Bogota; logs sin PII ni secretos.
+- **FR-006**: Marcado como visto idempotente, persistente y aislado por estudiante; no
+  oculta el contenido (RF21, opcional).
+- **FR-007**: Todos los mensajes visibles coinciden literalmente con CU/HU.
+- **FR-008**: Fechas y conteos diarios en America/Bogota; logs sin PII ni secretos.
 
 ## Success Criteria
 
@@ -70,15 +74,15 @@ inactivos no son visibles ni accesibles. Favoritos (RF19) es opcional.
 
 Usuario, RefreshToken, PasswordResetToken, Habito, HabitoProgramacion, RegistroHabito,
 Recordatorio, PreferenciaNotificacion, NotificacionEnviada, PushSubscription,
-Microcontenido (Mongo) y Favorito.
+Microcontenido y Categoria (Mongo), y ContenidoVisto (MySQL).
 
 ## Assumptions & Conflicts
 
 Ver `research.md` A-1 a A-10. Resumen: prevalece ERS v2.0; eliminación lógica de hábitos;
-límite 1–5; push real en el MVP; favoritos opcional; numeración duplicada de Notion resuelta
-por ID de página.
+límite 1–5; push real en el MVP; favoritos y visto opcionales; numeración duplicada de
+Notion resuelta por ID de página.
 
 ## Out of Scope
 
-RF9–RF12, RF21–RF27, RF28–RF35, aplicación nativa, offline, login social y "marcar como
-visto".
+RF9–RF12, RF22–RF23, RF24–RF28, RF29–RF32 y RF33–RF36; aplicación nativa, offline y login
+social.

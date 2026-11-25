@@ -2,27 +2,27 @@
 
 **Branch**: `008-racha-habitos` | **Date**: 2026-11-11 | **Spec**: [spec.md](./spec.md)
 
-**Input**: ERS v2.0 RF32–RF35 y RF14 (alerta). Contrato canónico en
+**Input**: ERS v2.0 RF33–RF36 y RF14 (alerta). Contrato canónico en
 `../000-producto/contracts/api.md`.
 
 ## Summary
 
-Implementar el cálculo y la visualización de la racha diaria, la protección de un día y la
-alerta de riesgo al final del día. La racha se calcula desde `registros_habito`; se cachea en
-`rachas` para consulta rápida y se recalcula al registrar o proteger. La alerta reutiliza el
-motor de notificaciones de 004.
+Implementar el cálculo y la visualización de la racha diaria, la protección durante períodos
+de alta carga y la alerta de riesgo al final del día. La racha se calcula desde
+`registros_habito` y los períodos de 007; se cachea en `rachas` para consulta rápida y se
+recalcula al registrar o proteger. La alerta reutiliza el motor de notificaciones de 004.
 
 ## Technical Context
 
 - **Backend**: Java 17, Spring Boot 3.3.5, JPA.
-- **Frontend**: React 18, indicador de racha y acción "proteger día".
+- **Frontend**: React 18, indicador de racha y aviso de protección por alta carga.
 - **Storage**: MySQL `rachas` y `registros_habito`.
 - **Zona horaria**: America/Bogota; el día cierra a las 23:59.
 
 ## Constitution Check
 
 - [x] Racha derivada y auditable desde registros.
-- [x] Protección limitada y explícita.
+- [x] Protección derivada del período de alta carga y acotada.
 - [x] Alerta respeta el límite diario de 004.
 - [x] Aislamiento por usuario.
 
@@ -35,15 +35,16 @@ frontend/src/components/racha/
 
 ## Design
 
-- `Racha`: usuario, dias_actuales, mejor_racha, ultima_fecha, protegida_hasta.
+- `Racha`: usuario, `dias_consecutivos`, `record_historico`, `ultima_fecha_cumplimiento`,
+  `protegida_hasta`.
 - `RachaService.calcular(usuario)`: recorre días hacia atrás; un día cuenta si tiene al menos
-  un `registro_habito.cumplido=true`; un día protegido también cuenta; se detiene en el
-  primer día sin cumplimiento ni protección.
-- `protegerDia(usuario)`: marca el día actual como protegido; no duplica; no permite
-  proteger días futuros ni más de una vez el mismo día.
-- `RachaController`: `GET /racha`, `POST /racha/proteger`.
-- Alerta: si a las 20:00 no hay cumplimiento, 004 envía `RACHA_EN_RIESGO` respetando el
-  límite.
+  un `registro_habito.cumplido=true` o cae en un período de alta carga de 007; se detiene en
+  el primer día sin cumplimiento ni protección.
+- `protegerHasta(usuario, hasta)`: valida que `hasta` sea el fin de un período
+  `EVALUACION`/`ENTREGA` vigente; actualiza `protegida_hasta` sin duplicar.
+- `RachaController`: `GET /racha`, `POST /racha/proteger` (con `hasta` derivado del período).
+- Alerta: si a las 20:00 no hay cumplimiento ni protección, 004 envía `RACHA_RIESGO`
+  respetando el límite.
 
 ## Phases
 
@@ -58,7 +59,8 @@ frontend/src/components/racha/
 - Sin registros → racha 0.
 - Un día cumplido → 1; días consecutivos → N.
 - Día sin cumplimiento → corta la racha.
-- Día protegido → conserva la racha.
+- Período de alta carga activo → conserva la racha.
+- Proteger fuera de un período de alta carga → 400.
 - Proteger dos veces → idempotente.
 - Otro usuario → 404.
 - Alerta no supera el límite diario.
@@ -68,10 +70,11 @@ frontend/src/components/racha/
 | Riesgo | Mitigación |
 |--------|------------|
 | Racha inconsistente con registros | Recalcular desde la fuente; caché solo lectura |
-| Protección abusiva | Una por día y sin futuro |
+| Protección abusiva | Solo dentro de un período de alta carga vigente |
 | Doble alerta | Bitácora de 004 y tipo único por día |
 | Zona horaria | `LocalDate.now(Bogota)` |
 
 ## Out of Scope
 
-Rachas por hábito individual, recompensas y ranking social.
+Rachas por hábito individual, recompensas, ranking social y protección manual arbitraria de
+fechas futuras.

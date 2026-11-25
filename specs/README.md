@@ -10,13 +10,13 @@ specs/
 ├── 000-producto/                  # baseline: visión, arquitectura, contrato global
 ├── 001-gestion-usuario/           # RF1–RF3
 ├── 002-gestion-habitos/           # RF4–RF8
-├── 003-seguimiento-progreso/      # RF9–RF11
+├── 003-seguimiento-progreso/      # RF9–RF12
 ├── 004-recordatorios-notificaciones/ # RF13–RF16
-├── 005-contenidos-educativos/     # RF17–RF20
-├── 006-administracion-contenidos/ # RF23–RF27
-├── 007-contexto-academico/        # RF28–RF31
-├── 008-racha-habitos/             # RF32–RF35
-└── 009-integracion-mvp/           # integración y E2E de 001–005
+├── 005-contenidos-educativos/     # RF17–RF21
+├── 006-administracion-contenidos/ # RF24–RF28
+├── 007-contexto-academico/        # RF29–RF32
+├── 008-racha-habitos/             # RF33–RF36
+└── 009-integracion-mvp/           # integración y E2E de 001, 002, 004 y 005
 ```
 
 ## Contenido por módulo

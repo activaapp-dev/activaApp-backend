@@ -2,7 +2,7 @@
 
 **Feature Branch**: `007-contexto-academico` · **Status**: Draft
 
-**Input**: ERS §4.8 y RF28–RF31 · Casos de uso Subsistema 8.
+**Input**: ERS §4.8 y RF29–RF32 · Casos de uso Subsistema 8.
 
 ## User Scenarios & Testing
 
@@ -45,7 +45,7 @@
 - **FR-003**: Cálculo derivado del modo (no persistido) en America/Bogota.
 - **FR-004**: Mensaje adaptativo y `habitos_minimos` por modo.
 - **FR-005**: Exponer modo activo, rango y próximo cambio.
-- **FR-006**: RF35 usa estos períodos para proteger la racha.
+- **FR-006**: RF36 usa estos períodos para proteger la racha.
 
 ### Key Entities
 

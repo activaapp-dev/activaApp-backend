@@ -159,20 +159,62 @@ inserta una nueva con `vigente_desde = hoy`. Nunca se actualizan registros pasad
 ```json
 {
   "_id": "ObjectId",
+  "id_contenido": "string",
   "titulo": "string",
   "cuerpo": "string",
-  "categoria": "ALIMENTACION | ACTIVIDAD_FISICA | DESCANSO | ESTUDIO | MOTIVACIONAL",
+  "tipo": "tip | rutina | frase",
+  "categoria_id": "string",
+  "categoria_nombre": "string",
   "fuente": "string",
-  "tipo": "TIP | RUTINA | MOTIVACIONAL",
-  "visibleEstudiantes": true,
   "activo": true,
-  "creadoPor": 1,
-  "creadoEn": "ISODate",
-  "actualizadoEn": "ISODate"
+  "visible_estudiantes": true,
+  "publicado_en": "ISODate",
+  "tags": ["string"],
+  "url_media": "string | null"
 }
 ```
 
-Índices: `{categoria: 1, activo: 1}`, `{tipo: 1}`.
+- `fuente` obligatoria para `tip` y `rutina`; opcional para `frase`.
+- `categoria_id` referencia `categorias.id_categoria`; `categoria_nombre` se denormaliza.
+- `visible_estudiantes` es independiente de `activo`.
+- Sin `resumen`; la vista previa del listado se calcula desde `cuerpo`.
+- Límites: `titulo` ≤120 caracteres; `cuerpo` ≤1000 caracteres.
+- Índices: `{activo:1,visible_estudiantes:1,categoria_id:1,publicado_en:-1}`,
+  `{activo:1,visible_estudiantes:1,tipo:1,publicado_en:-1}`; índice de texto en
+  `titulo`/`cuerpo` si se usa `$text`.
+
+## MongoDB — `categorias`
+
+```json
+{
+  "_id": "ObjectId",
+  "id_categoria": "string",
+  "nombre": "string",
+  "descripcion": "string | null",
+  "icono_url": "string | null",
+  "orden": 1,
+  "activo": true,
+  "total_contenidos": 0
+}
+```
+
+- `id_categoria` es la referencia usada por `microcontenidos.categoria_id`.
+- Índice único en `id_categoria`; índice `{activo:1,orden:1}`.
+
+## MySQL — `contenido_visto` (RF19/RF21, opcional)
+
+| Columna | Tipo | Reglas |
+|---------|------|--------|
+| usuario_id | BIGINT FK usuarios | dueño del registro |
+| contenido_id | VARCHAR(24) | ObjectId de Mongo |
+| visto_en | TIMESTAMP NULL | RF21; null = no visto |
+| favorito | BOOLEAN | default false (RF19) |
+| favorito_en | TIMESTAMP NULL | cuándo se marcó favorito |
+
+PK `(usuario_id, contenido_id)`; índices `(usuario_id, visto_en)` y
+`(usuario_id, favorito)`. En el MCBD, la tabla es `CONTENIDO_VISTO` y las columnas
+físicas son `idUsuario` e `id_contenido`. La V2 aplicada crea `favoritos`; este diseño
+requiere una migración V3 (no editar V1/V2).
 
 ## Derivaciones (no persistidas)
 

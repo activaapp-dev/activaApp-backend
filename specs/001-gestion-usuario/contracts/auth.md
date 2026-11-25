@@ -1,6 +1,6 @@
 # Contratos: Autenticación y Usuario
 
-Base `/api/v1`. Contrato canónico y convenciones en `../../000-producto/contracts/api.md`.
+Base `/api/v1` según convenciones globales de `../../000-producto/contracts/api.md`. Detalle canónico del módulo: este archivo.
 
 ## POST `/auth/register` (público)
 

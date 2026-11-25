@@ -2,7 +2,7 @@
 
 **Branch**: `006-administracion-contenidos` | **Date**: 2026-11-11 | **Spec**: [spec.md](./spec.md)
 
-**Input**: ERS v2.0 RF23–RF27. Contrato canónico en `../000-producto/contracts/api.md`.
+**Input**: ERS v2.0 RF24–RF28. Contrato canónico en `../000-producto/contracts/api.md`.
 
 ## Summary
 
@@ -19,9 +19,9 @@ administrativo lista también contenidos inactivos/ocultos.
 
 ## Constitution Check
 
-- [x] RF23–RF27 trazados a la spec y endpoints.
+- [x] RF24–RF28 trazados a la spec y endpoints.
 - [x] Control de rol en backend, no solo en UI.
-- [x] Fuente obligatoria para publicar.
+- [x] Fuente obligatoria para `tip`/`rutina`.
 - [x] Visibilidad separada de eliminación.
 
 ## Module Structure
@@ -35,8 +35,9 @@ frontend/src/pages/admin/
 
 - `AdminContenidoController`: `GET/POST /admin/contenidos`, `PUT/DELETE
   /admin/contenidos/{id}`, `PATCH /admin/contenidos/{id}/visibilidad`.
-- `ContenidoService.crear/actualizar/eliminar`: valida título, cuerpo, categoría, tipo y
-  fuente; asigna `creadoPor` desde el JWT y actualiza `actualizado_en`.
+- `ContenidoService.crear/actualizar/eliminar`: valida título (≤120), cuerpo (≤1000),
+  `categoria_id`, tipo (`tip`/`rutina`/`frase`) y fuente (obligatoria en `tip`/`rutina`);
+  denormaliza `categoria_nombre`; asigna `publicado_en` como timestamp del servidor.
 - Visibilidad: `visible_estudiantes` y `activo`; desactivar no borra.
 - Listado admin incluye inactivos y ocultos; el de estudiante (005) no.
 
@@ -51,17 +52,17 @@ frontend/src/pages/admin/
 ## Testing
 
 - Estudiante en cualquier endpoint admin → 403.
-- Contenido sin fuente → 400.
-- Desactivar → invisible para estudiante, visible para admin.
+- `tip`/`rutina` sin fuente → 400; `frase` sin fuente → 201.
+- Desactivar u ocultar → invisible para estudiante, visible para admin.
 - Eliminar → desaparece del admin.
-- `creadoPor` y `actualizado_en` correctos.
+- `publicado_en`, `categoria_nombre` y visibilidad correctos; auditoría en logs.
 
 ## Risks
 
 | Riesgo | Mitigación |
 |--------|------------|
 | Rol solo validado en UI | `@PreAuthorize` y pruebas MockMvc |
-| Borrado accidental | Confirmación y auditoría de `creadoPor` |
+| Borrado accidental | Confirmación y log de auditoría del administrador |
 | Visibilidad no reflejada | Consultas de estudiante siempre filtran |
 
 ## Out of Scope

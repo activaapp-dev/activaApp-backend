@@ -2,7 +2,7 @@
 
 **Feature Branch**: `008-racha-habitos` · **Status**: Draft
 
-**Input**: ERS §4.9 y RF32–RF35 · Casos de uso Subsistema 9.
+**Input**: ERS §4.9 y RF33–RF36 · Casos de uso Subsistema 9.
 
 ## User Scenarios & Testing
 
@@ -46,7 +46,8 @@
 - **FR-003**: Marcar `en_riesgo` si hay hábitos pendientes al final del día.
 - **FR-004**: Encolar alerta de riesgo respetando preferencias y límite diario.
 - **FR-005**: Mensaje empático al romperse la racha.
-- **FR-006**: Proteger la racha durante períodos de alta carga (RF35).
+- **FR-006**: Proteger la racha derivando `protegida_hasta` de los períodos de alta carga
+  académica (RF36).
 
 ### Key Entities
 
@@ -61,6 +62,8 @@
 
 ## Assumptions
 
-- La protección es una acción manual del estudiante, una vez por día; no se deriva del
-  calendario académico.
+- La protección se deriva de los períodos `EVALUACION`/`ENTREGA` de 007; `protegida_hasta`
+  corresponde al fin del período vigente.
+- `POST /racha/proteger` solo acepta un `hasta` dentro del período de alta carga vigente; no
+  permite fechas arbitrarias.
 - La alerta de riesgo usa el envío push real del módulo 004 y su límite diario.

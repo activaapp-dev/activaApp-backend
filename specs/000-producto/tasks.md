@@ -8,7 +8,7 @@ description: "Task list for ActivaApp MVP baseline"
 
 **Prerequisites**: plan.md, spec.md, data-model.md, contracts/api.md
 
-**Tests**: obligatorios para reglas de negocio críticas (RF1, RF2, RF33–RF35).
+**Tests**: obligatorios para reglas de negocio críticas (RF1, RF2, RF33–RF36).
 
 ## Phase 1: Setup
 
