@@ -167,11 +167,32 @@ activaApp-backend/
 |   |   |   |           |   |-- controller
 |   |   |   |           |   |   +-- .gitkeep
 |   |   |   |           |   |-- dto
-|   |   |   |           |   |   +-- .gitkeep
+|   |   |   |           |   |   |-- ActualizarEstadoHabitoRequest.java
+|   |   |   |           |   |   |-- ActualizarEstadoRecordatorioRequest.java
+|   |   |   |           |   |   |-- ActualizarPreferenciaNotificacionRequest.java
+|   |   |   |           |   |   |-- ActualizarRecordatorioRequest.java
+|   |   |   |           |   |   |-- CrearRecordatorioRequest.java
+|   |   |   |           |   |   |-- NotificacionEnviadaResponse.java
+|   |   |   |           |   |   |-- PreferenciaHabitoResponse.java
+|   |   |   |           |   |   |-- PreferenciaNotificacionResponse.java
+|   |   |   |           |   |   |-- PushSubscriptionRequest.java
+|   |   |   |           |   |   |-- PushSubscriptionResponse.java
+|   |   |   |           |   |   +-- RecordatorioResponse.java
 |   |   |   |           |   |-- entity
-|   |   |   |           |   |   +-- .gitkeep
+|   |   |   |           |   |   |-- EstadoNotificacion.java
+|   |   |   |           |   |   |-- MotivoNotificacion.java
+|   |   |   |           |   |   |-- NotificacionEnviada.java
+|   |   |   |           |   |   |-- PreferenciaHabitoNotificacion.java
+|   |   |   |           |   |   |-- PreferenciaNotificacion.java
+|   |   |   |           |   |   |-- PushSubscription.java
+|   |   |   |           |   |   |-- Recordatorio.java
+|   |   |   |           |   |   +-- TipoNotificacion.java
 |   |   |   |           |   |-- repository
-|   |   |   |           |   |   +-- .gitkeep
+|   |   |   |           |   |   |-- NotificacionEnviadaRepository.java
+|   |   |   |           |   |   |-- PreferenciaHabitoNotificacionRepository.java
+|   |   |   |           |   |   |-- PreferenciaNotificacionRepository.java
+|   |   |   |           |   |   |-- PushSubscriptionRepository.java
+|   |   |   |           |   |   +-- RecordatorioRepository.java
 |   |   |   |           |   +-- service
 |   |   |   |           |       +-- .gitkeep
 |   |   |   |           |-- seguimiento

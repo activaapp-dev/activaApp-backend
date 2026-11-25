@@ -12,7 +12,7 @@
 
 ## Phase 2 — Implementación
 
-- [ ] T406 [P] Entidades `Recordatorio`, `PreferenciaNotificacion`,
+- [x] T406 [P] Entidades `Recordatorio`, `PreferenciaNotificacion`,
       `PreferenciaHabitoNotificacion`, `NotificacionEnviada`, `PushSubscription` +
       repositorios
 - [ ] T407 [US1] `RecordatorioService` CRUD con mensaje/hora/días
