@@ -17,7 +17,7 @@
 
 - [ ] T509 [P] Documento `Microcontenido`, `Categoria`, índices y seed
 - [ ] T510 [P] `MicrocontenidoRepository` con búsqueda y paginación
-- [ ] T511 [US1] DTOs `ContenidoListado`, `ContenidoDetalle`, `PaginaResponse`
+- [X] T511 [US1] DTOs `ContenidoListado`, `ContenidoDetalle`, `PaginaResponse`
 - [ ] T512 [US1] `ContenidoService.listar(categoria_id, q, page, size)`
 - [ ] T513 [US2] `ContenidoService.detalle(id)` con regla de visibilidad
 - [ ] T514 [US3] `ContenidoService.motivacional(fecha Bogotá)` con fallback

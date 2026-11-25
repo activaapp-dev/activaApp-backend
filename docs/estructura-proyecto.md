@@ -134,9 +134,15 @@ activaApp-backend/
 |   |   |   |           |   |-- controller
 |   |   |   |           |   |   +-- .gitkeep
 |   |   |   |           |   |-- dto
-|   |   |   |           |   |   +-- .gitkeep
+|   |   |   |           |   |   |-- .gitkeep
+|   |   |   |           |   |   |-- ContenidoDetalle.java
+|   |   |   |           |   |   |-- ContenidoListado.java
+|   |   |   |           |   |   |-- ContenidoMotivacional.java
+|   |   |   |           |   |   +-- PaginaResponse.java
 |   |   |   |           |   |-- entity
-|   |   |   |           |   |   +-- .gitkeep
+|   |   |   |           |   |   |-- .gitkeep
+|   |   |   |           |   |   |-- Categoria.java
+|   |   |   |           |   |   +-- Microcontenido.java
 |   |   |   |           |   |-- repository
 |   |   |   |           |   |   +-- .gitkeep
 |   |   |   |           |   +-- service
