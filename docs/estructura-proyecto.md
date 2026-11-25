@@ -365,10 +365,9 @@ Estos archivos aún no existen. Se crean solo por iteraciones autorizadas.
 | `backend/src/main/java/com/activaapp/habito/repository/HabitoRepository.java` | creado | T208 |
 | `backend/src/main/java/com/activaapp/habito/repository/HabitoProgramacionRepository.java` | creado | T208 |
 | `backend/src/main/java/com/activaapp/habito/repository/RegistroHabitoRepository.java` | creado | T208 |
-| `backend/src/main/java/com/activaapp/habito/dto/CrearHabitoRequest.java` | pendiente | T209 |
-| `backend/src/main/java/com/activaapp/habito/dto/ActualizarHabitoRequest.java` | pendiente | T209 |
-| `backend/src/main/java/com/activaapp/habito/dto/HabitoResponse.java` | pendiente | T209 |
-| `backend/src/main/java/com/activaapp/habito/dto/RegistroHabitoResponse.java` | pendiente | T209 |
+| `backend/src/main/java/com/activaapp/habito/dto/HabitoRequest.java` | creado | T209 |
+| `backend/src/main/java/com/activaapp/habito/dto/HabitoResponse.java` | creado | T209 |
+| `backend/src/main/java/com/activaapp/habito/dto/RegistroRequest.java` | creado | T209 |
 | `backend/src/main/java/com/activaapp/habito/dto/EstadisticasHabitoResponse.java` | pendiente | T209 |
 | `backend/src/main/java/com/activaapp/habito/service/HabitoService.java` | pendiente | T210-T214 |
 | `backend/src/main/java/com/activaapp/habito/controller/HabitoController.java` | pendiente | T215 |

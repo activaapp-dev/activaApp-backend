@@ -15,7 +15,7 @@
 
 - [x] T207 [P] Entidades `Habito`, `HabitoProgramacion`, `RegistroHabito` + enums
 - [x] T208 [P] Repositorios por usuario, activos, fecha y programación vigente
-- [ ] T209 [US1] DTOs `HabitoRequest`, `HabitoResponse`, `RegistroRequest`
+- [x] T209 [US1] DTOs `HabitoRequest`, `HabitoResponse`, `RegistroRequest`
 - [ ] T210 [US1] `HabitoService.listar()` con `cumplido_hoy`
 - [ ] T211 [US1] `HabitoService.crear()` con nombre único y programación inicial
 - [ ] T212 [US3] `HabitoService.editar()` append-only de programación
