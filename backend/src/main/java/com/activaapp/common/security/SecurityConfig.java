@@ -16,6 +16,8 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import static org.springframework.http.HttpHeaders.*;
+
 import java.util.List;
 
 @Configuration
@@ -44,7 +46,22 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
+                .headers(headers -> headers
+                        .frameOptions(frame -> frame.sameOrigin())
+                        .httpStrictTransportSecurity(hsts -> hsts
+                                .maximumDuration(Duration.ofSeconds(31536000))
+                                .includeSubDomains(true)
+                                .preload(true))
+                        .contentSecurityPolicy(csp -> csp
+                                .directives(directives -> directives
+                                        .styleSrc("'self'", "unsafe-inline")
+                                        .scriptSrc("'self'")
+                                        .imgSrc("'self'")
+                                        .connectSrc("'self'"))
+                        .referrerPolicy(referrer -> referrer
+                                .policy(REFERRER_POLICY_STRICT_ORIGIN_WHEN_CROSS_ORIGIN))
+                        .xContentTypeOptions(x -> x.value("nosniff"))
+                        .xFrameOptions(options -> options.sameOrigin()))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
                                 "/api/v1/auth/**",
