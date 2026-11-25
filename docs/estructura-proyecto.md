@@ -206,6 +206,7 @@ activaApp-backend/
 |   |   |   |           |   |   +-- Usuario.java
 |   |   |   |           |   |-- repository
 |   |   |   |           |   |   |-- .gitkeep
+|   |   |   |           |   |   |-- PasswordResetTokenRepository.java
 |   |   |   |           |   |   |-- RefreshTokenRepository.java
 |   |   |   |           |   |   +-- UsuarioRepository.java
 |   |   |   |           |   +-- service
