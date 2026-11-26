@@ -76,10 +76,12 @@ public class AuthService {
             throw invalidCredentials();
         }
         if (usuario.getBloqueadoHasta() != null && usuario.getBloqueadoHasta().isAfter(now)) {
-            throw new TooManyRequestsException("CUENTA_BLOQUEADA",
-                    "Demasiados intentos fallidos. Intente de nuevo en 15 minutos.",
-                    List.of(new ErrorResponse.ErrorDetail("bloqueado_hasta",
-                            usuario.getBloqueadoHasta().toString())));
+            throw blocked(usuario);
+        }
+        if (usuario.getBloqueadoHasta() != null) {
+            usuario.setBloqueadoHasta(null);
+            usuario.setIntentosFallidos(0);
+            usuarioRepository.save(usuario);
         }
         if (!passwordEncoder.matches(request.password(), usuario.getPasswordHash())) {
             if (registrarFallo(usuario, now)) {
