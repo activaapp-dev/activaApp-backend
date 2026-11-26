@@ -15,7 +15,7 @@
 
 - [x] T107 [US1] Entidades `Usuario`, `RefreshToken`, `PasswordResetToken` + repositorios
 - [x] T108 [US1] DTOs de registro/login/refresh/reset con validaciones
-- [ ] T109 [US1] `AuthService.registrar()` transaccional, BCrypt y auto-login
+- [x] T109 [US1] `AuthService.registrar()` transaccional, BCrypt y auto-login
 - [ ] T110 [US2] `AuthService.login()` con bloqueo y reset del contador
 - [ ] T111 [US2] `AuthService.refresh()` rotativo y `logout()`
 - [ ] T112 [US3] `PasswordResetService` con token hasheado de 30 min y SMTP

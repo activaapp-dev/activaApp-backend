@@ -1,5 +1,6 @@
 package com.activaapp.usuario.service;
 
+import com.activaapp.common.api.ConflictException;
 import com.activaapp.common.api.ErrorResponse;
 import com.activaapp.common.api.TooManyRequestsException;
 import com.activaapp.common.api.UnauthorizedException;
@@ -8,11 +9,13 @@ import com.activaapp.common.security.RefreshTokenService;
 import com.activaapp.common.util.EmailNormalizer;
 import com.activaapp.usuario.dto.LoginRequest;
 import com.activaapp.usuario.dto.LoginResponse;
+import com.activaapp.usuario.dto.RegistroRequest;
 import com.activaapp.usuario.dto.TokenResponse;
 import com.activaapp.usuario.entity.EstadoUsuario;
 import com.activaapp.usuario.entity.RefreshToken;
 import com.activaapp.usuario.entity.Usuario;
 import com.activaapp.usuario.repository.UsuarioRepository;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -40,6 +43,27 @@ public class AuthService {
         this.jwtService = jwtService;
         this.refreshTokenService = refreshTokenService;
         this.clock = clock;
+    }
+
+    @Transactional
+    public LoginResponse registrar(RegistroRequest request) {
+        String email = EmailNormalizer.normalize(request.email());
+        if (usuarioRepository.existsByEmail(email)) {
+            throw emailYaExiste();
+        }
+
+        Usuario usuario = new Usuario();
+        usuario.setNombreCompleto(request.nombreCompleto().trim());
+        usuario.setEmail(email);
+        usuario.setPasswordHash(passwordEncoder.encode(request.password()));
+
+        Usuario guardado;
+        try {
+            guardado = usuarioRepository.saveAndFlush(usuario);
+        } catch (DataIntegrityViolationException ex) {
+            throw emailYaExiste();
+        }
+        return buildLoginResponse(guardado);
     }
 
     public LoginResponse login(LoginRequest request) {
@@ -118,5 +142,9 @@ public class AuthService {
 
     private UnauthorizedException invalidCredentials() {
         return new UnauthorizedException("CREDENCIALES_INVALIDAS", "Usuario o contraseña inválidos.");
+    }
+
+    private ConflictException emailYaExiste() {
+        return new ConflictException("EMAIL_YA_EXISTE", "Este correo ya tiene una cuenta registrada.");
     }
 }
