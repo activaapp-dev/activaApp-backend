@@ -14,7 +14,7 @@
 ## Phase 2 — Implementación
 
 - [x] T107 [US1] Entidades `Usuario`, `RefreshToken`, `PasswordResetToken` + repositorios
-- [ ] T108 [US1] DTOs de registro/login/refresh/reset con validaciones
+- [x] T108 [US1] DTOs de registro/login/refresh/reset con validaciones
 - [ ] T109 [US1] `AuthService.registrar()` transaccional, BCrypt y auto-login
 - [ ] T110 [US2] `AuthService.login()` con bloqueo y reset del contador
 - [ ] T111 [US2] `AuthService.refresh()` rotativo y `logout()`
