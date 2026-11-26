@@ -1,5 +1,7 @@
 package com.activaapp;
 
+import com.activaapp.contenido.repository.CategoriaRepository;
+import com.activaapp.contenido.repository.MicrocontenidoRepository;
 import com.activaapp.usuario.entity.EstadoUsuario;
 import com.activaapp.usuario.entity.Rol;
 import com.activaapp.usuario.entity.Usuario;
@@ -12,6 +14,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
@@ -44,6 +47,12 @@ class F0AuthFlowTest {
 
     @Autowired
     private PasswordEncoder passwordEncoder;
+
+    @MockBean
+    private MicrocontenidoRepository microcontenidoRepository;
+
+    @MockBean
+    private CategoriaRepository categoriaRepository;
 
     @BeforeEach
     void setUp() {

@@ -145,9 +145,11 @@ activaApp-backend/
 |   |   |   |           |   |   +-- Microcontenido.java
 |   |   |   |           |   |-- repository
 |   |   |   |           |   |   |-- .gitkeep
+|   |   |   |           |   |   |-- CategoriaRepository.java
 |   |   |   |           |   |   +-- MicrocontenidoRepository.java
 |   |   |   |           |   +-- service
-|   |   |   |           |       +-- .gitkeep
+|   |   |   |           |       |-- .gitkeep
+|   |   |   |           |       +-- ContenidoService.java
 |   |   |   |           |-- habito
 |   |   |   |           |   |-- controller
 |   |   |   |           |   |   +-- .gitkeep
@@ -233,7 +235,10 @@ activaApp-backend/
 |   |       |   +-- com
 |   |       |       +-- activaapp
 |   |       |           |-- ActivaAppApplicationTests.java
-|   |       |           +-- F0AuthFlowTest.java
+|   |       |           |-- F0AuthFlowTest.java
+|   |       |           +-- contenido
+|   |       |               +-- service
+|   |       |                   +-- ContenidoServiceTest.java
 |   |       +-- resources
 |   |           +-- application.yml
 |   +-- pom.xml

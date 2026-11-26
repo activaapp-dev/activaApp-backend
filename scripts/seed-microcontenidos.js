@@ -12,7 +12,7 @@ const categorias = [
   },
   {
     id_categoria: 'actividad_fisica',
-    nombre: 'Actividad física',
+    nombre: 'Actividad Física',
     descripcion: 'Movimiento y actividad física durante el día',
     icono_url: null,
     orden: 2,
@@ -29,9 +29,9 @@ const categorias = [
     total_contenidos: 1
   },
   {
-    id_categoria: 'salud_mental',
-    nombre: 'Salud mental',
-    descripcion: 'Bienestar emocional y manejo del estrés',
+    id_categoria: 'habitos_estudio',
+    nombre: 'Hábitos de estudio',
+    descripcion: 'Rutinas y métodos para organizar el estudio',
     icono_url: null,
     orden: 4,
     activo: true,
@@ -74,7 +74,7 @@ const microcontenidos = [
     cuerpo: 'Levántate, estira hombros y cuello, camina unos pasos y respira profundo. Repite cada cincuenta minutos de estudio.',
     tipo: 'rutina',
     categoria_id: 'actividad_fisica',
-    categoria_nombre: 'Actividad física',
+    categoria_nombre: 'Actividad Física',
     fuente: 'OMS',
     activo: true,
     visible_estudiantes: true,
@@ -88,7 +88,7 @@ const microcontenidos = [
     cuerpo: 'Una caminata breve después de las comidas mejora la circulación y ayuda a despejar la mente sin necesidad de equipamiento especial.',
     tipo: 'tip',
     categoria_id: 'actividad_fisica',
-    categoria_nombre: 'Actividad física',
+    categoria_nombre: 'Actividad Física',
     fuente: 'MinSalud',
     activo: true,
     visible_estudiantes: true,
@@ -112,16 +112,16 @@ const microcontenidos = [
   },
   {
     id_contenido: 'con-006',
-    titulo: 'Un passo a la vez',
-    cuerpo: 'Avanzar con calma también es progreso. Dedica unos minutos a respirar y vuelve a tu tarea con atención renovada.',
+    titulo: 'Constancia en el estudio',
+    cuerpo: 'Repasar un tema cada día es más efectivo que estudiar mucho una sola vez. Mantén una rutina corta y constante.',
     tipo: 'frase',
-    categoria_id: 'salud_mental',
-    categoria_nombre: 'Salud mental',
+    categoria_id: 'habitos_estudio',
+    categoria_nombre: 'Hábitos de estudio',
     fuente: null,
     activo: true,
     visible_estudiantes: true,
     publicado_en: ISODate('2026-11-01T08:00:00Z'),
-    tags: ['calma', 'atencion'],
+    tags: ['constancia', 'repaso'],
     url_media: null
   }
 ];
