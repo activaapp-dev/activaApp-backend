@@ -15,8 +15,8 @@
 
 ## Phase 2 — Implementación
 
-- [ ] T509 [P] Documento `Microcontenido`, `Categoria`, índices y seed
-- [ ] T510 [P] `MicrocontenidoRepository` con búsqueda y paginación
+- [X] T509 [P] Documento `Microcontenido`, `Categoria`, índices y seed
+- [X] T510 [P] `MicrocontenidoRepository` con búsqueda y paginación
 - [X] T511 [US1] DTOs `ContenidoListado`, `ContenidoDetalle`, `PaginaResponse` y `ContenidoMotivacional`
 - [ ] T512 [US1] `ContenidoService.listar(categoria_id, q, page, size)`
 - [ ] T513 [US2] `ContenidoService.detalle(id)` con regla de visibilidad

@@ -144,7 +144,8 @@ activaApp-backend/
 |   |   |   |           |   |   |-- Categoria.java
 |   |   |   |           |   |   +-- Microcontenido.java
 |   |   |   |           |   |-- repository
-|   |   |   |           |   |   +-- .gitkeep
+|   |   |   |           |   |   |-- .gitkeep
+|   |   |   |           |   |   +-- MicrocontenidoRepository.java
 |   |   |   |           |   +-- service
 |   |   |   |           |       +-- .gitkeep
 |   |   |   |           |-- habito
@@ -253,6 +254,7 @@ activaApp-backend/
 |   +-- docker-compose.yml
 |-- scripts
 |   |-- build-guia-pdf.py
+|   |-- seed-microcontenidos.js
 |   +-- setup-git-hooks.sh
 |-- specs
 |   |-- 000-producto
