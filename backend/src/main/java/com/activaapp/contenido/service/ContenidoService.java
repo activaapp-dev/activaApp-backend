@@ -4,6 +4,7 @@ import com.activaapp.common.api.BadRequestException;
 import com.activaapp.common.api.NotFoundException;
 import com.activaapp.contenido.dto.ContenidoDetalle;
 import com.activaapp.contenido.dto.ContenidoListado;
+import com.activaapp.contenido.dto.ContenidoMotivacional;
 import com.activaapp.contenido.dto.PaginaResponse;
 import com.activaapp.contenido.entity.Microcontenido;
 import com.activaapp.contenido.repository.CategoriaRepository;
@@ -12,14 +13,21 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.List;
 
 @Service
 public class ContenidoService {
 
     private static final int MAX_SIZE = 50;
+    private static final String TIPO_FRASE = "frase";
+    private static final String FALLBACK_TITULO = "Motivación del día";
+    private static final String FALLBACK_CUERPO = "Cada pequeño paso cuenta. Mantén tu rutina de estudio.";
+    private static final ZoneId ZONA_BOGOTA = ZoneId.of("America/Bogota");
 
     private final MicrocontenidoRepository microcontenidoRepository;
     private final CategoriaRepository categoriaRepository;
@@ -77,6 +85,27 @@ public class ContenidoService {
                 contenido.getId(), contenido.getTitulo(), contenido.getCuerpo(), contenido.getTipo(),
                 contenido.getCategoriaId(), contenido.getCategoriaNombre(), contenido.getFuente(),
                 contenido.getPublicadoEn(), contenido.getTags(), contenido.getUrlMedia());
+    }
+
+    public ContenidoMotivacional motivacional(LocalDate fecha) {
+        LocalDate fechaReferencia = fecha != null ? fecha : LocalDate.now(ZONA_BOGOTA);
+        try {
+            List<Microcontenido> frases = microcontenidoRepository
+                    .findByActivoTrueAndVisibleEstudiantesTrueAndTipo(
+                            TIPO_FRASE, Sort.by(Sort.Direction.ASC, "publicadoEn"));
+            if (frases == null || frases.isEmpty()) {
+                return fallback();
+            }
+            Microcontenido frase = frases.get(Math.floorMod(fechaReferencia.toEpochDay(), frases.size()));
+            return new ContenidoMotivacional(
+                    frase.getId(), frase.getTitulo(), frase.getCuerpo(), frase.getFuente());
+        } catch (DataAccessException e) {
+            return fallback();
+        }
+    }
+
+    private ContenidoMotivacional fallback() {
+        return new ContenidoMotivacional(null, FALLBACK_TITULO, FALLBACK_CUERPO, null);
     }
 
     private ContenidoListado toListado(Microcontenido contenido) {

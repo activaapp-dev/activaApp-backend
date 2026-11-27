@@ -7,7 +7,7 @@
 - [X] T501 [P] [US1] Listado solo activos/visibles, filtro por `categoria_id` y estado vacío
 - [X] T502 [P] [US1] Búsqueda por palabra clave, paginación y orden por `publicado_en`
 - [X] T503 [P] [US1-2] Detalle con fuente, vista previa sin `resumen` y 404 para inactivo/oculto
-- [ ] T504 [P] [US3] Motivacional determinista (`tipo=frase`) y fallback sin contenido/Mongo caído
+- [X] T504 [P] [US3] Motivacional determinista (`tipo=frase`) y fallback sin contenido/Mongo caído
 - [ ] T505 [P] [US4] Favoritos idempotentes, aislados y persistentes (opcional RF19)
 - [ ] T506 [P] [US1-3] Mensajes exactos de CU17–CU20/HU-15–HU-18
 - [ ] T507 [P] [US5] Vistos idempotentes, persistentes y aislados (opcional RF21)
@@ -20,8 +20,8 @@
 - [X] T511 [US1] DTOs `ContenidoListado`, `ContenidoDetalle`, `PaginaResponse` y `ContenidoMotivacional`
 - [X] T512 [US1] `ContenidoService.listar(categoria_id, q, page, size)` (incluye `CategoriaRepository` para validar `categoria_id`)
 - [X] T513 [US2] `ContenidoService.detalle(id)` con regla de visibilidad
-- [ ] T514 [US3] `ContenidoService.motivacional(fecha Bogotá)` con fallback
-- [ ] T515 [US1-3] `ContenidoController` de solo lectura y 403 en `/admin/**`
+- [X] T514 [US3] `ContenidoService.motivacional(fecha Bogotá)` con fallback (incluye método en `MicrocontenidoRepository` para consultar frases activas/visibles)
+- [X] T515 [US1-3] `ContenidoController` de solo lectura y 403 en `/admin/**`
 - [ ] T516 [US1-3] Página Contenidos: tarjetas, "Leer más", filtros, buscador y paginación
 - [ ] T517 [US3] Tarjeta motivacional en el panel principal
 - [ ] T518 [US4] `ContenidoVistoService` y endpoints de favoritos (fase opcional F6)

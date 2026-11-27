@@ -4,6 +4,7 @@ import com.activaapp.common.api.BadRequestException;
 import com.activaapp.common.api.NotFoundException;
 import com.activaapp.contenido.dto.ContenidoDetalle;
 import com.activaapp.contenido.dto.ContenidoListado;
+import com.activaapp.contenido.dto.ContenidoMotivacional;
 import com.activaapp.contenido.dto.PaginaResponse;
 import com.activaapp.contenido.entity.Microcontenido;
 import com.activaapp.contenido.repository.CategoriaRepository;
@@ -19,8 +20,10 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.dao.DataRetrievalFailureException;
 
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -30,6 +33,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
@@ -174,6 +178,68 @@ class ContenidoServiceTest {
         assertThatThrownBy(() -> service.detalle("  "))
                 .isInstanceOf(BadRequestException.class);
         verifyNoInteractions(microcontenidoRepository);
+    }
+
+    @Test
+    void motivacionalSeleccionaFraseDeFormaDeterministaPorFechaBogota() {
+        List<Microcontenido> frases = List.of(
+                frase("1", "Constancia", Instant.parse("2026-11-01T08:00:00Z")),
+                frase("2", "Pausa activa", Instant.parse("2026-11-02T08:00:00Z")),
+                frase("3", "Descanso", Instant.parse("2026-11-03T08:00:00Z")));
+        when(microcontenidoRepository.findByActivoTrueAndVisibleEstudiantesTrueAndTipo(
+                eq("frase"), any(Sort.class))).thenReturn(frases);
+
+        ContenidoMotivacional primera = service.motivacional(LocalDate.of(2026, 11, 27));
+        ContenidoMotivacional repetida = service.motivacional(LocalDate.of(2026, 11, 27));
+        ContenidoMotivacional siguiente = service.motivacional(LocalDate.of(2026, 11, 28));
+
+        assertThat(primera.id()).isEqualTo("1");
+        assertThat(primera.titulo()).isEqualTo("Constancia");
+        assertThat(primera.cuerpo()).isEqualTo("Cuerpo de Constancia");
+        assertThat(primera.fuente()).isNull();
+        assertThat(repetida).isEqualTo(primera);
+        assertThat(siguiente.id()).isEqualTo("2");
+
+        ArgumentCaptor<Sort> captor = ArgumentCaptor.forClass(Sort.class);
+        verify(microcontenidoRepository, times(3))
+                .findByActivoTrueAndVisibleEstudiantesTrueAndTipo(eq("frase"), captor.capture());
+        Sort.Order orden = captor.getValue().getOrderFor("publicadoEn");
+        assertThat(orden).isNotNull();
+        assertThat(orden.getDirection()).isEqualTo(Sort.Direction.ASC);
+    }
+
+    @Test
+    void motivacionalSinFrasesDevuelveMensajePredeterminado() {
+        when(microcontenidoRepository.findByActivoTrueAndVisibleEstudiantesTrueAndTipo(
+                eq("frase"), any(Sort.class))).thenReturn(List.of());
+
+        ContenidoMotivacional respuesta = service.motivacional(LocalDate.of(2026, 11, 27));
+
+        assertThat(respuesta.id()).isNull();
+        assertThat(respuesta.titulo()).isEqualTo("Motivación del día");
+        assertThat(respuesta.cuerpo()).isEqualTo("Cada pequeño paso cuenta. Mantén tu rutina de estudio.");
+        assertThat(respuesta.fuente()).isNull();
+    }
+
+    @Test
+    void motivacionalConMongoCaidoDevuelveMensajePredeterminado() {
+        when(microcontenidoRepository.findByActivoTrueAndVisibleEstudiantesTrueAndTipo(
+                eq("frase"), any(Sort.class)))
+                .thenThrow(new DataRetrievalFailureException("Mongo no disponible"));
+
+        ContenidoMotivacional respuesta = service.motivacional(LocalDate.of(2026, 11, 27));
+
+        assertThat(respuesta.id()).isNull();
+        assertThat(respuesta.titulo()).isEqualTo("Motivación del día");
+        assertThat(respuesta.cuerpo()).isEqualTo("Cada pequeño paso cuenta. Mantén tu rutina de estudio.");
+        assertThat(respuesta.fuente()).isNull();
+    }
+
+    private Microcontenido frase(String id, String titulo, Instant publicadoEn) {
+        Microcontenido frase = contenido(id, titulo, "habitos_estudio", "Hábitos de estudio", publicadoEn);
+        frase.setTipo("frase");
+        frase.setFuente(null);
+        return frase;
     }
 
     private Microcontenido contenido(String id, String titulo, String categoriaId,

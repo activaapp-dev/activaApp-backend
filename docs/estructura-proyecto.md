@@ -132,7 +132,8 @@ activaApp-backend/
 |   |   |   |           |       +-- EmailNormalizer.java
 |   |   |   |           |-- contenido
 |   |   |   |           |   |-- controller
-|   |   |   |           |   |   +-- .gitkeep
+|   |   |   |           |   |   |-- .gitkeep
+|   |   |   |           |   |   +-- ContenidoController.java
 |   |   |   |           |   |-- dto
 |   |   |   |           |   |   |-- .gitkeep
 |   |   |   |           |   |   |-- ContenidoDetalle.java
@@ -237,6 +238,8 @@ activaApp-backend/
 |   |       |           |-- ActivaAppApplicationTests.java
 |   |       |           |-- F0AuthFlowTest.java
 |   |       |           +-- contenido
+|   |       |               |-- controller
+|   |       |               |   +-- ContenidoControllerTest.java
 |   |       |               +-- service
 |   |       |                   +-- ContenidoServiceTest.java
 |   |       +-- resources
