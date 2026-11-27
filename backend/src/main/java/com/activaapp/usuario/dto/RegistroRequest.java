@@ -26,4 +26,7 @@ public record RegistroRequest(
         @NotBlank(message = "Este campo es obligatorio.")
         String confirmacion
 ) implements PasswordConfirmacion {
+    public RegistroRequest {
+        email = email == null ? null : email.trim();
+    }
 }

@@ -15,6 +15,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @RestControllerAdvice
@@ -34,12 +35,15 @@ public class ApiExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> handleValidation(MethodArgumentNotValidException ex,
                                                           HttpServletRequest request) {
-        List<ErrorResponse.ErrorDetail> details = ex.getBindingResult().getFieldErrors().stream()
-                .map(this::toDetail)
-                .toList();
+        List<ErrorResponse.ErrorDetail> details = new ArrayList<>();
+        ex.getBindingResult().getFieldErrors().stream().map(this::toDetail).forEach(details::add);
+        ex.getBindingResult().getGlobalErrors().stream()
+                .map(error -> new ErrorResponse.ErrorDetail("confirmacion",
+                        error.getDefaultMessage() == null ? "La solicitud no es válida." : error.getDefaultMessage()))
+                .forEach(details::add);
         String message = details.isEmpty() ? "La solicitud no es válida." : details.get(0).message();
         return ResponseEntity.badRequest()
-                .body(ErrorResponse.of("VALIDACION", message, details, request.getRequestURI()));
+                .body(ErrorResponse.of(codigoValidacion(details), message, details, request.getRequestURI()));
     }
 
     @ExceptionHandler(ConstraintViolationException.class)
@@ -83,6 +87,25 @@ public class ApiExceptionHandler {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(ErrorResponse.of("ERROR_INTERNO", "Ocurrió un error inesperado. Intenta nuevamente.",
                         List.of(), request.getRequestURI()));
+    }
+
+    private String codigoValidacion(List<ErrorResponse.ErrorDetail> details) {
+        if (details.stream().anyMatch(detail -> "Este campo es obligatorio.".equals(detail.message()))) {
+            return "CAMPO_OBLIGATORIO";
+        }
+        if (details.stream().anyMatch(detail -> "Las contraseñas no coinciden".equals(detail.message()))) {
+            return "PASSWORD_NO_COINCIDE";
+        }
+        if (details.stream().anyMatch(detail -> "Complete todos los campos.".equals(detail.message()))) {
+            return "VALIDACION";
+        }
+        if (details.stream().anyMatch(detail -> "email".equals(detail.field()))) {
+            return "EMAIL_INVALIDO";
+        }
+        if (details.stream().anyMatch(detail -> "password".equals(detail.field()))) {
+            return "PASSWORD_DEBIL";
+        }
+        return "VALIDACION";
     }
 
     private ErrorResponse.ErrorDetail toDetail(FieldError error) {

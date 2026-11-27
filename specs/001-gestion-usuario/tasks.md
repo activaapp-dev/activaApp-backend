@@ -19,7 +19,7 @@
 - [x] T110 [US2] `AuthService.login()` con bloqueo y reset del contador
 - [x] T111 [US2] `AuthService.refresh()` rotativo y `logout()`
 - [x] T112 [US3] `PasswordResetService` con token hasheado de 30 min y SMTP
-- [ ] T113 [US1-3] `AuthController` y `UsuarioController` (`/usuarios/me`)
+- [x] T113 [US1-3] `AuthController` y `UsuarioController` (`/usuarios/me`)
 - [ ] T114 [US1-3] Páginas Login, Register, ForgotPassword, ResetPassword
 - [ ] T115 [US1-3] `AuthContext`, guardas de ruta y temporizador de 30 min de inactividad
 
