@@ -7,6 +7,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.data.mongodb.repository.Query;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -18,6 +19,9 @@ public interface MicrocontenidoRepository extends MongoRepository<Microcontenido
             String categoriaId, Pageable pageable);
 
     Optional<Microcontenido> findByIdAndActivoTrueAndVisibleEstudiantesTrue(String id);
+
+    Page<Microcontenido> findByIdInAndActivoTrueAndVisibleEstudiantesTrue(
+            Collection<String> ids, Pageable pageable);
 
     List<Microcontenido> findByActivoTrueAndVisibleEstudiantesTrueAndTipo(String tipo, Sort sort);
 

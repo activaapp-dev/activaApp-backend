@@ -7,6 +7,7 @@ import com.activaapp.contenido.dto.ContenidoListado;
 import com.activaapp.contenido.dto.ContenidoMotivacional;
 import com.activaapp.contenido.dto.PaginaResponse;
 import com.activaapp.contenido.service.ContenidoService;
+import com.activaapp.contenido.service.ContenidoVistoService;
 import com.activaapp.usuario.entity.EstadoUsuario;
 import com.activaapp.usuario.entity.Rol;
 import com.activaapp.usuario.entity.Usuario;
@@ -34,12 +35,16 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.isNull;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -65,6 +70,9 @@ class ContenidoControllerTest {
 
     @MockBean
     private ContenidoService contenidoService;
+
+    @MockBean
+    private ContenidoVistoService contenidoVistoService;
 
     @BeforeEach
     void setUp() {
@@ -163,6 +171,88 @@ class ContenidoControllerTest {
         mockMvc.perform(get("/api/v1/contenidos").header("Authorization", bearer()))
                 .andExpect(status().isServiceUnavailable())
                 .andExpect(jsonPath("$.code").value("MONGO_NO_DISPONIBLE"));
+    }
+
+    @Test
+    void marcarFavoritoDevuelve204() throws Exception {
+        mockMvc.perform(put("/api/v1/contenidos/1/favorito")
+                        .header("Authorization", bearer()))
+                .andExpect(status().isNoContent());
+
+        verify(contenidoVistoService).marcarFavorito(anyLong(), eq("1"));
+    }
+
+    @Test
+    void desmarcarFavoritoDevuelve204() throws Exception {
+        mockMvc.perform(delete("/api/v1/contenidos/1/favorito")
+                        .header("Authorization", bearer()))
+                .andExpect(status().isNoContent());
+
+        verify(contenidoVistoService).desmarcarFavorito(anyLong(), eq("1"));
+    }
+
+    @Test
+    void listarFavoritosDevuelvePaginaDelUsuario() throws Exception {
+        when(contenidoVistoService.listarFavoritos(anyLong(), eq(0), eq(20)))
+                .thenReturn(new PaginaResponse<>(List.of(), 0, 20, 0, 0));
+
+        mockMvc.perform(get("/api/v1/contenidos/favoritos")
+                        .header("Authorization", bearer()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items").isArray())
+                .andExpect(jsonPath("$.total_pages").value(0));
+    }
+
+    @Test
+    void favoritoDeContenidoOcultoDevuelve404() throws Exception {
+        doThrow(new NotFoundException("El contenido no existe o no está disponible."))
+                .when(contenidoVistoService).marcarFavorito(anyLong(), eq("oculto"));
+
+        mockMvc.perform(put("/api/v1/contenidos/oculto/favorito")
+                        .header("Authorization", bearer()))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.code").value("RECURSO_NO_ENCONTRADO"));
+    }
+
+    @Test
+    void marcarVistoDevuelve204() throws Exception {
+        mockMvc.perform(put("/api/v1/contenidos/2/visto")
+                        .header("Authorization", bearer()))
+                .andExpect(status().isNoContent());
+
+        verify(contenidoVistoService).marcarVisto(anyLong(), eq("2"));
+    }
+
+    @Test
+    void desmarcarVistoDevuelve204() throws Exception {
+        mockMvc.perform(delete("/api/v1/contenidos/2/visto")
+                        .header("Authorization", bearer()))
+                .andExpect(status().isNoContent());
+
+        verify(contenidoVistoService).desmarcarVisto(anyLong(), eq("2"));
+    }
+
+    @Test
+    void listarVistosDevuelvePaginaDelUsuario() throws Exception {
+        when(contenidoVistoService.listarVistos(anyLong(), eq(0), eq(20)))
+                .thenReturn(new PaginaResponse<>(List.of(), 0, 20, 0, 0));
+
+        mockMvc.perform(get("/api/v1/contenidos/vistos")
+                        .header("Authorization", bearer()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items").isArray())
+                .andExpect(jsonPath("$.total_pages").value(0));
+    }
+
+    @Test
+    void vistoDeContenidoOcultoDevuelve404() throws Exception {
+        doThrow(new NotFoundException("El contenido no existe o no está disponible."))
+                .when(contenidoVistoService).marcarVisto(anyLong(), eq("oculto"));
+
+        mockMvc.perform(put("/api/v1/contenidos/oculto/visto")
+                        .header("Authorization", bearer()))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.code").value("RECURSO_NO_ENCONTRADO"));
     }
 
     @Test

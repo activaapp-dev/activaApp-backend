@@ -18,6 +18,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.util.Collection;
 import java.util.List;
 
 @Service
@@ -39,13 +40,7 @@ public class ContenidoService {
     }
 
     public PaginaResponse<ContenidoListado> listar(String categoriaId, String q, int page, int size) {
-        if (page < 0) {
-            throw new BadRequestException("PAGINACION_INVALIDA", "La página debe ser mayor o igual a cero.");
-        }
-        if (size < 1) {
-            throw new BadRequestException("PAGINACION_INVALIDA", "El tamaño debe ser mayor a cero.");
-        }
-        int pageSize = Math.min(size, MAX_SIZE);
+        int[] paginacion = validarPaginacion(page, size);
         String categoria = normalizar(categoriaId);
         String busqueda = normalizar(q);
 
@@ -53,7 +48,8 @@ public class ContenidoService {
             throw new BadRequestException("CATEGORIA_INVALIDA", "La categoría indicada no existe.");
         }
 
-        Pageable pageable = PageRequest.of(page, pageSize, Sort.by(Sort.Direction.DESC, "publicadoEn"));
+        Pageable pageable = PageRequest.of(paginacion[0], paginacion[1],
+                Sort.by(Sort.Direction.DESC, "publicadoEn"));
         Page<Microcontenido> resultados;
         if (busqueda == null && categoria == null) {
             resultados = microcontenidoRepository.findByActivoTrueAndVisibleEstudiantesTrue(pageable);
@@ -66,11 +62,19 @@ public class ContenidoService {
             resultados = microcontenidoRepository.buscarPorTextoYCategoria(busqueda, categoria, pageable);
         }
 
-        List<ContenidoListado> items = resultados.getContent().stream()
-                .map(this::toListado)
-                .toList();
-        return new PaginaResponse<>(items, resultados.getNumber(), resultados.getSize(),
-                resultados.getTotalElements(), resultados.getTotalPages());
+        return toPagina(resultados);
+    }
+
+    public PaginaResponse<ContenidoListado> listarPorIds(Collection<String> ids, int page, int size) {
+        int[] paginacion = validarPaginacion(page, size);
+        if (ids == null || ids.isEmpty()) {
+            return new PaginaResponse<>(List.of(), paginacion[0], paginacion[1], 0, 0);
+        }
+        Pageable pageable = PageRequest.of(paginacion[0], paginacion[1],
+                Sort.by(Sort.Direction.DESC, "publicadoEn"));
+        Page<Microcontenido> resultados = microcontenidoRepository
+                .findByIdInAndActivoTrueAndVisibleEstudiantesTrue(ids, pageable);
+        return toPagina(resultados);
     }
 
     public ContenidoDetalle detalle(String id) {
@@ -106,6 +110,24 @@ public class ContenidoService {
 
     private ContenidoMotivacional fallback() {
         return new ContenidoMotivacional(null, FALLBACK_TITULO, FALLBACK_CUERPO, null);
+    }
+
+    private PaginaResponse<ContenidoListado> toPagina(Page<Microcontenido> resultados) {
+        List<ContenidoListado> items = resultados.getContent().stream()
+                .map(this::toListado)
+                .toList();
+        return new PaginaResponse<>(items, resultados.getNumber(), resultados.getSize(),
+                resultados.getTotalElements(), resultados.getTotalPages());
+    }
+
+    private int[] validarPaginacion(int page, int size) {
+        if (page < 0) {
+            throw new BadRequestException("PAGINACION_INVALIDA", "La página debe ser mayor o igual a cero.");
+        }
+        if (size < 1) {
+            throw new BadRequestException("PAGINACION_INVALIDA", "El tamaño debe ser mayor a cero.");
+        }
+        return new int[]{page, Math.min(size, MAX_SIZE)};
     }
 
     private ContenidoListado toListado(Microcontenido contenido) {

@@ -24,12 +24,14 @@ import org.springframework.dao.DataRetrievalFailureException;
 
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyCollection;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
@@ -145,6 +147,39 @@ class ContenidoServiceTest {
                 .isInstanceOf(BadRequestException.class);
         assertThatThrownBy(() -> service.listar(null, null, 0, 0))
                 .isInstanceOf(BadRequestException.class);
+    }
+
+    @Test
+    void listarPorIdsDevuelveSoloVisiblesOrdenadosPorFecha() {
+        Microcontenido contenido = contenido("1", "Hidratación", "alimentacion", "Alimentación",
+                Instant.parse("2026-11-10T10:00:00Z"));
+        Page<Microcontenido> pagina = new PageImpl<>(List.of(contenido), PageRequest.of(0, 20), 1);
+        when(microcontenidoRepository.findByIdInAndActivoTrueAndVisibleEstudiantesTrue(
+                anyCollection(), any(Pageable.class))).thenReturn(pagina);
+
+        PaginaResponse<ContenidoListado> respuesta = service.listarPorIds(List.of("1", "2"), 0, 20);
+
+        assertThat(respuesta.items()).hasSize(1);
+        assertThat(respuesta.items().get(0).id()).isEqualTo("1");
+        assertThat(respuesta.total()).isEqualTo(1);
+        ArgumentCaptor<Collection<String>> ids = ArgumentCaptor.forClass(Collection.class);
+        ArgumentCaptor<Pageable> paginacion = ArgumentCaptor.forClass(Pageable.class);
+        verify(microcontenidoRepository).findByIdInAndActivoTrueAndVisibleEstudiantesTrue(
+                ids.capture(), paginacion.capture());
+        assertThat(ids.getValue()).containsExactly("1", "2");
+        Sort.Order orden = paginacion.getValue().getSort().getOrderFor("publicadoEn");
+        assertThat(orden).isNotNull();
+        assertThat(orden.getDirection()).isEqualTo(Sort.Direction.DESC);
+    }
+
+    @Test
+    void listarPorIdsSinIdentificadoresDevuelvePaginaVacia() {
+        PaginaResponse<ContenidoListado> respuesta = service.listarPorIds(List.of(), 0, 20);
+
+        assertThat(respuesta.items()).isEmpty();
+        assertThat(respuesta.total()).isZero();
+        assertThat(respuesta.size()).isEqualTo(20);
+        verifyNoInteractions(microcontenidoRepository);
     }
 
     @Test

@@ -143,14 +143,18 @@ activaApp-backend/
 |   |   |   |           |   |-- entity
 |   |   |   |           |   |   |-- .gitkeep
 |   |   |   |           |   |   |-- Categoria.java
+|   |   |   |           |   |   |-- ContenidoVisto.java
+|   |   |   |           |   |   |-- ContenidoVistoId.java
 |   |   |   |           |   |   +-- Microcontenido.java
 |   |   |   |           |   |-- repository
 |   |   |   |           |   |   |-- .gitkeep
 |   |   |   |           |   |   |-- CategoriaRepository.java
+|   |   |   |           |   |   |-- ContenidoVistoRepository.java
 |   |   |   |           |   |   +-- MicrocontenidoRepository.java
 |   |   |   |           |   +-- service
 |   |   |   |           |       |-- .gitkeep
-|   |   |   |           |       +-- ContenidoService.java
+|   |   |   |           |       |-- ContenidoService.java
+|   |   |   |           |       +-- ContenidoVistoService.java
 |   |   |   |           |-- habito
 |   |   |   |           |   |-- controller
 |   |   |   |           |   |   +-- .gitkeep
@@ -228,7 +232,8 @@ activaApp-backend/
 |   |   |       |       |-- V2__auth_refresh_and_habits.sql
 |   |   |       |       |-- V3__habits_fk_restrict.sql
 |   |   |       |       |-- V4__racha_habito_fk_restrict.sql
-|   |   |       |       +-- V5__habito_programaciones_fk_restrict.sql
+|   |   |       |       |-- V5__habito_programaciones_fk_restrict.sql
+|   |   |       |       +-- V6__contenido_visto.sql
 |   |   |       |-- application.yml
 |   |   |       +-- application-prod.yml
 |   |   +-- test
@@ -241,7 +246,8 @@ activaApp-backend/
 |   |       |               |-- controller
 |   |       |               |   +-- ContenidoControllerTest.java
 |   |       |               +-- service
-|   |       |                   +-- ContenidoServiceTest.java
+|   |       |                   |-- ContenidoServiceTest.java
+|   |       |                   +-- ContenidoVistoServiceTest.java
 |   |       +-- resources
 |   |           +-- application.yml
 |   +-- pom.xml
