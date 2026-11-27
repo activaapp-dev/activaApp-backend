@@ -71,6 +71,8 @@ app:
   reset:
     expose-token: ${APP_RESET_EXPOSE_TOKEN:true}
     ttl-min: ${APP_RESET_TTL_MIN:30}
+    url: ${APP_RESET_URL:http://localhost:5173/restablecer?token=}
+    from: ${APP_RESET_FROM:no-reply@activaapp.local}
   seed:
     admin: ${APP_SEED_ADMIN:true}
     admin-email: ${APP_SEED_ADMIN_EMAIL:admin@activaapp.local}

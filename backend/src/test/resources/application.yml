@@ -36,6 +36,8 @@ app:
   reset:
     expose-token: true
     ttl-min: 30
+    url: http://localhost:5173/restablecer?token=
+    from: no-reply@activaapp.local
   seed:
     admin: false
     admin-email: admin@test.local

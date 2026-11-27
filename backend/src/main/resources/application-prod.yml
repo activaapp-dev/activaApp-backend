@@ -25,5 +25,7 @@ app:
     allowed-origins: ${APP_CORS_ORIGINS}
   reset:
     expose-token: false
+    url: ${APP_RESET_URL}
+    from: ${APP_RESET_FROM}
   seed:
     admin: false

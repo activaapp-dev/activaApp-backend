@@ -18,7 +18,7 @@
 - [x] T109 [US1] `AuthService.registrar()` transaccional, BCrypt y auto-login
 - [x] T110 [US2] `AuthService.login()` con bloqueo y reset del contador
 - [x] T111 [US2] `AuthService.refresh()` rotativo y `logout()`
-- [ ] T112 [US3] `PasswordResetService` con token hasheado de 30 min y SMTP
+- [x] T112 [US3] `PasswordResetService` con token hasheado de 30 min y SMTP
 - [ ] T113 [US1-3] `AuthController` y `UsuarioController` (`/usuarios/me`)
 - [ ] T114 [US1-3] Páginas Login, Register, ForgotPassword, ResetPassword
 - [ ] T115 [US1-3] `AuthContext`, guardas de ruta y temporizador de 30 min de inactividad
