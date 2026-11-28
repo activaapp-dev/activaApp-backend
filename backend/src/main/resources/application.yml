@@ -66,6 +66,14 @@ app:
     refresh-days: ${JWT_REFRESH_DAYS:7}
   cors:
     allowed-origins: ${APP_CORS_ORIGINS:http://localhost:5173}
+  push:
+    vapid:
+      subject: ${VAPID_SUBJECT:mailto:admin@activaapp.local}
+      public-key: ${VAPID_PUBLIC_KEY:}
+      private-key: ${VAPID_PRIVATE_KEY:}
+      ttl-seconds: ${VAPID_TTL_SECONDS:86400}
+  scheduler:
+    enabled: ${APP_SCHEDULER_ENABLED:true}
   mongo:
     indexes-enabled: ${APP_MONGO_INDEXES:true}
   reset:

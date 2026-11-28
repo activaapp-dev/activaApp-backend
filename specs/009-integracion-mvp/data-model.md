@@ -92,7 +92,7 @@ envío (A-1). No se crean recordatorios para hábitos eliminados.
 
 ### `preferencias_notificacion` (existente + V2)
 
-`usuario_id` único, `notificaciones_activas` (global), `limite_diario` (1–5, default 5),
+`usuario_id` único, `notificaciones_activas` (global), `limite_diario` (1–10, default 5),
 `updated_at`. El cambio aplica de inmediato; el conteo se reinicia a las 00:00 de
 America/Bogota. Se crea de forma perezosa con defaults al primer acceso.
 

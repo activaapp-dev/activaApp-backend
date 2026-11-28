@@ -111,7 +111,7 @@ Cuando ERS y CU/HU se contradicen, prevalece el ERS y la contradicción se regis
 | D6 | Programación de hábitos append-only (`habito_programaciones`) | RF6/RF7, no recálculo |
 | D7 | Frecuencia `DIARIA` o `SEMANAL`; `dias_semana` obligatorio en semanal | CU04, HU-04 |
 | D8 | Un registro por hábito+fecha con upsert y toggle | RF5, CU05, HU-07 |
-| D9 | Límite diario configurable 1–5, default 5 | RF16 (ver A-4) |
+| D9 | Límite diario configurable 1–10, default 5 | RF16/HU-14 (ver A-4) |
 | D10 | Web Push real con VAPID, service worker y scheduler de un minuto | RF14 es Esencial |
 | D11 | Bitácora `notificaciones_enviadas` con estado y motivo | CU14 FA01, RNF20 |
 | D12 | Microcontenidos en MongoDB con índices por `categoria_id`, estado y `publicado_en` | Manual Técnico |
@@ -129,8 +129,8 @@ Cuando ERS y CU/HU se contradicen, prevalece el ERS y la contradicción se regis
 |----|-----------|--------------------------|
 | A-1 | CU07/HU-06 eliminan historial; RF6/RF7 lo conservan | Prevalece ERS: soft delete; se desactivan/eliminan recordatorios; historial intacto |
 | A-2 | El plan maestro difiere el envío push; RF14 es Esencial | Este plan incluye envío real con VAPID |
-| A-3 | HU-11 CA4 "máx. 5 notificaciones activas/día" vs RF16/HU-14/CU16 "máx. enviadas/día configurable" | Se implementa el tope de **enviadas/día**; el tope de "activas" queda pendiente de aclaración |
-| A-4 | HU-14 rango 1–10; ERS RF16 máximo 5; CU16 solo invalida <1 | Se adopta 1–5 (ERS) y se registra para aclaración |
+| A-3 | HU-11 CA4 "máx. 5 notificaciones activas/día" vs RF16/HU-14/CU16 "máx. enviadas/día configurable" | Se implementa el tope de **enviadas/día**; no hay tope de recordatorios activos |
+| A-4 | HU-14 rango 1–10; ERS RF16 máximo 5; CU16 solo invalida <1 | Se adopta 1–10 con default 5; RF16 "máximo 5" se interpreta como default |
 | A-5 | HU-03 revela si el correo existe; el spec previo no lo revelaba | Prevalece HU-03/CU03: mensaje "No encontramos una cuenta con ese correo" |
 | A-6 | RNF7 exige refresh token; duración no especificada | 7 días deslizantes, revocable, configurable |
 | A-7 | Notion duplica numeración: dos "HU-13", dos "HU-26"; HU-15 cita CU#12; HU-19 cita CU#13 | Se usa el ID de página como clave y la matriz de trazabilidad canónica |

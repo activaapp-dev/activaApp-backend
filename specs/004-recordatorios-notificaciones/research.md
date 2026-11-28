@@ -45,7 +45,7 @@ activos. Global off prevalece y no sobrescribe los otros estados; apagar el háb
 modifica el estado individual.
 
 **Razón**: RF15, CU15, HU-13, CP13.4/CP13.15 y CP11.8 (varios recordatorios por hábito). A-1 y
-A-12 resueltas. Se requiere `preferencias_habito_notificacion` en V3.
+A-12 resueltas. Se requiere `preferencias_habito_notificacion` en V5.
 
 ### D7. Orden determinista de envío
 

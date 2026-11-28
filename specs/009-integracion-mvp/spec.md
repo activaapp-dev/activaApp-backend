@@ -37,7 +37,7 @@ programación se conservan siempre.
 ### US3 — Recordatorios y push (P1)
 
 El estudiante configura mensaje, hora y días por hábito, activa o desactiva notificaciones
-global o individualmente, define un límite diario (1–5, default 5) y recibe push web con el
+global o individualmente, define un límite diario (1–10, default 5) y recibe push web con el
 nombre del hábito solo si otorgó permiso. Cada omisión se registra con su motivo.
 
 ### US4 — Contenidos educativos (P1)
@@ -79,7 +79,7 @@ Microcontenido y Categoria (Mongo), y ContenidoVisto (MySQL).
 ## Assumptions & Conflicts
 
 Ver `research.md` A-1 a A-10. Resumen: prevalece ERS v2.0; eliminación lógica de hábitos;
-límite 1–5; push real en el MVP; favoritos y visto opcionales; numeración duplicada de
+límite 1–10; push real en el MVP; favoritos y visto opcionales; numeración duplicada de
 Notion resuelta por ID de página.
 
 ## Out of Scope

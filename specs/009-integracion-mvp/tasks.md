@@ -21,7 +21,7 @@
 - [ ] T213 [US3] Configurar recordatorio: mensaje, hora HH:MM y días de la semana por hábito
 - [ ] T214 [US3] Permiso del navegador obligatorio; sin permiso se solicita antes de guardar
 - [ ] T215 [US3] Activar/desactivar global y por hábito; apagado global prevalece
-- [ ] T216 [US3] Límite diario configurable 1–5, default 5; reinicio a medianoche America/Bogota
+- [ ] T216 [US3] Límite diario configurable 1–10, default 5; reinicio a medianoche America/Bogota
 - [ ] T217 [US3] Push web incluye nombre del hábito; solo con permiso; si bloqueado, registrar OMITIDA/SIN_PERMISO
 - [ ] T218 [US3] Omisiones registradas con motivo y no consumen el límite diario
 
@@ -49,7 +49,7 @@
 
 - [ ] T236 [US3] Servicio `Recordatorio` con validación de permiso navegador antes de guardar
 - [ ] T237 [US3] Scheduler de un minuto para envío de push Web con VAPID
-- [ ] T238 [US3] Límite diario 1–5 en America/Bogota; omisiones registradas con motivo
+- [ ] T238 [US3] Límite diario 1–10 en America/Bogota; omisiones registradas con motivo
 - [ ] T239 [US3] Bitácora `notificaciones_enviadas` con estado y motivo de omisión
 - [ ] T240 [US3] Web Push real con VAPID, service worker y caducidad de suscripción
 
@@ -68,6 +68,6 @@ T215 tras T213. T218 tras T216. T223 tras T219. T224 tras T221.
 
 Registro, login, refresh, bloqueo y recuperación funcionando con mensajes exactos; tests verdes.
 CRUD de hábitos con soft delete, historial conservado y programación append-only.
-Recordatorios con límite diario 1–5, push con permiso, omisiones sin consumir límite.
+Recordatorios con límite diario 1–10, push con permiso, omisiones sin consumir límite.
 Contenidos con filtros/búsqueda/paginación, contenido inactivo 404, motivacional con fallback.
 Ningún log contiene contraseñas, tokens, claves push ni datos personales.

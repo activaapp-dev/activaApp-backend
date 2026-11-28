@@ -43,7 +43,8 @@ backend/src/main/resources/
 └── db/migration/{V1__schema.sql,V2__...sql}
 
 backend/src/test/java/com/activaapp/
-frontend/                                # pendiente de scaffolding
+frontend/                                # React 18 + Vite 5
+├── public/sw.js                        # service worker push
 infra/docker-compose.yml
 specs/                                   # fuente de verdad funcional
 docs/                                    # documentación del proyecto
@@ -65,7 +66,7 @@ Reglas estructurales:
 - Maven 3.9 o superior.
 - Git.
 - Docker Desktop (opcional, para MySQL 8 y MongoDB 7).
-- Node 20 o superior (cuando exista `frontend/`).
+- Node 20 o superior para `frontend/`.
 
 ## 3.2 Variables de entorno
 
@@ -259,7 +260,7 @@ Escribir pruebas para las reglas que no pueden fallar:
 6. Seguridad: `@AuthenticationPrincipal UsuarioPrincipal` y roles.
 7. Anotaciones OpenAPI para endpoints públicos o protegidos.
 
-## 6.4 Frontend (cuando exista `frontend/`)
+## 6.4 Frontend
 
 1. Servicio en `src/services/api.js` con el endpoint correspondiente.
 2. Página del módulo en `src/pages/<modulo>/`.
@@ -352,16 +353,17 @@ Códigos HTTP del proyecto:
 
 # 8. Convenciones de frontend
 
-Cuando se cree `frontend/`:
+En `frontend/`:
 
 - React 18 + Vite 5 + React Router 6 + Axios.
 - `src/services/api.js` centraliza la URL base `/api/v1` y los interceptores.
+- `src/services/push.js` centraliza permiso, service worker y suscripción push.
 - `AuthContext` guarda tokens, programa refresh y cierra sesión tras 30 minutos de
   inactividad.
 - Guardas de ruta para estudiante y administrador.
 - Mensajes visibles copiados del contrato; no duplicar textos en varios componentes.
 - Manejar `401` con refresh y, si falla, logout.
-- Service Worker y Push API en F3.
+- El service worker vive en `public/sw.js` y se registra desde `src/services/push.js`.
 - Accesibilidad: labels, foco, contraste y navegación por teclado.
 - Pruebas de lógica con Vitest + React Testing Library.
 

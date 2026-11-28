@@ -198,23 +198,20 @@ elimina el hábito.
 {"notificaciones_activas":true,"limite_diario":5}
 ```
 
-`200`. `limite_diario` entero 1–5 (A-4); fuera de rango `400 LIMITE_INVALIDO` y se mantiene
-el valor anterior. El cambio aplica de inmediato; el conteo se reinicia a las 00:00 Bogotá.
+`200`. `limite_diario` entero 1–10, default 5 (A-7); fuera de rango `400 LIMITE_INVALIDO` y se
+mantiene el valor anterior. El cambio aplica de inmediato; el conteo se reinicia a las 00:00 Bogotá.
 Si `notificaciones_activas=false`, no se envía ninguna notificación, aunque el hábito esté
 activo (HU-13 CA3).
 
-### POST `/recordatorios/suscripciones`
+### POST `/recordatorios/push-subscription`
 
 ```json
 {"endpoint":"https://...","p256dh":"...","auth":"..."}
 ```
 
 `201` → `{id}`. Idempotente por `endpoint`; varias suscripciones por usuario permitidas.
-`400` si faltan claves. Las claves no se registran en logs.
-
-### DELETE `/recordatorios/suscripciones/{id}`
-
-`204`. Solo el dueño; `404` si no existe.
+`400` si faltan claves. Las claves no se registran en logs. La clave pública VAPID se entrega
+al frontend mediante `VITE_VAPID_PUBLIC_KEY`.
 
 ### GET `/recordatorios/historial?desde=...&hasta=...`
 

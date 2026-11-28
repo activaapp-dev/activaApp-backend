@@ -118,7 +118,7 @@ nuevos para toggles, actualización, eliminación ni guardado del límite.
 
 - **Recordatorio**: hábito, usuario, mensaje, hora, días, activo.
 - **PreferenciaNotificacion**: usuario, notificaciones_activas, limite_diario.
-- **PreferenciaHabitoNotificacion**: usuario, hábito, activa, updated_at (V3 planificado).
+- **PreferenciaHabitoNotificacion**: usuario, hábito, activa, updated_at (V5).
 - **NotificacionEnviada**: usuario, recordatorio, tipo, estado, motivo, enviada_en.
 - **PushSubscription**: usuario, endpoint, p256dh, auth, activa.
 
@@ -197,6 +197,6 @@ desviaciones frente a Notion se cierran así:
 | RF | CU | HU | Endpoint / proceso |
 |----|----|----|--------------------|
 | RF13 | CU13 | HU-11 | POST/PUT/DELETE /recordatorios |
-| RF14 | CU14 | HU-12 | Scheduler + POST /recordatorios/suscripciones |
+| RF14 | CU14 | HU-12 | Scheduler + POST /recordatorios/push-subscription |
 | RF15 | CU15 | HU-13 | PATCH /recordatorios/{id}/estado, PATCH /recordatorios/habitos/{habito_id}/estado, PUT /preferencias |
 | RF16 | CU16 | HU-14 | GET/PUT /recordatorios/preferencias |

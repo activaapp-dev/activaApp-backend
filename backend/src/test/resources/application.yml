@@ -31,6 +31,14 @@ app:
     refresh-days: 7
   cors:
     allowed-origins: http://localhost:5173
+  push:
+    vapid:
+      subject: mailto:test@activaapp.local
+      public-key: ""
+      private-key: ""
+      ttl-seconds: 60
+  scheduler:
+    enabled: false
   mongo:
     indexes-enabled: false
   reset:

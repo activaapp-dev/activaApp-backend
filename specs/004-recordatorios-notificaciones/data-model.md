@@ -29,7 +29,7 @@ default **5**, `updated_at`. Se crea con defaults al primer acceso (A-7).
 
 ## `preferencias_habito_notificacion`
 
-Cambio **V3 planificado**; no crear la migración en esta entrega documental.
+Cambio **V5**, implementado en `V5__preferencias_habito_notificacion.sql`.
 
 | Campo | Tipo | Regla |
 |-------|------|-------|

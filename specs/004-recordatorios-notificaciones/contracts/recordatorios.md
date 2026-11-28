@@ -73,17 +73,14 @@ estados de hábito y recordatorio (A-13). No muestra confirmación al guardar (A
 Los toggles, la actualización, la eliminación y el guardado del límite no agregan textos
 nuevos; el estado visible en la UI es la confirmación (A-5/A-15).
 
-## POST `/recordatorios/suscripciones`
+## POST `/recordatorios/push-subscription`
 
 ```json
 {"endpoint":"https://...","p256dh":"...","auth":"..."}
 ```
 
-`201` → `{id}`. Idempotente por endpoint; varias suscripciones por usuario.
-
-## DELETE `/recordatorios/suscripciones/{id}`
-
-`204`. Solo el dueño.
+`201` → `{id}`. Idempotente por endpoint; varias suscripciones por usuario. La clave pública
+VAPID se entrega al frontend mediante `VITE_VAPID_PUBLIC_KEY`.
 
 ## GET `/recordatorios/historial?desde=&hasta=`
 

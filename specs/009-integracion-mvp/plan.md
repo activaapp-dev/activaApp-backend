@@ -75,7 +75,7 @@ frontend/src/
 ### F-E. Notificaciones y límites
 
 1. Un solo motor de envío y una sola bitácora para recordatorios y alertas de racha.
-2. El límite diario 1–5 se aplica a todo envío `ENVIADA` del día Bogotá.
+2. El límite diario 1–10 se aplica a todo envío `ENVIADA` del día Bogotá.
 3. Las omisiones se registran con motivo y no consumen el límite.
 
 ## Phase Plan

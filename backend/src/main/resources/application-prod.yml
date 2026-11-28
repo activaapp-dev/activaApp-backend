@@ -23,6 +23,12 @@ app:
     refresh-days: ${JWT_REFRESH_DAYS:7}
   cors:
     allowed-origins: ${APP_CORS_ORIGINS}
+  push:
+    vapid:
+      subject: ${VAPID_SUBJECT}
+      public-key: ${VAPID_PUBLIC_KEY}
+      private-key: ${VAPID_PRIVATE_KEY}
+      ttl-seconds: ${VAPID_TTL_SECONDS:86400}
   reset:
     expose-token: false
   seed:

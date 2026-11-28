@@ -1,0 +1,141 @@
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #18252f;
+  background: #f3f7fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+h1,
+h2 {
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+}
+
+.panel {
+  background: #ffffff;
+  border: 1px solid #d8e1e8;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #b8c6d1;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.dias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dias label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+button {
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #0b6e4f;
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+button.secundario {
+  background: #e8f2ee;
+  color: #0b6e4f;
+}
+
+button.peligro {
+  background: #fdecec;
+  color: #a32626;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.lista li {
+  border: 1px solid #d8e1e8;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.mensaje {
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.mensaje.exito {
+  background: #e8f7ef;
+  color: #0b6e4f;
+}
+
+.mensaje.error {
+  background: #fdecec;
+  color: #a32626;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

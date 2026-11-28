@@ -165,7 +165,8 @@ activaApp-backend/
 |   |   |   |           |       +-- .gitkeep
 |   |   |   |           |-- recordatorio
 |   |   |   |           |   |-- controller
-|   |   |   |           |   |   +-- .gitkeep
+|   |   |   |           |   |   |-- RecordatorioController.java
+|   |   |   |           |   |   +-- SuscripcionController.java
 |   |   |   |           |   |-- dto
 |   |   |   |           |   |   |-- ActualizarEstadoHabitoRequest.java
 |   |   |   |           |   |   |-- ActualizarEstadoRecordatorioRequest.java
@@ -187,6 +188,11 @@ activaApp-backend/
 |   |   |   |           |   |   |-- PushSubscription.java
 |   |   |   |           |   |   |-- Recordatorio.java
 |   |   |   |           |   |   +-- TipoNotificacion.java
+|   |   |   |           |   |-- push
+|   |   |   |           |   |   |-- EcUtil.java
+|   |   |   |           |   |   |-- VapidKeys.java
+|   |   |   |           |   |   |-- VapidProperties.java
+|   |   |   |           |   |   +-- WebPushCipher.java
 |   |   |   |           |   |-- repository
 |   |   |   |           |   |   |-- NotificacionEnviadaRepository.java
 |   |   |   |           |   |   |-- PreferenciaHabitoNotificacionRepository.java
@@ -194,7 +200,16 @@ activaApp-backend/
 |   |   |   |           |   |   |-- PushSubscriptionRepository.java
 |   |   |   |           |   |   +-- RecordatorioRepository.java
 |   |   |   |           |   +-- service
-|   |   |   |           |       +-- .gitkeep
+|   |   |   |           |       |-- BitacoraNotificacionService.java
+|   |   |   |           |       |-- HabitoLecturaService.java
+|   |   |   |           |       |-- HistorialNotificacionService.java
+|   |   |   |           |       |-- NotificacionScheduler.java
+|   |   |   |           |       |-- PreferenciaNotificacionService.java
+|   |   |   |           |       |-- PuedeEnviarService.java
+|   |   |   |           |       |-- PushService.java
+|   |   |   |           |       |-- RecordatorioService.java
+|   |   |   |           |       |-- SchedulingConfig.java
+|   |   |   |           |       +-- SuscripcionService.java
 |   |   |   |           |-- seguimiento
 |   |   |   |           |   |-- controller
 |   |   |   |           |   |   +-- .gitkeep
@@ -240,7 +255,8 @@ activaApp-backend/
 |   |   |       |       |-- V1__schema.sql
 |   |   |       |       |-- V2__auth_refresh_and_habits.sql
 |   |   |       |       |-- V3__habits_fk_restrict.sql
-|   |   |       |       +-- V4__racha_habito_fk_restrict.sql
+|   |   |       |       |-- V4__racha_habito_fk_restrict.sql
+|   |   |       |       +-- V5__preferencias_habito_notificacion.sql
 |   |   |       |-- application.yml
 |   |   |       +-- application-prod.yml
 |   |   +-- test
@@ -249,8 +265,18 @@ activaApp-backend/
 |   |       |       +-- activaapp
 |   |       |           |-- ActivaAppApplicationTests.java
 |   |       |           |-- F0AuthFlowTest.java
-|   |       |           +-- recordatorio
-|   |       |               +-- RecordatorioValidationTest.java
+|   |   |           +-- recordatorio
+|   |   |               |-- NotificacionSchedulerTest.java
+|   |   |               |-- PreferenciaNotificacionServiceTest.java
+|   |   |               |-- PushServiceTest.java
+|   |   |               |-- PuedeEnviarServiceTest.java
+|   |   |               |-- PushTestKeys.java
+|   |   |               |-- RecordatorioControllerTest.java
+|   |   |               |-- RecordatorioServiceTest.java
+|   |   |               |-- RecordatorioValidationTest.java
+|   |   |               |-- SuscripcionControllerTest.java
+|   |   |               |-- SuscripcionServiceTest.java
+|   |   |               +-- WebPushCipherTest.java
 |   |       +-- resources
 |   |           +-- application.yml
 |   +-- pom.xml
@@ -266,6 +292,29 @@ activaApp-backend/
 |   |-- estructura-proyecto.md
 |   |-- guia-trabajo-equipo.md
 |   +-- guia-trabajo-equipo.pdf
+|-- frontend
+|   |-- index.html
+|   |-- package-lock.json
+|   |-- package.json
+|   |-- vite.config.js
+|   |-- public
+|   |   +-- sw.js
+|   +-- src
+|       |-- App.jsx
+|       |-- main.jsx
+|       |-- setupTests.js
+|       |-- context
+|       |   +-- AuthContext.jsx
+|       |-- pages
+|       |   +-- recordatorios
+|       |       |-- RecordatoriosPage.jsx
+|       |       +-- RecordatoriosPage.test.jsx
+|       |-- services
+|       |   |-- api.js
+|       |   |-- push.js
+|       |   +-- push.test.js
+|       +-- styles
+|           +-- app.css
 |-- infra
 |   |-- .gitkeep
 |   +-- docker-compose.yml

@@ -17,7 +17,7 @@ con su motivo. El frontend gestiona permisos del navegador, formulario, toggles 
 - **Backend**: Java 17, Spring Boot 3.3.5, JPA, Validation, Scheduler, Web Push (VAPID).
 - **Frontend**: React 18, Service Worker, Push API, Notification API.
 - **Storage**: MySQL `recordatorios`, `preferencias_notificacion`,
-  `preferencias_habito_notificacion` (V3), `notificaciones_enviadas`,
+  `preferencias_habito_notificacion` (V5), `notificaciones_enviadas`,
   `push_subscriptions`.
 - **Zona horaria**: America/Bogota fija, sin DST; reinicio del conteo a las 00:00.
 
@@ -42,31 +42,31 @@ frontend/public/sw.js
 
 - `Recordatorio`: hábito, usuario, mensaje, hora, días ISO, activo.
 - `PreferenciaNotificacion`: interruptor global y `limite_diario` 1–10 (default 5).
-- `PreferenciaHabitoNotificacion`: interruptor por hábito (V3).
+- `PreferenciaHabitoNotificacion`: interruptor por hábito (V5).
 - `NotificacionEnviada`: estado `ENVIADA|OMITIDA|ERROR` y motivo.
 - `PushSubscription`: endpoint, p256dh, auth, activa.
 - `RecordatorioService`: CRUD, toggles en dos niveles, preferencias y `puedeEnviar()`.
 - `PushService`: envía con VAPID; 404/410 desactiva suscripción.
 - `NotificacionScheduler`: cada minuto; evalúa día/hora Bogotá, ordena por hora/ID y registra
   omisiones sin reprogramarlas.
-- `RecordatorioController`: CRUD, preferencias, toggles por hábito/recordatorio,
-  suscripciones e historial.
+- `RecordatorioController`: CRUD, preferencias, toggles por hábito/recordatorio e historial.
+- `SuscripcionController`: `POST /recordatorios/push-subscription`.
 
 ### Frontend
 
 - Página Recordatorios: formulario (mensaje, hora, días), toggles global/hábito/recordatorio,
-  límite, estado de permiso y registro de suscripción.
+  límite, estado de permiso y registro de suscripción con `VITE_VAPID_PUBLIC_KEY`.
 - `sw.js`: recibe push y abre la app en el hábito correspondiente.
 
 ## Phases
 
 1. Tests: validaciones, toggles en dos niveles, límite 1–10, omisiones y suscripciones.
-2. Entidades, repositorios y migración V3 (`preferencias_habito_notificacion`).
+2. Entidades, repositorios y migración V5 (`preferencias_habito_notificacion`).
 3. Servicios de recordatorio y preferencias.
 4. `PushService`, scheduler y bitácora.
 5. Controlador y endpoints.
 6. Página y service worker.
-7. Integración con 002 (hábito eliminado) y 008 (alertas de racha).
+7. Integración con 002 (hábito eliminado).
 
 ## Testing
 
@@ -84,7 +84,7 @@ frontend/public/sw.js
 | Navegador cerrado | Web Push no garantiza entrega; registrar omisión |
 | Claves push en logs | Excluir del logger y de la bitácora |
 | Scheduler duplicado en varias instancias | Lock o `ShedLock` cuando haya más de una instancia |
-| Estado de hábito y recordatorio divergentes | Tabla V3 separada; apagar hábito no sobrescribe recordatorios |
+| Estado de hábito y recordatorio divergentes | Tabla V5 separada; apagar hábito no sobrescribe recordatorios |
 
 ## Decisiones cerradas con QA/PO
 
