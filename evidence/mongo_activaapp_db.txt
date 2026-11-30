@@ -1,0 +1,18 @@
+{
+  base: 'activaapp_db',
+  categorias: 6,
+  microcontenidos: 12,
+  indices_categorias: [
+    '_id_',
+    'ux_categorias_id',
+    'ix_categorias_activo_orden'
+  ],
+  indices_microcontenidos: [
+    '_id_',
+    'ix_micro_categoria_publicado',
+    'ix_micro_tipo_publicado',
+    'ix_micro_app_categoria',
+    'ix_micro_app_tipo',
+    'ix_micro_texto'
+  ]
+}

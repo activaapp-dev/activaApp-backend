@@ -1,0 +1,12 @@
+tabla	filas
+usuarios	51
+habitos	500
+habito_programaciones	500
+registros_habito	10000
+recordatorios	500
+notificaciones_enviadas	500
+periodos_academicos	100
+rachas	50
+preferencias_notificacion	50
+push_subscriptions	50
+favoritos	100

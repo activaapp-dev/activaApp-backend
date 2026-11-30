@@ -1,0 +1,17 @@
+# generado: 2026-11-30T16:34:00Z
+# host: 127.0.0.1:3306  base: activaapp_db  ssl: disabled
+# flyway_version: 6
+# tabla|filas|digest
+favoritos	100	229618171436
+habito_programaciones	500	1114029276048
+habitos	500	1078806530876
+notificaciones_enviadas	500	1072027254825
+password_reset_tokens	0	0
+periodos_academicos	100	212416079645
+preferencias_notificacion	50	99559139306
+push_subscriptions	50	106331962648
+rachas	50	106015264534
+recordatorios	500	1064645776500
+refresh_tokens	0	0
+registros_habito	10000	21620476034161
+usuarios	51	103134253555

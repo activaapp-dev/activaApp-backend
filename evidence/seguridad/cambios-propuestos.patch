@@ -1,0 +1,65 @@
+--- a/.env.example
++++ b/.env.example
+@@ -16,13 +16,13 @@
+ APP_SEED_ADMIN_PASSWORD=Admin1234
+ 
+ # MySQL (perfil prod / docker-compose)
+-SPRING_DATASOURCE_URL=jdbc:mysql://localhost:3306/activaapp?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Bogota
+-SPRING_DATASOURCE_USERNAME=activaapp
+-SPRING_DATASOURCE_PASSWORD=activaapp
++SPRING_DATASOURCE_URL=jdbc:mysql://${MYSQL_HOST:-localhost}:3306/${MYSQL_DATABASE:-activaapp_db}?sslMode=REQUIRED&serverTimezone=America/Bogota
++SPRING_DATASOURCE_USERNAME=${MYSQL_USER:-activaapp}
++SPRING_DATASOURCE_PASSWORD=${MYSQL_PASSWORD:?set MYSQL_PASSWORD}
+ SPRING_DATASOURCE_DRIVER=com.mysql.cj.jdbc.Driver
+ 
+ # MongoDB (micro-contenidos)
+-SPRING_DATA_MONGODB_URI=mongodb://activaapp:activaapp@localhost:27017/activaapp?authSource=admin
++SPRING_DATA_MONGODB_URI=mongodb://${MONGO_INITDB_ROOT_USERNAME:-activaapp}:${MONGO_INITDB_ROOT_PASSWORD:?set MONGO_INITDB_ROOT_PASSWORD}@${MONGO_HOST:-localhost}:27017/${MONGO_DATABASE:-activaapp_db}?authSource=admin&tls=true
+ 
+ # Dev: exponer token de recuperación en la respuesta para pruebas locales.
+ APP_RESET_EXPOSE_TOKEN=true
+--- a/infra/docker-compose.yml
++++ b/infra/docker-compose.yml
+@@ -4,10 +4,10 @@
+     container_name: activaapp-mysql
+     restart: unless-stopped
+     environment:
+-      MYSQL_DATABASE: activaapp
+-      MYSQL_USER: activaapp
+-      MYSQL_PASSWORD: activaapp
+-      MYSQL_ROOT_PASSWORD: root
++      MYSQL_DATABASE: ${MYSQL_DATABASE:-activaapp_db}
++      MYSQL_USER: ${MYSQL_USER:?set MYSQL_USER}
++      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD}
++      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD}
+       TZ: America/Bogota
+     ports:
+       - "3306:3306"
+@@ -24,8 +24,8 @@
+     container_name: activaapp-mongo
+     restart: unless-stopped
+     environment:
+-      MONGO_INITDB_ROOT_USERNAME: activaapp
+-      MONGO_INITDB_ROOT_PASSWORD: activaapp
++      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME:?set MONGO_INITDB_ROOT_USERNAME}
++      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD:?set MONGO_INITDB_ROOT_PASSWORD}
+       TZ: America/Bogota
+     ports:
+       - "27017:27017"
+--- a/backend/src/main/java/com/activaapp/common/security/SecurityConfig.java
++++ b/backend/src/main/java/com/activaapp/common/security/SecurityConfig.java
+@@ -46,7 +46,13 @@
+                 .csrf(AbstractHttpConfigurer::disable)
+                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+-                
++                .headers(headers -> headers
++                        .httpStrictTransportSecurity(hsts -> hsts
++                                .includeSubDomains(true)
++                                .maxAgeInSeconds(31536000))
++                        .frameOptions(frame -> frame.deny())
++                        .contentSecurityPolicy(csp -> csp
++                                .policyDirectives("default-src 'self'; frame-ancestors 'none'")))
+                 .authorizeHttpRequests(auth -> auth
+                         .requestMatchers(
+                                 "/api/v1/auth/**",

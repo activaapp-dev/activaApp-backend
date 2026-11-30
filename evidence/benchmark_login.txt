@@ -1,0 +1,13 @@
+Running 15s test @ http://127.0.0.1:8099/api/v1/auth/login
+  4 threads and 20 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   931.54ms   46.80ms   1.05s    65.62%
+    Req/Sec    13.69     13.11    40.00     75.18%
+  Latency Distribution
+     50%  931.32ms
+     75%  964.47ms
+     90%  991.80ms
+     99%    1.04s 
+  320 requests in 15.09s, 251.25KB read
+Requests/sec:     21.20
+Transfer/sec:     16.65KB
