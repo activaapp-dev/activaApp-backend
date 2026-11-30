@@ -1,0 +1,15 @@
+# Entorno producción-like (demo local)
+# generado: 2026-11-30T17:31:01Z
+
+## Contenedores
+activaapp-mongo-prod	0.0.0.0:27018->27017/tcp, [::]:27018->27017/tcp	Up 42 seconds (healthy)
+activaapp-mysql-prod	0.0.0.0:3308->3306/tcp, [::]:3308->3306/tcp	Up 2 minutes (healthy)
+
+## Versiones
+MySQL: 8.0.46
+MongoDB: 7.0.48
+
+## Puertos
+MySQL prod  -> 3308 -> 3306 (interno)
+Mongo prod  -> 27018 -> 27017 (interno)
+Red aislada -> activaapp-prod_prod_net (bridge)

@@ -11,6 +11,7 @@ V1–V5 y se añadió la migración propuesta V6 (índice de `recordatorios`).
 | Tema | Archivos |
 |---|---|
 | Versiones y alcance | `meta.txt`, `informe-validacion.pdf` |
+| Entorno producción-like | `prod_entorno.txt`, `prod_tls.txt`, `prod_counts.txt`, `prod_privilegios.txt`, `prod_mongo.txt` (TLS, usuario app sin root, puertos 3308/27018, 115 500 filas) |
 | Arranque real | `boot_app.log`, `boot_flyway.txt`, `health_body.json`, `health_headers.txt` |
 | Esquema | `schema.sql`, `schema_runtime.sql`, `schema_runtime.diff` (vacío), `schema_activaapp_db.sql`, `er_diagram.mermaid`, `.cols.tsv`, `.fks.tsv` |
 | Migraciones | `flyway_history_activaapp_db.txt` (V1–V5), `flyway_activaapp_db.txt`, `flyway_v6_activaapp_db.txt` |
@@ -50,7 +51,8 @@ con contraseñas ocultadas: `01-versiones.png` … `09-dbeaver-conexiones.png`.
 
 ## Pendiente que requiere acceso externo
 
-- Aplicar `seguridad/cambios-propuestos.patch` en `main` y desplegar con TLS real.
+- Desplegar en nube (entorno productivo real; el "producción-like" local ya está documentado).
+- Aplicar `seguridad/cambios-propuestos.patch` en `main` y desplegar con TLS de CA de confianza.
 - Capturar conexión GUI exitosa en DBeaver (falta Accessibility) y Workbench/Compass.
 - Ejecutar la migración V6 sobre datos productivos o reales autorizados.
 

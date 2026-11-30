@@ -1,0 +1,20 @@
+# Privilegios entorno producción-like (activaapp-mysql-prod, TLS requerido)
+# generado: 2026-11-30T17:29:41Z
+
+## Grants de activaapp_app
+Grants for activaapp_app@%
+GRANT USAGE ON *.* TO `activaapp_app`@`%`
+GRANT SELECT, INSERT, UPDATE, DELETE ON `activaapp_db`.* TO `activaapp_app`@`%`
+
+## Conexión app con SSL: SELECT (debe funcionar)
+activaapp_app@%	500
+
+## Conexión app SIN SSL (debe fallar por REQUIRE SSL)
+ERROR 1045 (28000): Access denied for user 'activaapp_app'@'127.0.0.1' (using password: YES)
+
+## DDL denegado (CREATE TABLE, debe fallar 1142)
+ERROR 1142 (42000) at line 1: CREATE command denied to user 'activaapp_app'@'127.0.0.1' for table 't_prueba'
+
+## DML permitido (INSERT/UPDATE/DELETE en tabla de prueba via root)
+estado
+DML habilitado para app (SELECT/INSERT/UPDATE/DELETE)

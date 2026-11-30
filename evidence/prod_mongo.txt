@@ -1,0 +1,22 @@
+# MongoDB producción-like (activaapp_db)
+# generado: 2026-11-30T17:31:24Z
+
+## Colecciones y documentos
+categorias: 6
+microcontenidos: 12
+
+## Índices de microcontenidos
+[
+  '_id_',
+  'ix_micro_categoria_publicado',
+  'ix_micro_tipo_publicado',
+  'ix_micro_app_categoria',
+  'ix_micro_app_tipo',
+  'ix_micro_texto'
+]
+
+## Usuario app (no root) — lectura permitida
+categorias: 6
+
+## Usuario app — escritura en otra base (denegada)
+denegado: 13

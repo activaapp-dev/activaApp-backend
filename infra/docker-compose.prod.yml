@@ -1,0 +1,55 @@
+# Entorno "producción-like" (demo). NO es producción real:
+# usa certificados self-signed y contraseñas de demostración.
+# En producción: secretos via gestor de secretos y TLS con CA de confianza.
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: activaapp-mysql-prod
+    restart: unless-stopped
+    command: ["--require_secure_transport=ON"]
+    environment:
+      MYSQL_DATABASE: activaapp_db
+      MYSQL_ROOT_PASSWORD: root-prod
+      TZ: America/Bogota
+    ports:
+      - "3308:3306"
+    volumes:
+      - mysql_prod_data:/var/lib/mysql
+    networks:
+      - prod_net
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin --ssl-mode=REQUIRED ping -h localhost -uroot -proot-prod"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+
+  mongo:
+    image: mongo:7.0
+    container_name: activaapp-mongo-prod
+    restart: unless-stopped
+    command: ["mongod", "--bind_ip_all", "--tlsMode", "requireTLS", "--tlsCertificateKeyFile", "/certs/server.pem", "--tlsCAFile", "/certs/ca.crt", "--tlsAllowConnectionsWithoutCertificates"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: root-prod
+      TZ: America/Bogota
+    ports:
+      - "27018:27017"
+    volumes:
+      - ./certs:/certs:ro
+      - mongo_prod_data:/data/db
+    networks:
+      - prod_net
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --tls --tlsCAFile /certs/ca.crt --quiet --eval \"db.adminCommand('ping').ok\""]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+
+networks:
+  prod_net:
+    driver: bridge
+
+volumes:
+  mysql_prod_data:
+  mongo_prod_data:

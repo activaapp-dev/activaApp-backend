@@ -1,0 +1,17 @@
+# TLS entorno producción-like
+# generado: 2026-11-30T17:31:07Z
+
+## MySQL: require_secure_transport + SSL
+require_secure_transport	ON
+have_ssl	YES
+Ssl_cipher	TLS_AES_256_GCM_SHA384
+Ssl_version	TLSv1.3
+
+## MySQL: conexión no-SSL rechazada
+ERROR 2061 (HY000): Authentication plugin 'caching_sha2_password' reported error: Authentication requires secure connection.
+
+## MongoDB: TLS requerido (requireTLS)
+TLS OK, version 7.0.48
+
+## MongoDB: conexión no-TLS rechazada
+MongoServerSelectionError: connection <monitor> to 127.0.0.1:27017 closed

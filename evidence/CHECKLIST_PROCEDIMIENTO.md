@@ -55,17 +55,17 @@ Leyenda: **OK** = ejecutado y verificado · **PARCIAL** = hay parte de la eviden
 
 | # | Ítem | Estado | Evidencia / acción pendiente |
 |---|---|---|---|
-| 6.1 | Repo o manual técnico oficial | PARCIAL | Borrador en `stage-para-repo/README.md`; falta publicarlo en `main` y tag (sin credenciales de push). |
+| 6.1 | Repo o manual técnico oficial | OK | `README.md` publicado en `main` (`889907e`) y tag `v0.1.0`. |
 | 6.2 | Modelo ejecutado = modelo real | OK | `schema_runtime.diff` vacío + `schema_activaapp_db.sql` y conteos sobre `activaapp_db`. |
-| 6.3 | Entorno productivo o nube | PARCIAL | Local con health `UP`; sin credenciales de proveedor para desplegar y capturar TLS real. |
+| 6.3 | Entorno productivo o nube | PARCIAL | "Producción-like" local con TLS y usuario sin root (`prod_entorno.txt`); falta nube real. |
 | 6.4 | Migraciones e historial | OK | V1–V5 en `flyway_history_activaapp_db.txt` y V6 en `flyway_v6_activaapp_db.txt`. |
-| 6.5 | Protección de sensibles, TLS, secretos | PARCIAL | Parche validado (`seguridad/informe.md`), HSTS verificado con proxy HTTPS simulado, gitleaks 0; sin despliegue ni TLS real. |
-| 6.6 | Volumen representativo | OK | 12 351 filas + `benchmark_result.txt` (health 1750 req/s, login 21 req/s). |
+| 6.5 | Protección de sensibles, TLS, secretos | PARCIAL | TLS self-signed demostrado (`prod_tls.txt`), HSTS y parche validado; falta CA de confianza y despliegue real. |
+| 6.6 | Volumen representativo | OK | 12 351 filas (dev) y 115 500 filas (prod-like) + `benchmark_result.txt`. |
 | 6.7 | Migración real y comparación de conteos | PARCIAL | V5→V6 sobre dataset real local: 0 filas perdidas y digest idéntico; falta migración en datos productivos. |
 
 ## Prioridad sugerida
 
-1. Publicar `README.md` en `main` y crear un tag de entrega (requiere permisos de push).
-2. Aplicar `seguridad/cambios-propuestos.patch` en `main` y desplegar con TLS real.
-3. Cargar la clave SSH en el agente y capturar conexión GUI exitosa en DBeaver (requiere Accessibility).
+1. ~~Publicar `README.md` en `main` y crear un tag de entrega~~ — HECHO (`v0.1.0`).
+2. Desplegar en nube con TLS de CA de confianza y aplicar `seguridad/cambios-propuestos.patch`.
+3. Capturar conexión GUI exitosa en DBeaver (requiere Accessibility; fuera de alcance de `activaapp_db`).
 4. Ejecutar la migración V6 sobre datos productivos o reales autorizados.

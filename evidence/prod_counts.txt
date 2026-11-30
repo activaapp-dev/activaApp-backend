@@ -1,0 +1,20 @@
+# Volumen representativo (producción-like, base activaapp_db)
+# generado: 2026-11-30T17:31:17Z
+
+## Conteos por tabla
+registros_habito	99900
+habito_programaciones	4980
+recordatorios	4967
+notificaciones_enviadas	4918
+habitos	4803
+favoritos	1000
+periodos_academicos	1000
+preferencias_notificacion	500
+push_subscriptions	500
+rachas	500
+usuarios	500
+password_reset_tokens	0
+refresh_tokens	0
+
+## Total filas (suma real)
+115500
