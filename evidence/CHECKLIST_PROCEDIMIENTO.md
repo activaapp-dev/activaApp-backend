@@ -42,7 +42,7 @@ Leyenda: **OK** = ejecutado y verificado · **PARCIAL** = hay parte de la eviden
 
 | # | Ítem | Estado | Evidencia / acción pendiente |
 |---|---|---|---|
-| 1 | Consultas de varias tablas | OK | `explain_activaapp_db_before.txt` (hábitos, programaciones, notificaciones, registros). |
+| 1 | Consultas de varias tablas | OK | Procedimiento `sp_resumen_progreso` (usuarios+habitos+registros) en `procedimientos_activaapp_db.txt`; trigger de auditoría `trg_usuarios_after_update`. |
 | 2 | Revisar plan de ejecución | OK | Se detectó `Table scan on r` en `recordatorios`. |
 | 3 | Crear los índices necesarios | OK | `V6__recordatorios_activo_hora.sql` aplicada; ver `flyway_v6_activaapp_db.txt`. |
 | 4 | Comparar resultado antes y después | OK | `explain_activaapp_db.diff`: `Table scan` -> `Index range scan`; `counts_activaapp_db_after_index.txt` sin cambios de datos. |

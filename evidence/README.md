@@ -15,6 +15,8 @@ V1–V5 y se añadió la migración propuesta V6 (índice de `recordatorios`).
 | Esquema | `schema.sql`, `schema_runtime.sql`, `schema_runtime.diff` (vacío), `schema_activaapp_db.sql`, `er_diagram.mermaid`, `.cols.tsv`, `.fks.tsv` |
 | Migraciones | `flyway_history_activaapp_db.txt` (V1–V5), `flyway_activaapp_db.txt`, `flyway_v6_activaapp_db.txt` |
 | Datos y consultas | `seed_activaapp_db.txt`, `counts_activaapp_db.txt`, `explain_activaapp_db_before.txt`, `explain_activaapp_db_after.txt`, `explain_activaapp_db.diff` |
+| Monitoreo | `monitoreo_activaapp_db.txt` (`ANALYZE TABLE` + `SHOW FULL PROCESSLIST`) |
+| Procedimientos/triggers | `scripts/procedimientos-triggers.sql`, `procedimientos_activaapp_db.txt` (consulta multitabla + trigger de auditoría) |
 | MongoDB | `scripts/seed-mongo.js`, `mongo_activaapp_db.txt` (2 colecciones, 6 índices, 18 documentos) |
 | Privilegios | `privilegios_activaapp_db.txt` (`activaapp_app` con DML, sin DDL) |
 | Backup/restore | `backups/activaapp_db.sql`, `restore_counts_activaapp_db.txt` (diff sin diferencias) |
@@ -37,6 +39,7 @@ V1–V5 y se añadió la migración propuesta V6 (índice de `recordatorios`).
 | `verify-migrations.sh` | `migrate`/`validate`/`info` sobre MySQL limpio |
 | `verify-schema.sh` | Diff entre esquema en caliente y esquema de migraciones |
 | `explain-queries.sql` | Planes `EXPLAIN ANALYZE` de consultas críticas |
+| `procedimientos-triggers.sql` | Procedimiento multitabla y trigger de auditoría |
 | `scale-bench.sh` | Prueba de volumen ampliado |
 | `bench-login.lua` | Carga `POST /api/v1/auth/login` con `wrk` |
 
@@ -47,7 +50,6 @@ con contraseñas ocultadas: `01-versiones.png` … `09-dbeaver-conexiones.png`.
 
 ## Pendiente que requiere acceso externo
 
-- Publicar `README.md` y el tag `v0.1.0` en `main` (sin credenciales de push).
 - Aplicar `seguridad/cambios-propuestos.patch` en `main` y desplegar con TLS real.
 - Capturar conexión GUI exitosa en DBeaver (falta Accessibility) y Workbench/Compass.
 - Ejecutar la migración V6 sobre datos productivos o reales autorizados.

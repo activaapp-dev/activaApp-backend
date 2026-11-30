@@ -1,0 +1,9 @@
+usuario_id	nombre_completo	email	total_habitos	habitos_activos	total_registros	registros_cumplidos
+1	Estudiante 001	estudiante1@activaapp.test	10	10	2000	1720
+id	estado	intentos_fallidos
+1	ACTIVO	0
+id	usuario_id	campo	valor_anterior	valor_nuevo	operacion	registrado_en
+2	1	intentos_fallidos	0	1	UPDATE	2026-11-30 12:16:32
+1	1	estado	ACTIVO	INACTIVO	UPDATE	2026-11-30 12:16:32
+id	estado	intentos_fallidos
+1	ACTIVO	0

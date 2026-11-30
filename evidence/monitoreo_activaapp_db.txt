@@ -1,0 +1,15 @@
+Table	Op	Msg_type	Msg_text
+activaapp_db.usuarios	analyze	status	OK
+activaapp_db.habitos	analyze	status	OK
+activaapp_db.registros_habito	analyze	status	OK
+activaapp_db.recordatorios	analyze	status	OK
+activaapp_db.habito_programaciones	analyze	status	OK
+info
+--- SHOW FULL PROCESSLIST ---
+Id	User	Host	db	Command	Time	State	Info
+5	event_scheduler	localhost	NULL	Daemon	5476	Waiting on empty queue	NULL
+637	root	localhost	activaapp_db	Query	0	init	SHOW FULL PROCESSLIST
+info
+--- estado de la instancia ---
+Variable_name	Value
+Uptime	5477
