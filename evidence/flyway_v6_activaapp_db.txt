@@ -1,0 +1,10 @@
+A more recent version of Flyway is available. Find out more about Flyway 13.13.0 at https://rd.gt/3rXiSlV
+
+Flyway OSS Edition 10.22.0 by Redgate
+
+See release notes here: https://rd.gt/416ObMi
+Database: jdbc:mysql://activaapp-mysql:3306/activaapp_db?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=America/Bogota (MySQL 8.0)
+Successfully validated 6 migrations (execution time 00:00.062s)
+Current version of schema `activaapp_db`: 5
+Migrating schema `activaapp_db` to version "6 - recordatorios activo hora"
+Successfully applied 1 migration to schema `activaapp_db`, now at version v6 (execution time 00:00.078s)

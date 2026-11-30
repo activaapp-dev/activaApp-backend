@@ -1,0 +1,15 @@
+# tabla	filas	datos_MB	indice_MB
+favoritos	100	0.02	0.00
+flyway_schema_history	5	0.02	0.02
+habito_programaciones	500	0.06	0.02
+habitos	500	0.08	0.08
+notificaciones_enviadas	500	0.08	0.03
+password_reset_tokens	0	0.02	0.03
+periodos_academicos	100	0.02	0.02
+preferencias_notificacion	50	0.02	0.02
+push_subscriptions	50	0.02	0.03
+rachas	50	0.02	0.03
+recordatorios	500	0.08	0.03
+refresh_tokens	0	0.02	0.03
+registros_habito	9943	1.52	0.75
+usuarios	51	0.02	0.02

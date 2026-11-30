@@ -1,0 +1,16 @@
+A more recent version of Flyway is available. Find out more about Flyway 13.13.0 at https://rd.gt/3rXiSlV
+
+Flyway OSS Edition 10.22.0 by Redgate
+
+See release notes here: https://rd.gt/416ObMi
+Database: jdbc:mysql://activaapp-mysql:3306/activaapp_db?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=America/Bogota (MySQL 8.0)
+Schema history table `activaapp_db`.`flyway_schema_history` does not exist yet
+Successfully validated 5 migrations (execution time 00:00.027s)
+Creating Schema History table `activaapp_db`.`flyway_schema_history` ...
+Current version of schema `activaapp_db`: << Empty Schema >>
+Migrating schema `activaapp_db` to version "1 - schema"
+Migrating schema `activaapp_db` to version "2 - auth refresh and habits"
+Migrating schema `activaapp_db` to version "3 - habits fk restrict"
+Migrating schema `activaapp_db` to version "4 - racha habito fk restrict"
+Migrating schema `activaapp_db` to version "5 - habito programaciones fk restrict"
+Successfully applied 5 migrations to schema `activaapp_db`, now at version v5 (execution time 00:01.357s)

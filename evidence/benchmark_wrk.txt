@@ -1,0 +1,13 @@
+Running 30s test @ http://127.0.0.1:8099/actuator/health
+  4 threads and 20 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    12.95ms   12.11ms 251.49ms   94.00%
+    Req/Sec   439.65    124.24   640.00     73.50%
+  Latency Distribution
+     50%    9.81ms
+     75%   13.49ms
+     90%   19.96ms
+     99%   68.72ms
+  52600 requests in 30.05s, 21.68MB read
+Requests/sec:   1750.14
+Transfer/sec:    738.68KB

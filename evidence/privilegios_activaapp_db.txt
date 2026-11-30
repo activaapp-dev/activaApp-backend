@@ -1,0 +1,21 @@
+# generado: 2026-11-30T16:34:12Z
+# usuario: activaapp_app (password omitida)
+
+== SHOW GRANTS (root) ==
+PAGER set to stdout
+GRANT USAGE ON *.* TO `activaapp_app`@`%`
+GRANT SELECT, INSERT, UPDATE, DELETE ON `activaapp_db`.* TO `activaapp_app`@`%`
+
+== prueba positiva: SELECT ==
+500
+
+== prueba negativa: CREATE TABLE (debe fallar) ==
+ERROR 1142 (42000) at line 1: CREATE command denied to user 'activaapp_app'@'localhost' for table 'prueba_ddl'
+
+== prueba negativa: DROP TABLE (debe fallar) ==
+ERROR 1142 (42000) at line 1: DROP command denied to user 'activaapp_app'@'localhost' for table 'recordatorios'
+
+== SHOW GRANTS (migraciones: activaapp) ==
+GRANT USAGE ON *.* TO `activaapp`@`%`
+GRANT ALL PRIVILEGES ON `activaapp`.* TO `activaapp`@`%`
+GRANT ALL PRIVILEGES ON `activaapp_db`.* TO `activaapp`@`%`

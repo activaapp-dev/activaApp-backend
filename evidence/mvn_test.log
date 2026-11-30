@@ -1,0 +1,120 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------< com.activaapp:activaapp-backend >-------------------
+[INFO] Building ActivaApp Backend - MVP 0.1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ activaapp-backend ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ activaapp-backend ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 37 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ activaapp-backend ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ activaapp-backend ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ activaapp-backend ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.activaapp.F0AuthFlowTest
+20:36:20.270 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.activaapp.F0AuthFlowTest]: F0AuthFlowTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+20:36:20.414 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.activaapp.ActivaAppApplication for test class com.activaapp.F0AuthFlowTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-11-24T20:36:20.913-05:00  INFO 5049 --- [           main] com.activaapp.F0AuthFlowTest             : Starting F0AuthFlowTest using Java 17.0.19 with PID 5049 (started by carcila in /private/var/folders/3j/fbw071rj5_z4hdfr7tns07xw0000gn/T/opencode/build/backend)
+2026-11-24T20:36:20.914-05:00  INFO 5049 --- [           main] com.activaapp.F0AuthFlowTest             : The following 1 profile is active: "test"
+2026-11-24T20:36:22.097-05:00  INFO 5049 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-11-24T20:36:22.099-05:00  INFO 5049 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-24T20:36:22.165-05:00  INFO 5049 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 56 ms. Found 2 JPA repository interfaces.
+2026-11-24T20:36:23.088-05:00  INFO 5049 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-24T20:36:23.331-05:00  INFO 5049 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:activaapp_test user=SA
+2026-11-24T20:36:23.333-05:00  INFO 5049 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-24T20:36:23.404-05:00  INFO 5049 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:activaapp_test (H2 2.2)
+2026-11-24T20:36:23.422-05:00  WARN 5049 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-11-24T20:36:23.447-05:00  INFO 5049 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-11-24T20:36:23.449-05:00  INFO 5049 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 4 migrations (execution time 00:00.017s)
+2026-11-24T20:36:23.459-05:00  INFO 5049 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-11-24T20:36:23.506-05:00  INFO 5049 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-11-24T20:36:23.526-05:00  INFO 5049 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - schema"
+2026-11-24T20:36:23.601-05:00  INFO 5049 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - auth refresh and habits"
+2026-11-24T20:36:23.665-05:00  INFO 5049 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - habits fk restrict"
+2026-11-24T20:36:23.674-05:00  INFO 5049 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - racha habito fk restrict"
+2026-11-24T20:36:23.697-05:00  INFO 5049 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 4 migrations to schema "public", now at version v4 (execution time 00:00.122s)
+2026-11-24T20:36:23.826-05:00  INFO 5049 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-24T20:36:23.903-05:00  INFO 5049 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-11-24T20:36:23.944-05:00  INFO 5049 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-11-24T20:36:24.304-05:00  INFO 5049 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-24T20:36:25.399-05:00  INFO 5049 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-24T20:36:25.402-05:00  INFO 5049 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-24T20:36:26.243-05:00  INFO 5049 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name usuarioDetailsService
+2026-11-24T20:36:26.793-05:00  INFO 5049 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-24T20:36:27.698-05:00  INFO 5049 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-24T20:36:27.699-05:00  INFO 5049 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-24T20:36:27.700-05:00  INFO 5049 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-24T20:36:27.790-05:00  INFO 5049 --- [           main] com.activaapp.F0AuthFlowTest             : Started F0AuthFlowTest in 7.207 seconds (process running for 8.313)
+2026-11-24T20:36:29.090-05:00  INFO 5049 --- [           main] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 245 ms
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.24 s -- in com.activaapp.F0AuthFlowTest
+[INFO] Running com.activaapp.ActivaAppApplicationTests
+2026-11-24T20:36:31.315-05:00  INFO 5049 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.activaapp.ActivaAppApplicationTests]: ActivaAppApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-24T20:36:31.317-05:00  INFO 5049 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.activaapp.ActivaAppApplication for test class com.activaapp.ActivaAppApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-11-24T20:36:31.344-05:00  INFO 5049 --- [           main] c.activaapp.ActivaAppApplicationTests    : Starting ActivaAppApplicationTests using Java 17.0.19 with PID 5049 (started by carcila in /private/var/folders/3j/fbw071rj5_z4hdfr7tns07xw0000gn/T/opencode/build/backend)
+2026-11-24T20:36:31.344-05:00  INFO 5049 --- [           main] c.activaapp.ActivaAppApplicationTests    : The following 1 profile is active: "test"
+2026-11-24T20:36:31.580-05:00  INFO 5049 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-11-24T20:36:31.580-05:00  INFO 5049 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-24T20:36:31.591-05:00  INFO 5049 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 10 ms. Found 2 JPA repository interfaces.
+2026-11-24T20:36:31.684-05:00  INFO 5049 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-11-24T20:36:31.685-05:00  INFO 5049 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:activaapp_test user=SA
+2026-11-24T20:36:31.685-05:00  INFO 5049 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-11-24T20:36:31.686-05:00  INFO 5049 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:activaapp_test (H2 2.2)
+2026-11-24T20:36:31.688-05:00  WARN 5049 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-11-24T20:36:31.693-05:00  INFO 5049 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 4 migrations (execution time 00:00.003s)
+2026-11-24T20:36:31.695-05:00  INFO 5049 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 4
+2026-11-24T20:36:31.696-05:00  INFO 5049 --- [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-11-24T20:36:31.718-05:00  INFO 5049 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-24T20:36:31.720-05:00  INFO 5049 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-11-24T20:36:31.729-05:00  INFO 5049 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-24T20:36:31.781-05:00  INFO 5049 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-24T20:36:31.782-05:00  INFO 5049 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-24T20:36:31.977-05:00  INFO 5049 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name usuarioDetailsService
+2026-11-24T20:36:32.115-05:00  INFO 5049 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-24T20:36:32.435-05:00  INFO 5049 --- [           main] c.activaapp.ActivaAppApplicationTests    : Started ActivaAppApplicationTests in 1.114 seconds (process running for 12.957)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.127 s -- in com.activaapp.ActivaAppApplicationTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  16.914 s
+[INFO] Finished at: 2026-11-24T20:36:32-05:00
+[INFO] ------------------------------------------------------------------------
