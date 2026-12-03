@@ -2,12 +2,15 @@ package com.activaapp.habito.service;
 
 import com.activaapp.common.api.BadRequestException;
 import com.activaapp.common.api.ConflictException;
+import com.activaapp.common.api.NotFoundException;
 import com.activaapp.habito.dto.HabitoCreadoResponse;
 import com.activaapp.habito.dto.HabitoRequest;
 import com.activaapp.habito.dto.HabitoResponse;
+import com.activaapp.habito.dto.RegistroResponse;
 import com.activaapp.habito.entity.Frecuencia;
 import com.activaapp.habito.entity.Habito;
 import com.activaapp.habito.entity.HabitoProgramacion;
+import com.activaapp.habito.entity.RegistroHabito;
 import com.activaapp.habito.repository.HabitoProgramacionRepository;
 import com.activaapp.habito.repository.HabitoRepository;
 import com.activaapp.habito.repository.RegistroHabitoRepository;
@@ -18,6 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -91,6 +95,32 @@ public class HabitoService {
         habitoProgramacionRepository.save(programacion);
 
         return new HabitoCreadoResponse(MSG_CREADO, toResponse(guardado, false));
+    }
+
+    @Transactional
+    public RegistroResponse registrarCumplimiento(Long usuarioId, Long habitoId, LocalDate fecha, boolean cumplido) {
+        LocalDate hoy = LocalDate.now(clock);
+        if (fecha == null || fecha.isBefore(hoy.minusMonths(6)) || fecha.isAfter(hoy)) {
+            throw new BadRequestException("FECHA_FUERA_RANGO",
+                    "La fecha debe estar dentro de los últimos 6 meses.");
+        }
+
+        Habito habito = habitoRepository.findActivoByIdAndUsuarioId(habitoId, usuarioId)
+                .orElseThrow(() -> new NotFoundException("Hábito no encontrado."));
+
+        RegistroHabito registro = registroHabitoRepository.findByHabitoIdAndFecha(habitoId, fecha)
+                .orElseGet(() -> {
+                    RegistroHabito nuevo = new RegistroHabito();
+                    nuevo.setHabito(habito);
+                    nuevo.setUsuario(habito.getUsuario());
+                    nuevo.setFecha(fecha);
+                    return nuevo;
+                });
+        registro.setCumplido(cumplido);
+        registro.setRegistradoEn(LocalDateTime.now(clock));
+        registroHabitoRepository.save(registro);
+
+        return new RegistroResponse(habitoId, fecha, cumplido);
     }
 
     private String normalizarNombre(String nombre) {

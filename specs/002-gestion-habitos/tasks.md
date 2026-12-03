@@ -10,7 +10,7 @@
 - [x] T202 [P] [US1] Listar activos con `cumplido_hoy` y estado vacío
   - Test: `backend/src/test/java/com/activaapp/habito/HabitoUs1IntegrationTest.java`
   - Casos: GET sin hábitos `200 []`; GET con activo devuelve `cumplido_hoy`.
-- [ ] T203 [P] [US2] Upsert hábito+fecha, desmarcar y días sin registro como no cumplido
+- [x] T203 [P] [US2] Upsert hábito+fecha, desmarcar y días sin registro como no cumplido
   - Test sugerido: `backend/src/test/java/com/activaapp/habito/HabitoUs2IntegrationTest.java`
   - Casos: upsert único hábito+fecha, toggle desmarca, fecha fuera de ventana 400 `FECHA_FUERA_RANGO`, hábito ajeno/eliminado 404.
 - [ ] T204 [P] [US3] Editar conserva registros y programación histórica
@@ -31,8 +31,8 @@
 - [x] T211 [US1] `HabitoService.crear()` con nombre único y programación inicial
 - [ ] T212 [US3] `HabitoService.editar()` append-only de programación
 - [ ] T213 [US4] `HabitoService.eliminar()` soft delete, cierre de programación y desactivar recordatorios
-- [ ] T214 [US2] `HabitoService.registrarCumplimiento()` upsert/toggle
-- [ ] T215 [US1-4] `HabitoController` (parcial: GET/POST US1)
+- [x] T214 [US2] `HabitoService.registrarCumplimiento()` upsert/toggle
+- [ ] T215 [US1-4] `HabitoController` (parcial: GET/POST/PUT registro US1-US2)
 - [ ] T216 [US1-4] Página Hábitos: lista, formulario, confirmación y toggle diario
 - [x] T217 [US4] Migración V3: FKs de hábito, registro y recordatorio a `ON DELETE RESTRICT`
 - [x] T218 [US4] Migración V4: racha por hábito con FK `fk_racha_habito` en `ON DELETE RESTRICT`
