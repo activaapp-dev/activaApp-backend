@@ -18,6 +18,8 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -178,6 +180,48 @@ class F0AuthFlowTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("VALIDACION"))
                 .andExpect(jsonPath("$.message").value("Complete todos los campos."));
+    }
+
+    @Test
+    void registroNormalizaCorreoYPermiteLogin() throws Exception {
+        MvcResult registrado = registro("  Nueva@Correo.com  ", 201);
+
+        JsonNode respuesta = objectMapper.readTree(registrado.getResponse().getContentAsString());
+        assertEquals("nueva@correo.com", respuesta.get("email").asText());
+        assertTrue(usuarioRepository.findByEmail("nueva@correo.com").isPresent());
+
+        login("NUEVA@CORREO.COM", "Secreta123", 200);
+    }
+
+    @Test
+    void registroConCorreoDuplicadoCaseInsensitiveDevuelve409() throws Exception {
+        mockMvc.perform(post("/api/v1/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"nombre_completo":"Ana Duplicada","email":"ANA@CORREO.COM","password":"Secreta123","confirmacion":"Secreta123"}
+                                """))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("EMAIL_YA_EXISTE"))
+                .andExpect(jsonPath("$.message").value("Este correo ya tiene una cuenta registrada."));
+    }
+
+    @Test
+    void registroDobleEnvioCreaUnaCuentaYUnaSesion() throws Exception {
+        registro("nueva@correo.com", 201);
+        registro("nueva@correo.com", 409);
+
+        assertEquals(2L, usuarioRepository.count());
+        assertEquals(1L, refreshTokenRepository.count());
+    }
+
+    private MvcResult registro(String email, int expectedStatus) throws Exception {
+        return mockMvc.perform(post("/api/v1/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"nombre_completo":"Nueva Persona","email":"%s","password":"Secreta123","confirmacion":"Secreta123"}
+                                """.formatted(email)))
+                .andExpect(status().is(expectedStatus))
+                .andReturn();
     }
 
     private JsonNode login(String email, String password, int expectedStatus) throws Exception {

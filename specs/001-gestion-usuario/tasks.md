@@ -4,7 +4,7 @@
 
 ## Phase 1 — Tests (escribir primero)
 
-- [ ] T101 [P] [US1] Registro: correo normalizado, duplicado case-insensitive, doble envío
+- [x] T101 [P] [US1] Registro: correo normalizado, duplicado case-insensitive, doble envío
 - [ ] T102 [P] [US1] Registro: contraseña 2/4 rechaza, 3/4 acepta, confirmación distinta
 - [ ] T103 [P] [US2] Login: mensaje genérico, campos vacíos, correo inválido, 5 fallos/15 min
 - [ ] T104 [P] [US2] Refresh: rotación, revocación y reutilización rechazada
@@ -20,8 +20,8 @@
 - [x] T111 [US2] `AuthService.refresh()` rotativo y `logout()`
 - [x] T112 [US3] `PasswordResetService` con token hasheado de 30 min y SMTP
 - [x] T113 [US1-3] `AuthController` y `UsuarioController` (`/usuarios/me`)
-- [ ] T114 [US1-3] Páginas Login, Register, ForgotPassword, ResetPassword
-- [ ] T115 [US1-3] `AuthContext`, guardas de ruta y temporizador de 30 min de inactividad
+- [ ] T114 [US1-3] Páginas Login, Register, ForgotPassword, ResetPassword  (Pendiente = frontend)
+- [ ] T115 [US1-3] `AuthContext`, guardas de ruta y temporizador de 30 min de inactividad  (Pendiente  = frontend)
 
 ## Dependencies
 
