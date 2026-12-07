@@ -5,7 +5,7 @@
 ## Phase 1 — Tests (escribir primero)
 
 - [x] T101 [P] [US1] Registro: correo normalizado, duplicado case-insensitive, doble envío
-- [ ] T102 [P] [US1] Registro: contraseña 2/4 rechaza, 3/4 acepta, confirmación distinta
+- [x] T102 [P] [US1] Registro: contraseña 2/4 rechaza, 3/4 acepta, confirmación distinta
 - [ ] T103 [P] [US2] Login: mensaje genérico, campos vacíos, correo inválido, 5 fallos/15 min
 - [ ] T104 [P] [US2] Refresh: rotación, revocación y reutilización rechazada
 - [ ] T105 [P] [US3] Reset: token vigente, expirado, reutilizado y correo inexistente

@@ -98,6 +98,34 @@ class AuthControllerTest {
     }
 
     @Test
+    void registerConPasswordDeDosCategoriasDevuelve400PasswordDebil() throws Exception {
+        mockMvc.perform(post("/api/v1/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"nombre_completo":"Ana Pérez","email":"ana@correo.com","password":"debil1234","confirmacion":"debil1234"}
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("PASSWORD_DEBIL"))
+                .andExpect(jsonPath("$.message").value("La contraseña debe tener al menos 8 caracteres e incluir al menos 3 de las 4 categorías: mayúsculas, minúsculas, números y caracteres especiales."));
+    }
+
+    @Test
+    void registerConPasswordDeTresCategoriasDevuelve201() throws Exception {
+        LoginResponse response = new LoginResponse(1L, "Ana Pérez", "ana@correo.com",
+                Rol.ESTUDIANTE, "access", "refresh", 1800L);
+        when(authService.registrar(any(RegistroRequest.class))).thenReturn(response);
+
+        mockMvc.perform(post("/api/v1/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"nombre_completo":"Ana Pérez","email":"ana@correo.com","password":"Debil123","confirmacion":"Debil123"}
+                                """))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.access_token").value("access"))
+                .andExpect(jsonPath("$.refresh_token").value("refresh"));
+    }
+
+    @Test
     void forgotPasswordDevuelve202YUsaIpDelHeader() throws Exception {
         String mensaje = "Te enviamos un enlace a tu correo para restablecer tu contraseña.";
         when(passwordResetService.solicitarRecuperacion("ana@correo.com", "200.1.2.3")).thenReturn(mensaje);
