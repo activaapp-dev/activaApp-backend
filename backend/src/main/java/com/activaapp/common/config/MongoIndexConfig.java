@@ -30,16 +30,6 @@ public class MongoIndexConfig {
     public void createIndexes() {
         try {
             IndexOperations indexOps = mongoTemplate.indexOps(COLLECTION);
-            indexOps.ensureIndex(new Index()
-                    .on("activo", Sort.Direction.ASC)
-                    .on("visible_estudiantes", Sort.Direction.ASC)
-                    .on("categoria_id", Sort.Direction.ASC)
-                    .on("publicado_en", Sort.Direction.DESC));
-            indexOps.ensureIndex(new Index()
-                    .on("activo", Sort.Direction.ASC)
-                    .on("visible_estudiantes", Sort.Direction.ASC)
-                    .on("tipo", Sort.Direction.ASC)
-                    .on("publicado_en", Sort.Direction.DESC));
             TextIndexDefinition textIndex = new TextIndexDefinition.TextIndexDefinitionBuilder()
                     .onField("titulo")
                     .onField("cuerpo")
@@ -47,7 +37,6 @@ public class MongoIndexConfig {
             indexOps.ensureIndex(textIndex);
 
             IndexOperations categoriaIndexOps = mongoTemplate.indexOps(CATEGORIAS_COLLECTION);
-            categoriaIndexOps.ensureIndex(new Index().on("id_categoria", Sort.Direction.ASC).unique());
             categoriaIndexOps.ensureIndex(new Index()
                     .on("activo", Sort.Direction.ASC)
                     .on("orden", Sort.Direction.ASC));
