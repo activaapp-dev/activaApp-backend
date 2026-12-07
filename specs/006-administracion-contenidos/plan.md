@@ -27,7 +27,7 @@ administrativo lista también contenidos inactivos/ocultos.
 ## Module Structure
 
 ```text
-backend/src/main/java/com/activaapp/contenido/{controller,service,repository,document,dto}
+backend/src/main/java/com/activaapp/contenido/{controller,service,repository,entity,dto}
 frontend/src/pages/admin/
 ```
 

@@ -64,9 +64,9 @@ Delta sobre `../000-producto/data-model.md`.
 PK `(usuario_id, contenido_id)` para idempotencia y unicidad. Índices:
 `(usuario_id, visto_en)` y `(usuario_id, favorito)`.
 
-En el MCBD, esta tabla se llama `CONTENIDO_VISTO` y usa `usuario_id` e `id_contenido`
-como nombres físicos de las columnas. La V2 aplicada crea `favoritos`; este diseño requiere
-una migración V3 (no editar V1/V2).
+En el MCBD, esta tabla se llama `CONTENIDO_VISTO`; en este repositorio se implementa como
+`contenido_visto` con columnas físicas `usuario_id` y `contenido_id`. La V2 aplicada crea
+`favoritos`; este diseño se aplica en la migración V6 (no editar V1–V5).
 
 ## Invariantes
 

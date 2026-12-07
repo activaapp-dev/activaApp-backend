@@ -32,8 +32,7 @@ MongoDB y solo se exponen los activos y visibles; favoritos y vistos se persiste
 ## Module Structure
 
 ```text
-backend/src/main/java/com/activaapp/contenido/{controller,service,repository,document,dto}
-backend/src/main/java/com/activaapp/contenido/{entity,repository}   # contenido_visto (opcional)
+backend/src/main/java/com/activaapp/contenido/{controller,service,repository,entity,dto}
 frontend/src/pages/contenidos/
 scripts/seed-microcontenidos.js
 ```

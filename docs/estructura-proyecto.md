@@ -132,15 +132,29 @@ activaApp-backend/
 |   |   |   |           |       +-- EmailNormalizer.java
 |   |   |   |           |-- contenido
 |   |   |   |           |   |-- controller
-|   |   |   |           |   |   +-- .gitkeep
+|   |   |   |           |   |   |-- .gitkeep
+|   |   |   |           |   |   +-- ContenidoController.java
 |   |   |   |           |   |-- dto
-|   |   |   |           |   |   +-- .gitkeep
+|   |   |   |           |   |   |-- .gitkeep
+|   |   |   |           |   |   |-- ContenidoDetalle.java
+|   |   |   |           |   |   |-- ContenidoListado.java
+|   |   |   |           |   |   |-- ContenidoMotivacional.java
+|   |   |   |           |   |   +-- PaginaResponse.java
 |   |   |   |           |   |-- entity
-|   |   |   |           |   |   +-- .gitkeep
+|   |   |   |           |   |   |-- .gitkeep
+|   |   |   |           |   |   |-- Categoria.java
+|   |   |   |           |   |   |-- ContenidoVisto.java
+|   |   |   |           |   |   |-- ContenidoVistoId.java
+|   |   |   |           |   |   +-- Microcontenido.java
 |   |   |   |           |   |-- repository
-|   |   |   |           |   |   +-- .gitkeep
+|   |   |   |           |   |   |-- .gitkeep
+|   |   |   |           |   |   |-- CategoriaRepository.java
+|   |   |   |           |   |   |-- ContenidoVistoRepository.java
+|   |   |   |           |   |   +-- MicrocontenidoRepository.java
 |   |   |   |           |   +-- service
-|   |   |   |           |       +-- .gitkeep
+|   |   |   |           |       |-- .gitkeep
+|   |   |   |           |       |-- ContenidoService.java
+|   |   |   |           |       +-- ContenidoVistoService.java
 |   |   |   |           |-- habito
 |   |   |   |           |   |-- controller
 |   |   |   |           |   |   +-- .gitkeep
@@ -218,7 +232,8 @@ activaApp-backend/
 |   |   |       |       |-- V2__auth_refresh_and_habits.sql
 |   |   |       |       |-- V3__habits_fk_restrict.sql
 |   |   |       |       |-- V4__racha_habito_fk_restrict.sql
-|   |   |       |       +-- V5__habito_programaciones_fk_restrict.sql
+|   |   |       |       |-- V5__habito_programaciones_fk_restrict.sql
+|   |   |       |       +-- V6__contenido_visto.sql
 |   |   |       |-- application.yml
 |   |   |       +-- application-prod.yml
 |   |   +-- test
@@ -226,7 +241,13 @@ activaApp-backend/
 |   |       |   +-- com
 |   |       |       +-- activaapp
 |   |       |           |-- ActivaAppApplicationTests.java
-|   |       |           +-- F0AuthFlowTest.java
+|   |       |           |-- F0AuthFlowTest.java
+|   |       |           +-- contenido
+|   |       |               |-- controller
+|   |       |               |   +-- ContenidoControllerTest.java
+|   |       |               +-- service
+|   |       |                   |-- ContenidoServiceTest.java
+|   |       |                   +-- ContenidoVistoServiceTest.java
 |   |       +-- resources
 |   |           +-- application.yml
 |   +-- pom.xml
@@ -247,6 +268,7 @@ activaApp-backend/
 |   +-- docker-compose.yml
 |-- scripts
 |   |-- build-guia-pdf.py
+|   |-- seed-microcontenidos.js
 |   +-- setup-git-hooks.sh
 |-- specs
 |   |-- 000-producto

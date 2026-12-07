@@ -79,7 +79,7 @@ backend/
     │   ├── habito/{controller,service,repository,entity,dto}
     │   ├── seguimiento/{controller,service,dto}
     │   ├── recordatorio/{controller,service,repository,entity,dto}
-    │   ├── contenido/{controller,service,repository,document,dto}
+    │   ├── contenido/{controller,service,repository,entity,dto}
     │   ├── academico/{controller,service,repository,entity,dto}
     │   └── racha/{controller,service,repository,entity,dto}
     ├── main/resources/{application.yml,db/migration}

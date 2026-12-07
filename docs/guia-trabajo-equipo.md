@@ -447,7 +447,7 @@ commitear archivos generados ni `.env`.
 
 | Motor | Uso |
 |-------|-----|
-| MySQL 8 | usuarios, hábitos, registros, recordatorios, notificaciones, favoritos |
+| MySQL 8 | usuarios, hábitos, registros, recordatorios, notificaciones, favoritos, contenido_visto |
 | MongoDB 7 | microcontenidos |
 | H2 | desarrollo y pruebas con `MODE=MySQL` |
 
@@ -456,6 +456,7 @@ commitear archivos generados ni `.env`.
 - `V1__schema.sql`: esquema base de 11 tablas.
 - `V2__auth_refresh_and_habits.sql`: refresh tokens, normalización de hábitos, campos de
   recordatorios/notificaciones, suscripciones y favoritos.
+- `V6__contenido_visto.sql`: favoritos y vistos de microcontenidos en `contenido_visto`.
 
 ## 10.3 Nueva migración
 

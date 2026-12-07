@@ -212,9 +212,9 @@ inserta una nueva con `vigente_desde = hoy`. Nunca se actualizan registros pasad
 | favorito_en | TIMESTAMP NULL | cuándo se marcó favorito |
 
 PK `(usuario_id, contenido_id)`; índices `(usuario_id, visto_en)` y
-`(usuario_id, favorito)`. En el MCBD, la tabla es `CONTENIDO_VISTO` y las columnas
-físicas son `idUsuario` e `id_contenido`. La V2 aplicada crea `favoritos`; este diseño
-requiere una migración V3 (no editar V1/V2).
+`(usuario_id, favorito)`. En el MCBD, la tabla es `CONTENIDO_VISTO`; en este repositorio
+se implementa como `contenido_visto` con columnas físicas `usuario_id` y `contenido_id`.
+La V2 aplicada crea `favoritos`; este diseño se aplica en la migración V6 (no editar V1–V5).
 
 ## Derivaciones (no persistidas)
 
