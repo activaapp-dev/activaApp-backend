@@ -126,6 +126,18 @@ class AuthControllerTest {
     }
 
     @Test
+    void loginConCorreoInvalidoDevuelve400EmailInvalido() throws Exception {
+        mockMvc.perform(post("/api/v1/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"email":"correo-invalido","password":"Secreta123"}
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("EMAIL_INVALIDO"))
+                .andExpect(jsonPath("$.message").value("Ingrese un correo electrónico válido."));
+    }
+
+    @Test
     void forgotPasswordDevuelve202YUsaIpDelHeader() throws Exception {
         String mensaje = "Te enviamos un enlace a tu correo para restablecer tu contraseña.";
         when(passwordResetService.solicitarRecuperacion("ana@correo.com", "200.1.2.3")).thenReturn(mensaje);

@@ -18,7 +18,11 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
+import java.time.LocalDateTime;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
@@ -91,6 +95,29 @@ class F0AuthFlowTest {
         }
         login("ana@correo.com", "incorrecta", 429);
         login("ana@correo.com", "Secreta123", 429);
+    }
+
+    @Test
+    void cuentaSeDesbloqueaDespuesDeQuinceMinutos() throws Exception {
+        for (int i = 1; i <= 4; i++) {
+            login("ana@correo.com", "incorrecta", 401);
+        }
+        JsonNode error = login("ana@correo.com", "incorrecta", 429);
+        assertEquals("CUENTA_BLOQUEADA", error.get("code").asText());
+        assertEquals("Demasiados intentos fallidos. Intente de nuevo en 15 minutos.",
+                error.get("message").asText());
+        login("ana@correo.com", "Secreta123", 429);
+
+        Usuario usuario = usuarioRepository.findByEmail("ana@correo.com").orElseThrow();
+        assertNotNull(usuario.getBloqueadoHasta());
+        usuario.setBloqueadoHasta(LocalDateTime.now().minusMinutes(1));
+        usuarioRepository.save(usuario);
+
+        login("ana@correo.com", "Secreta123", 200);
+
+        Usuario desbloqueado = usuarioRepository.findByEmail("ana@correo.com").orElseThrow();
+        assertNull(desbloqueado.getBloqueadoHasta());
+        assertEquals(0, desbloqueado.getIntentosFallidos());
     }
 
     @Test
