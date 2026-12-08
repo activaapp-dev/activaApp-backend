@@ -103,7 +103,22 @@ class PasswordResetServiceTest {
     }
 
     @Test
-    void restablecerPasswordConTokenUsadoFalla() throws Exception {
+    void restablecerPasswordConTokenExpiradoFalla() throws Exception {
+        String raw = "token-expirado";
+        PasswordResetToken resetToken = token(usuario(1L, "ana@activaapp.com"), sha256(raw),
+                LocalDateTime.now(clock).minusMinutes(1), false);
+        when(tokenRepository.findByTokenHash(sha256(raw))).thenReturn(Optional.of(resetToken));
+
+        BadRequestException ex = assertThrows(BadRequestException.class,
+                () -> service.restablecerPassword(raw, "Nueva123!"));
+
+        assertThat(ex.getCode()).isEqualTo("TOKEN_EXPIRADO");
+        assertThat(ex.getMessage()).isEqualTo("Este enlace ha expirado. Solicita uno nuevo.");
+        verifyNoInteractions(passwordEncoder, usuarioRepository);
+    }
+
+    @Test
+    void restablecerPasswordConTokenReutilizadoFalla() throws Exception {
         String raw = "token-usado";
         PasswordResetToken resetToken = token(usuario(1L, "ana@activaapp.com"), sha256(raw),
                 LocalDateTime.now(clock).plusMinutes(10), true);

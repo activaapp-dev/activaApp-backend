@@ -8,7 +8,7 @@
 - [x] T102 [P] [US1] Registro: contraseña 2/4 rechaza, 3/4 acepta, confirmación distinta
 - [x] T103 [P] [US2] Login: mensaje genérico, campos vacíos, correo inválido, 5 fallos/15 min
 - [x] T104 [P] [US2] Refresh: rotación, revocación y reutilización rechazada
-- [ ] T105 [P] [US3] Reset: token vigente, expirado, reutilizado y correo inexistente
+- [x] T105 [P] [US3] Reset: token vigente, expirado, reutilizado y correo inexistente
 - [ ] T106 [P] [US1-3] Mensajes exactos de CU01–CU03/HU-01–HU-03
 
 ## Phase 2 — Implementación
