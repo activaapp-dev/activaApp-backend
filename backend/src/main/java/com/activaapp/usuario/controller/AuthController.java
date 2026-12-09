@@ -14,6 +14,7 @@ import com.activaapp.usuario.service.PasswordResetService;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -51,7 +52,14 @@ public class AuthController {
     @Operation(summary = "Iniciar sesión", security = {})
     @PostMapping("/login")
     public LoginResponse login(@Valid @RequestBody LoginRequest request) {
-        return authService.login(request);
+        try {
+            return authService.login(request);
+        } catch (ApiException ex) {
+            throw ex;
+        } catch (DataAccessException ex) {
+            throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "AUTH_NO_DISPONIBLE",
+                    "No se pudo conectar con el servidor. Intente de nuevo más tarde.");
+        }
     }
 
     @Operation(summary = "Renovar tokens", security = {})

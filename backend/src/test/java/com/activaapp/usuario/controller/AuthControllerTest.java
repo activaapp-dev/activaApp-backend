@@ -1,9 +1,11 @@
 package com.activaapp.usuario.controller;
 
+import com.activaapp.common.api.BadRequestException;
 import com.activaapp.common.api.TooManyRequestsException;
 import com.activaapp.common.security.JwtService;
 import com.activaapp.common.security.UsuarioDetailsService;
 import com.activaapp.common.security.UsuarioPrincipal;
+import com.activaapp.usuario.dto.LoginRequest;
 import com.activaapp.usuario.dto.LoginResponse;
 import com.activaapp.usuario.dto.RegistroRequest;
 import com.activaapp.usuario.entity.EstadoUsuario;
@@ -16,6 +18,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.http.MediaType;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -126,6 +129,47 @@ class AuthControllerTest {
     }
 
     @Test
+    void registerConCorreoInvalidoDevuelve400EmailInvalido() throws Exception {
+        mockMvc.perform(post("/api/v1/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"nombre_completo":"Ana Pérez","email":"correo-invalido","password":"Secreta123","confirmacion":"Secreta123"}
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("EMAIL_INVALIDO"))
+                .andExpect(jsonPath("$.message").value("Ingresa un correo electrónico válido."));
+    }
+
+    @Test
+    void registerConErrorInesperadoDevuelve500RegistroFallido() throws Exception {
+        when(authService.registrar(any(RegistroRequest.class))).thenThrow(new RuntimeException("fallo"));
+
+        mockMvc.perform(post("/api/v1/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"nombre_completo":"Ana Pérez","email":"ana@correo.com","password":"Secreta123","confirmacion":"Secreta123"}
+                                """))
+                .andExpect(status().isInternalServerError())
+                .andExpect(jsonPath("$.code").value("REGISTRO_FALLIDO"))
+                .andExpect(jsonPath("$.message").value("No pudimos completar el registro. Intenta nuevamente."));
+    }
+
+    @Test
+    void loginConServicioNoDisponibleDevuelve503() throws Exception {
+        when(authService.login(any(LoginRequest.class)))
+                .thenThrow(new DataAccessResourceFailureException("db down"));
+
+        mockMvc.perform(post("/api/v1/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"email":"ana@correo.com","password":"Secreta123"}
+                                """))
+                .andExpect(status().isServiceUnavailable())
+                .andExpect(jsonPath("$.code").value("AUTH_NO_DISPONIBLE"))
+                .andExpect(jsonPath("$.message").value("No se pudo conectar con el servidor. Intente de nuevo más tarde."));
+    }
+
+    @Test
     void loginConCorreoInvalidoDevuelve400EmailInvalido() throws Exception {
         mockMvc.perform(post("/api/v1/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -153,6 +197,16 @@ class AuthControllerTest {
     }
 
     @Test
+    void forgotPasswordConCorreoInvalidoDevuelve400EmailInvalido() throws Exception {
+        mockMvc.perform(post("/api/v1/auth/forgot-password")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"correo-invalido\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("EMAIL_INVALIDO"))
+                .andExpect(jsonPath("$.message").value("Ingresa un correo electrónico válido."));
+    }
+
+    @Test
     void forgotPasswordConRateLimitDevuelve429ConRetryAfter() throws Exception {
         when(passwordResetService.solicitarRecuperacion(anyString(), anyString()))
                 .thenThrow(new TooManyRequestsException("RATE_LIMIT_EXCEDIDO",
@@ -165,6 +219,22 @@ class AuthControllerTest {
                 .andExpect(header().string("Retry-After", "60"))
                 .andExpect(jsonPath("$.code").value("RATE_LIMIT_EXCEDIDO"))
                 .andExpect(jsonPath("$.message").value("Demasiadas solicitudes. Intenta nuevamente más tarde."));
+    }
+
+    @Test
+    void resetPasswordConTokenExpiradoDevuelve400() throws Exception {
+        org.mockito.Mockito.doThrow(new BadRequestException("TOKEN_EXPIRADO",
+                        "Este enlace ha expirado. Solicita uno nuevo."))
+                .when(passwordResetService).restablecerPassword("token-vencido", "Nueva123!");
+
+        mockMvc.perform(post("/api/v1/auth/reset-password")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"token":"token-vencido","password":"Nueva123!","confirmacion":"Nueva123!"}
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("TOKEN_EXPIRADO"))
+                .andExpect(jsonPath("$.message").value("Este enlace ha expirado. Solicita uno nuevo."));
     }
 
     @Test
